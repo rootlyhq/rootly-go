@@ -72382,8 +72382,8 @@ type NewTeam struct {
 			// AlertUrgencyID The alert urgency id of the team
 			AlertUrgencyID nullable.Nullable[string] `json:"alert_urgency_id,omitempty"`
 
-			// AlertsEmailEnabled Deprecated. Team alert emails are no longer supported; use an email alert source instead.
-			// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+			// AlertsEmailEnabled Team alert emails are no longer supported; use an email alert source instead.
+			// Deprecated: Team alert emails are no longer supported; use an email alert source instead.
 			AlertsEmailEnabled nullable.Nullable[bool] `json:"alerts_email_enabled,omitempty"`
 
 			// AutoAddMembersScope Visibility-scoped auto-add behavior. Only present when the `enable_scoped_incident_channel_auto_add` feature flag is on for the organization. When set, it overrides `auto_add_members_when_attached`.
@@ -78037,12 +78037,12 @@ type Team struct {
 	// AlertUrgencyID The alert urgency id of the team
 	AlertUrgencyID nullable.Nullable[string] `json:"alert_urgency_id,omitempty"`
 
-	// AlertsEmailAddress Deprecated. Email generated to send alerts to. Team alert emails are no longer supported; use an email alert source instead.
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	// AlertsEmailAddress Team alert emails are no longer supported; use an email alert source instead.
+	// Deprecated: Team alert emails are no longer supported; use an email alert source instead.
 	AlertsEmailAddress nullable.Nullable[string] `json:"alerts_email_address,omitempty"`
 
-	// AlertsEmailEnabled Deprecated. Team alert emails are no longer supported; use an email alert source instead.
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	// AlertsEmailEnabled Team alert emails are no longer supported; use an email alert source instead.
+	// Deprecated: Team alert emails are no longer supported; use an email alert source instead.
 	AlertsEmailEnabled nullable.Nullable[bool] `json:"alerts_email_enabled,omitempty"`
 
 	// AutoAddMembersScope Visibility-scoped auto-add behavior. Only present when the `enable_scoped_incident_channel_auto_add` feature flag is on for the organization. When set, it overrides `auto_add_members_when_attached`.
@@ -85028,8 +85028,8 @@ type UpdateTeam struct {
 			// AlertUrgencyID The alert urgency id of the team
 			AlertUrgencyID nullable.Nullable[string] `json:"alert_urgency_id,omitempty"`
 
-			// AlertsEmailEnabled Deprecated. Team alert emails are no longer supported; use an email alert source instead.
-			// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+			// AlertsEmailEnabled Team alert emails are no longer supported; use an email alert source instead.
+			// Deprecated: Team alert emails are no longer supported; use an email alert source instead.
 			AlertsEmailEnabled nullable.Nullable[bool] `json:"alerts_email_enabled,omitempty"`
 
 			// AutoAddMembersScope Visibility-scoped auto-add behavior. Only present when the `enable_scoped_incident_channel_auto_add` feature flag is on for the organization. When set, it overrides `auto_add_members_when_attached`.
