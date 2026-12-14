@@ -2999,11 +2999,16 @@ func (e AlertNoise) Valid() bool {
 
 // Defines values for AlertNotificationTargetType.
 const (
-	AlertNotificationTargetTypeEscalationPolicy AlertNotificationTargetType = "EscalationPolicy"
-	AlertNotificationTargetTypeFunctionality    AlertNotificationTargetType = "Functionality"
-	AlertNotificationTargetTypeGroup            AlertNotificationTargetType = "Group"
-	AlertNotificationTargetTypeService          AlertNotificationTargetType = "Service"
-	AlertNotificationTargetTypeUser             AlertNotificationTargetType = "User"
+	AlertNotificationTargetTypeEscalationPolicy                     AlertNotificationTargetType = "EscalationPolicy"
+	AlertNotificationTargetTypeFunctionality                        AlertNotificationTargetType = "Functionality"
+	AlertNotificationTargetTypeGroup                                AlertNotificationTargetType = "Group"
+	AlertNotificationTargetTypeIntegrationsGoogleChatSpace          AlertNotificationTargetType = "Integrations::GoogleChat::Space"
+	AlertNotificationTargetTypeIntegrationsMicrosoftTeamsChannel    AlertNotificationTargetType = "Integrations::MicrosoftTeams::Channel"
+	AlertNotificationTargetTypeIntegrationsSlackAccountChannel      AlertNotificationTargetType = "Integrations::SlackAccount::Channel"
+	AlertNotificationTargetTypeIntegrationsSlackAccountSlackChannel AlertNotificationTargetType = "Integrations::SlackAccount::SlackChannel"
+	AlertNotificationTargetTypeService                              AlertNotificationTargetType = "Service"
+	AlertNotificationTargetTypeTeam                                 AlertNotificationTargetType = "Team"
+	AlertNotificationTargetTypeUser                                 AlertNotificationTargetType = "User"
 )
 
 // Valid indicates whether the value is a known member of the AlertNotificationTargetType enum.
@@ -3015,7 +3020,17 @@ func (e AlertNotificationTargetType) Valid() bool {
 		return true
 	case AlertNotificationTargetTypeGroup:
 		return true
+	case AlertNotificationTargetTypeIntegrationsGoogleChatSpace:
+		return true
+	case AlertNotificationTargetTypeIntegrationsMicrosoftTeamsChannel:
+		return true
+	case AlertNotificationTargetTypeIntegrationsSlackAccountChannel:
+		return true
+	case AlertNotificationTargetTypeIntegrationsSlackAccountSlackChannel:
+		return true
 	case AlertNotificationTargetTypeService:
+		return true
+	case AlertNotificationTargetTypeTeam:
 		return true
 	case AlertNotificationTargetTypeUser:
 		return true
@@ -3359,6 +3374,7 @@ const (
 	AlertEventActionCleared                   AlertEventAction = "cleared"
 	AlertEventActionCreated                   AlertEventAction = "created"
 	AlertEventActionDeferred                  AlertEventAction = "deferred"
+	AlertEventActionDetailsUpdated            AlertEventAction = "details_updated"
 	AlertEventActionEmailed                   AlertEventAction = "emailed"
 	AlertEventActionEscalated                 AlertEventAction = "escalated"
 	AlertEventActionEscalationPolicyPaged     AlertEventAction = "escalation_policy_paged"
@@ -3417,6 +3433,8 @@ func (e AlertEventAction) Valid() bool {
 	case AlertEventActionCreated:
 		return true
 	case AlertEventActionDeferred:
+		return true
+	case AlertEventActionDetailsUpdated:
 		return true
 	case AlertEventActionEmailed:
 		return true
@@ -4332,6 +4350,33 @@ func (e AlertRouteRulesDestinationsCatalogType) Valid() bool {
 	}
 }
 
+// Defines values for AlertRouteRulesDestinationsFallbackTargetType.
+const (
+	AlertRouteRulesDestinationsFallbackTargetTypeCatalogEntity    AlertRouteRulesDestinationsFallbackTargetType = "CatalogEntity"
+	AlertRouteRulesDestinationsFallbackTargetTypeEscalationPolicy AlertRouteRulesDestinationsFallbackTargetType = "EscalationPolicy"
+	AlertRouteRulesDestinationsFallbackTargetTypeFunctionality    AlertRouteRulesDestinationsFallbackTargetType = "Functionality"
+	AlertRouteRulesDestinationsFallbackTargetTypeGroup            AlertRouteRulesDestinationsFallbackTargetType = "Group"
+	AlertRouteRulesDestinationsFallbackTargetTypeService          AlertRouteRulesDestinationsFallbackTargetType = "Service"
+)
+
+// Valid indicates whether the value is a known member of the AlertRouteRulesDestinationsFallbackTargetType enum.
+func (e AlertRouteRulesDestinationsFallbackTargetType) Valid() bool {
+	switch e {
+	case AlertRouteRulesDestinationsFallbackTargetTypeCatalogEntity:
+		return true
+	case AlertRouteRulesDestinationsFallbackTargetTypeEscalationPolicy:
+		return true
+	case AlertRouteRulesDestinationsFallbackTargetTypeFunctionality:
+		return true
+	case AlertRouteRulesDestinationsFallbackTargetTypeGroup:
+		return true
+	case AlertRouteRulesDestinationsFallbackTargetTypeService:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AlertRouteRulesDestinationsMatchKeysSourceKind.
 const (
 	AlertRouteRulesDestinationsMatchKeysSourceKindAlertField AlertRouteRulesDestinationsMatchKeysSourceKind = "alert_field"
@@ -5066,8 +5111,27 @@ func (e AlertTriggerParamsTriggerType) Valid() bool {
 
 // Defines values for AlertTriggerParamsTriggers.
 const (
-	AlertTriggerParamsTriggersAlertCreated       AlertTriggerParamsTriggers = "alert_created"
-	AlertTriggerParamsTriggersAlertStatusUpdated AlertTriggerParamsTriggers = "alert_status_updated"
+	AlertTriggerParamsTriggersAlertCreated                AlertTriggerParamsTriggers = "alert_created"
+	AlertTriggerParamsTriggersAlertDescriptionUpdated     AlertTriggerParamsTriggers = "alert_description_updated"
+	AlertTriggerParamsTriggersAlertEnvironmentsAdded      AlertTriggerParamsTriggers = "alert_environments_added"
+	AlertTriggerParamsTriggersAlertEnvironmentsRemoved    AlertTriggerParamsTriggers = "alert_environments_removed"
+	AlertTriggerParamsTriggersAlertEnvironmentsUpdated    AlertTriggerParamsTriggers = "alert_environments_updated"
+	AlertTriggerParamsTriggersAlertFunctionalitiesAdded   AlertTriggerParamsTriggers = "alert_functionalities_added"
+	AlertTriggerParamsTriggersAlertFunctionalitiesRemoved AlertTriggerParamsTriggers = "alert_functionalities_removed"
+	AlertTriggerParamsTriggersAlertFunctionalitiesUpdated AlertTriggerParamsTriggers = "alert_functionalities_updated"
+	AlertTriggerParamsTriggersAlertIncidentAttached       AlertTriggerParamsTriggers = "alert_incident_attached"
+	AlertTriggerParamsTriggersAlertLabelsUpdated          AlertTriggerParamsTriggers = "alert_labels_updated"
+	AlertTriggerParamsTriggersAlertResponderAdded         AlertTriggerParamsTriggers = "alert_responder_added"
+	AlertTriggerParamsTriggersAlertServicesAdded          AlertTriggerParamsTriggers = "alert_services_added"
+	AlertTriggerParamsTriggersAlertServicesRemoved        AlertTriggerParamsTriggers = "alert_services_removed"
+	AlertTriggerParamsTriggersAlertServicesUpdated        AlertTriggerParamsTriggers = "alert_services_updated"
+	AlertTriggerParamsTriggersAlertStatusUpdated          AlertTriggerParamsTriggers = "alert_status_updated"
+	AlertTriggerParamsTriggersAlertSummaryUpdated         AlertTriggerParamsTriggers = "alert_summary_updated"
+	AlertTriggerParamsTriggersAlertTeamsAdded             AlertTriggerParamsTriggers = "alert_teams_added"
+	AlertTriggerParamsTriggersAlertTeamsRemoved           AlertTriggerParamsTriggers = "alert_teams_removed"
+	AlertTriggerParamsTriggersAlertTeamsUpdated           AlertTriggerParamsTriggers = "alert_teams_updated"
+	AlertTriggerParamsTriggersAlertTimelineEventAdded     AlertTriggerParamsTriggers = "alert_timeline_event_added"
+	AlertTriggerParamsTriggersAlertUpdated                AlertTriggerParamsTriggers = "alert_updated"
 )
 
 // Valid indicates whether the value is a known member of the AlertTriggerParamsTriggers enum.
@@ -5075,7 +5139,45 @@ func (e AlertTriggerParamsTriggers) Valid() bool {
 	switch e {
 	case AlertTriggerParamsTriggersAlertCreated:
 		return true
+	case AlertTriggerParamsTriggersAlertDescriptionUpdated:
+		return true
+	case AlertTriggerParamsTriggersAlertEnvironmentsAdded:
+		return true
+	case AlertTriggerParamsTriggersAlertEnvironmentsRemoved:
+		return true
+	case AlertTriggerParamsTriggersAlertEnvironmentsUpdated:
+		return true
+	case AlertTriggerParamsTriggersAlertFunctionalitiesAdded:
+		return true
+	case AlertTriggerParamsTriggersAlertFunctionalitiesRemoved:
+		return true
+	case AlertTriggerParamsTriggersAlertFunctionalitiesUpdated:
+		return true
+	case AlertTriggerParamsTriggersAlertIncidentAttached:
+		return true
+	case AlertTriggerParamsTriggersAlertLabelsUpdated:
+		return true
+	case AlertTriggerParamsTriggersAlertResponderAdded:
+		return true
+	case AlertTriggerParamsTriggersAlertServicesAdded:
+		return true
+	case AlertTriggerParamsTriggersAlertServicesRemoved:
+		return true
+	case AlertTriggerParamsTriggersAlertServicesUpdated:
+		return true
 	case AlertTriggerParamsTriggersAlertStatusUpdated:
+		return true
+	case AlertTriggerParamsTriggersAlertSummaryUpdated:
+		return true
+	case AlertTriggerParamsTriggersAlertTeamsAdded:
+		return true
+	case AlertTriggerParamsTriggersAlertTeamsRemoved:
+		return true
+	case AlertTriggerParamsTriggersAlertTeamsUpdated:
+		return true
+	case AlertTriggerParamsTriggersAlertTimelineEventAdded:
+		return true
+	case AlertTriggerParamsTriggersAlertUpdated:
 		return true
 	default:
 		return false
@@ -5318,6 +5420,7 @@ const (
 	AlertsSourceSourceTypeGoogleCloud    AlertsSourceSourceType = "google_cloud"
 	AlertsSourceSourceTypeGrafana        AlertsSourceSourceType = "grafana"
 	AlertsSourceSourceTypeHoneycomb      AlertsSourceSourceType = "honeycomb"
+	AlertsSourceSourceTypeKibana         AlertsSourceSourceType = "kibana"
 	AlertsSourceSourceTypeMonteCarlo     AlertsSourceSourceType = "monte_carlo"
 	AlertsSourceSourceTypeNagios         AlertsSourceSourceType = "nagios"
 	AlertsSourceSourceTypeNewRelic       AlertsSourceSourceType = "new_relic"
@@ -5364,6 +5467,8 @@ func (e AlertsSourceSourceType) Valid() bool {
 	case AlertsSourceSourceTypeGrafana:
 		return true
 	case AlertsSourceSourceTypeHoneycomb:
+		return true
+	case AlertsSourceSourceTypeKibana:
 		return true
 	case AlertsSourceSourceTypeMonteCarlo:
 		return true
@@ -5703,6 +5808,11 @@ func (e AttachRetrospectivePdfToJiraIssueTaskParamsTaskType) Valid() bool {
 // Defines values for AuditItemType.
 const (
 	AuditItemTypeAPIKey                            AuditItemType = "ApiKey"
+	AuditItemTypeAlertGroup                        AuditItemType = "AlertGroup"
+	AuditItemTypeAlertGroupAttribute               AuditItemType = "AlertGroupAttribute"
+	AuditItemTypeAlertGroupCondition               AuditItemType = "AlertGroupCondition"
+	AuditItemTypeAlertGroupConditionValueRecord    AuditItemType = "AlertGroupConditionValueRecord"
+	AuditItemTypeAlertGroupTarget                  AuditItemType = "AlertGroupTarget"
 	AuditItemTypeAlertRoute                        AuditItemType = "AlertRoute"
 	AuditItemTypeAlertRoutingRule                  AuditItemType = "AlertRoutingRule"
 	AuditItemTypeAlertsSource                      AuditItemType = "Alerts::Source"
@@ -5772,6 +5882,10 @@ const (
 	AuditItemTypeMembership                        AuditItemType = "Membership"
 	AuditItemTypeOauthApplication                  AuditItemType = "OauthApplication"
 	AuditItemTypeOnCallRole                        AuditItemType = "OnCallRole"
+	AuditItemTypePattern                           AuditItemType = "Pattern"
+	AuditItemTypePatternActionItem                 AuditItemType = "PatternActionItem"
+	AuditItemTypePatternLink                       AuditItemType = "PatternLink"
+	AuditItemTypePatternRoleAssignment             AuditItemType = "PatternRoleAssignment"
 	AuditItemTypePlaybook                          AuditItemType = "Playbook"
 	AuditItemTypePlaybookTask                      AuditItemType = "PlaybookTask"
 	AuditItemTypeProblem                           AuditItemType = "Problem"
@@ -5791,6 +5905,16 @@ const (
 func (e AuditItemType) Valid() bool {
 	switch e {
 	case AuditItemTypeAPIKey:
+		return true
+	case AuditItemTypeAlertGroup:
+		return true
+	case AuditItemTypeAlertGroupAttribute:
+		return true
+	case AuditItemTypeAlertGroupCondition:
+		return true
+	case AuditItemTypeAlertGroupConditionValueRecord:
+		return true
+	case AuditItemTypeAlertGroupTarget:
 		return true
 	case AuditItemTypeAlertRoute:
 		return true
@@ -5929,6 +6053,14 @@ func (e AuditItemType) Valid() bool {
 	case AuditItemTypeOauthApplication:
 		return true
 	case AuditItemTypeOnCallRole:
+		return true
+	case AuditItemTypePattern:
+		return true
+	case AuditItemTypePatternActionItem:
+		return true
+	case AuditItemTypePatternLink:
+		return true
+	case AuditItemTypePatternRoleAssignment:
 		return true
 	case AuditItemTypePlaybook:
 		return true
@@ -9135,6 +9267,24 @@ func (e DashboardPanelParamsDisplay) Valid() bool {
 	case DashboardPanelParamsDisplayStackedColumnChart:
 		return true
 	case DashboardPanelParamsDisplayTable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DashboardPanelParamsDowntimeEnd.
+const (
+	DashboardPanelParamsDowntimeEndMitigated DashboardPanelParamsDowntimeEnd = "mitigated"
+	DashboardPanelParamsDowntimeEndResolved  DashboardPanelParamsDowntimeEnd = "resolved"
+)
+
+// Valid indicates whether the value is a known member of the DashboardPanelParamsDowntimeEnd enum.
+func (e DashboardPanelParamsDowntimeEnd) Valid() bool {
+	switch e {
+	case DashboardPanelParamsDowntimeEndMitigated:
+		return true
+	case DashboardPanelParamsDowntimeEndResolved:
 		return true
 	default:
 		return false
@@ -15987,6 +16137,21 @@ func (e IncidentPostMortemStatus) Valid() bool {
 	}
 }
 
+// Defines values for IncidentPostMortemCommentListDataType.
+const (
+	IncidentPostMortemCommentListDataTypeIncidentPostMortemComments IncidentPostMortemCommentListDataType = "incident_post_mortem_comments"
+)
+
+// Valid indicates whether the value is a known member of the IncidentPostMortemCommentListDataType enum.
+func (e IncidentPostMortemCommentListDataType) Valid() bool {
+	switch e {
+	case IncidentPostMortemCommentListDataTypeIncidentPostMortemComments:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for IncidentPostMortemListDataType.
 const (
 	IncidentPostMortemListDataTypeIncidentPostMortems IncidentPostMortemListDataType = "incident_post_mortems"
@@ -18704,11 +18869,16 @@ func (e NewAlertDataAttributesNoise) Valid() bool {
 
 // Defines values for NewAlertDataAttributesNotificationTargetType.
 const (
-	NewAlertDataAttributesNotificationTargetTypeEscalationPolicy NewAlertDataAttributesNotificationTargetType = "EscalationPolicy"
-	NewAlertDataAttributesNotificationTargetTypeFunctionality    NewAlertDataAttributesNotificationTargetType = "Functionality"
-	NewAlertDataAttributesNotificationTargetTypeGroup            NewAlertDataAttributesNotificationTargetType = "Group"
-	NewAlertDataAttributesNotificationTargetTypeService          NewAlertDataAttributesNotificationTargetType = "Service"
-	NewAlertDataAttributesNotificationTargetTypeUser             NewAlertDataAttributesNotificationTargetType = "User"
+	NewAlertDataAttributesNotificationTargetTypeEscalationPolicy                     NewAlertDataAttributesNotificationTargetType = "EscalationPolicy"
+	NewAlertDataAttributesNotificationTargetTypeFunctionality                        NewAlertDataAttributesNotificationTargetType = "Functionality"
+	NewAlertDataAttributesNotificationTargetTypeGroup                                NewAlertDataAttributesNotificationTargetType = "Group"
+	NewAlertDataAttributesNotificationTargetTypeIntegrationsGoogleChatSpace          NewAlertDataAttributesNotificationTargetType = "Integrations::GoogleChat::Space"
+	NewAlertDataAttributesNotificationTargetTypeIntegrationsMicrosoftTeamsChannel    NewAlertDataAttributesNotificationTargetType = "Integrations::MicrosoftTeams::Channel"
+	NewAlertDataAttributesNotificationTargetTypeIntegrationsSlackAccountChannel      NewAlertDataAttributesNotificationTargetType = "Integrations::SlackAccount::Channel"
+	NewAlertDataAttributesNotificationTargetTypeIntegrationsSlackAccountSlackChannel NewAlertDataAttributesNotificationTargetType = "Integrations::SlackAccount::SlackChannel"
+	NewAlertDataAttributesNotificationTargetTypeService                              NewAlertDataAttributesNotificationTargetType = "Service"
+	NewAlertDataAttributesNotificationTargetTypeTeam                                 NewAlertDataAttributesNotificationTargetType = "Team"
+	NewAlertDataAttributesNotificationTargetTypeUser                                 NewAlertDataAttributesNotificationTargetType = "User"
 )
 
 // Valid indicates whether the value is a known member of the NewAlertDataAttributesNotificationTargetType enum.
@@ -18720,7 +18890,17 @@ func (e NewAlertDataAttributesNotificationTargetType) Valid() bool {
 		return true
 	case NewAlertDataAttributesNotificationTargetTypeGroup:
 		return true
+	case NewAlertDataAttributesNotificationTargetTypeIntegrationsGoogleChatSpace:
+		return true
+	case NewAlertDataAttributesNotificationTargetTypeIntegrationsMicrosoftTeamsChannel:
+		return true
+	case NewAlertDataAttributesNotificationTargetTypeIntegrationsSlackAccountChannel:
+		return true
+	case NewAlertDataAttributesNotificationTargetTypeIntegrationsSlackAccountSlackChannel:
+		return true
 	case NewAlertDataAttributesNotificationTargetTypeService:
+		return true
+	case NewAlertDataAttributesNotificationTargetTypeTeam:
 		return true
 	case NewAlertDataAttributesNotificationTargetTypeUser:
 		return true
@@ -18731,11 +18911,16 @@ func (e NewAlertDataAttributesNotificationTargetType) Valid() bool {
 
 // Defines values for NewAlertDataAttributesNotificationTargetsType.
 const (
-	NewAlertDataAttributesNotificationTargetsTypeEscalationPolicy NewAlertDataAttributesNotificationTargetsType = "EscalationPolicy"
-	NewAlertDataAttributesNotificationTargetsTypeFunctionality    NewAlertDataAttributesNotificationTargetsType = "Functionality"
-	NewAlertDataAttributesNotificationTargetsTypeGroup            NewAlertDataAttributesNotificationTargetsType = "Group"
-	NewAlertDataAttributesNotificationTargetsTypeService          NewAlertDataAttributesNotificationTargetsType = "Service"
-	NewAlertDataAttributesNotificationTargetsTypeUser             NewAlertDataAttributesNotificationTargetsType = "User"
+	NewAlertDataAttributesNotificationTargetsTypeEscalationPolicy                     NewAlertDataAttributesNotificationTargetsType = "EscalationPolicy"
+	NewAlertDataAttributesNotificationTargetsTypeFunctionality                        NewAlertDataAttributesNotificationTargetsType = "Functionality"
+	NewAlertDataAttributesNotificationTargetsTypeGroup                                NewAlertDataAttributesNotificationTargetsType = "Group"
+	NewAlertDataAttributesNotificationTargetsTypeIntegrationsGoogleChatSpace          NewAlertDataAttributesNotificationTargetsType = "Integrations::GoogleChat::Space"
+	NewAlertDataAttributesNotificationTargetsTypeIntegrationsMicrosoftTeamsChannel    NewAlertDataAttributesNotificationTargetsType = "Integrations::MicrosoftTeams::Channel"
+	NewAlertDataAttributesNotificationTargetsTypeIntegrationsSlackAccountChannel      NewAlertDataAttributesNotificationTargetsType = "Integrations::SlackAccount::Channel"
+	NewAlertDataAttributesNotificationTargetsTypeIntegrationsSlackAccountSlackChannel NewAlertDataAttributesNotificationTargetsType = "Integrations::SlackAccount::SlackChannel"
+	NewAlertDataAttributesNotificationTargetsTypeService                              NewAlertDataAttributesNotificationTargetsType = "Service"
+	NewAlertDataAttributesNotificationTargetsTypeTeam                                 NewAlertDataAttributesNotificationTargetsType = "Team"
+	NewAlertDataAttributesNotificationTargetsTypeUser                                 NewAlertDataAttributesNotificationTargetsType = "User"
 )
 
 // Valid indicates whether the value is a known member of the NewAlertDataAttributesNotificationTargetsType enum.
@@ -18747,7 +18932,17 @@ func (e NewAlertDataAttributesNotificationTargetsType) Valid() bool {
 		return true
 	case NewAlertDataAttributesNotificationTargetsTypeGroup:
 		return true
+	case NewAlertDataAttributesNotificationTargetsTypeIntegrationsGoogleChatSpace:
+		return true
+	case NewAlertDataAttributesNotificationTargetsTypeIntegrationsMicrosoftTeamsChannel:
+		return true
+	case NewAlertDataAttributesNotificationTargetsTypeIntegrationsSlackAccountChannel:
+		return true
+	case NewAlertDataAttributesNotificationTargetsTypeIntegrationsSlackAccountSlackChannel:
+		return true
 	case NewAlertDataAttributesNotificationTargetsTypeService:
+		return true
+	case NewAlertDataAttributesNotificationTargetsTypeTeam:
 		return true
 	case NewAlertDataAttributesNotificationTargetsTypeUser:
 		return true
@@ -19416,6 +19611,33 @@ func (e NewAlertRouteDataAttributesRulesDestinationsCatalogType) Valid() bool {
 	}
 }
 
+// Defines values for NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType.
+const (
+	NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeCatalogEntity    NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "CatalogEntity"
+	NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeEscalationPolicy NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "EscalationPolicy"
+	NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeFunctionality    NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Functionality"
+	NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeGroup            NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Group"
+	NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeService          NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Service"
+)
+
+// Valid indicates whether the value is a known member of the NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType enum.
+func (e NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType) Valid() bool {
+	switch e {
+	case NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeCatalogEntity:
+		return true
+	case NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeEscalationPolicy:
+		return true
+	case NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeFunctionality:
+		return true
+	case NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeGroup:
+		return true
+	case NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeService:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for NewAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKind.
 const (
 	NewAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKindAlertField NewAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKind = "alert_field"
@@ -19832,6 +20054,7 @@ const (
 	NewAlertsSourceDataAttributesSourceTypeGoogleCloud    NewAlertsSourceDataAttributesSourceType = "google_cloud"
 	NewAlertsSourceDataAttributesSourceTypeGrafana        NewAlertsSourceDataAttributesSourceType = "grafana"
 	NewAlertsSourceDataAttributesSourceTypeHoneycomb      NewAlertsSourceDataAttributesSourceType = "honeycomb"
+	NewAlertsSourceDataAttributesSourceTypeKibana         NewAlertsSourceDataAttributesSourceType = "kibana"
 	NewAlertsSourceDataAttributesSourceTypeMonteCarlo     NewAlertsSourceDataAttributesSourceType = "monte_carlo"
 	NewAlertsSourceDataAttributesSourceTypeNagios         NewAlertsSourceDataAttributesSourceType = "nagios"
 	NewAlertsSourceDataAttributesSourceTypeNewRelic       NewAlertsSourceDataAttributesSourceType = "new_relic"
@@ -19878,6 +20101,8 @@ func (e NewAlertsSourceDataAttributesSourceType) Valid() bool {
 	case NewAlertsSourceDataAttributesSourceTypeGrafana:
 		return true
 	case NewAlertsSourceDataAttributesSourceTypeHoneycomb:
+		return true
+	case NewAlertsSourceDataAttributesSourceTypeKibana:
 		return true
 	case NewAlertsSourceDataAttributesSourceTypeMonteCarlo:
 		return true
@@ -20988,6 +21213,24 @@ func (e NewDashboardPanelDataAttributesParamsDisplay) Valid() bool {
 	case NewDashboardPanelDataAttributesParamsDisplayStackedColumnChart:
 		return true
 	case NewDashboardPanelDataAttributesParamsDisplayTable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NewDashboardPanelDataAttributesParamsDowntimeEnd.
+const (
+	NewDashboardPanelDataAttributesParamsDowntimeEndMitigated NewDashboardPanelDataAttributesParamsDowntimeEnd = "mitigated"
+	NewDashboardPanelDataAttributesParamsDowntimeEndResolved  NewDashboardPanelDataAttributesParamsDowntimeEnd = "resolved"
+)
+
+// Valid indicates whether the value is a known member of the NewDashboardPanelDataAttributesParamsDowntimeEnd enum.
+func (e NewDashboardPanelDataAttributesParamsDowntimeEnd) Valid() bool {
+	switch e {
+	case NewDashboardPanelDataAttributesParamsDowntimeEndMitigated:
+		return true
+	case NewDashboardPanelDataAttributesParamsDowntimeEndResolved:
 		return true
 	default:
 		return false
@@ -28465,6 +28708,7 @@ func (e NewRetrospectiveStepDataType) Valid() bool {
 const (
 	NewRoleDataAttributesAiAutomationsPermissionsManage NewRoleDataAttributesAiAutomationsPermissions = "manage"
 	NewRoleDataAttributesAiAutomationsPermissionsRead   NewRoleDataAttributesAiAutomationsPermissions = "read"
+	NewRoleDataAttributesAiAutomationsPermissionsRun    NewRoleDataAttributesAiAutomationsPermissions = "run"
 )
 
 // Valid indicates whether the value is a known member of the NewRoleDataAttributesAiAutomationsPermissions enum.
@@ -28473,6 +28717,8 @@ func (e NewRoleDataAttributesAiAutomationsPermissions) Valid() bool {
 	case NewRoleDataAttributesAiAutomationsPermissionsManage:
 		return true
 	case NewRoleDataAttributesAiAutomationsPermissionsRead:
+		return true
+	case NewRoleDataAttributesAiAutomationsPermissionsRun:
 		return true
 	default:
 		return false
@@ -32316,6 +32562,33 @@ func (e PatchAlertRouteDataAttributesRulesDestinationsCatalogType) Valid() bool 
 	}
 }
 
+// Defines values for PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType.
+const (
+	PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeCatalogEntity    PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "CatalogEntity"
+	PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeEscalationPolicy PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "EscalationPolicy"
+	PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeFunctionality    PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Functionality"
+	PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeGroup            PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Group"
+	PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeService          PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Service"
+)
+
+// Valid indicates whether the value is a known member of the PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType enum.
+func (e PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType) Valid() bool {
+	switch e {
+	case PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeCatalogEntity:
+		return true
+	case PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeEscalationPolicy:
+		return true
+	case PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeFunctionality:
+		return true
+	case PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeGroup:
+		return true
+	case PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeService:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PatchAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKind.
 const (
 	PatchAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKindAlertField PatchAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKind = "alert_field"
@@ -34626,6 +34899,45 @@ func (e RetrospectiveConfigurationKind) Valid() bool {
 	}
 }
 
+// Defines values for RetrospectiveConfigurationRulesIncidentKinds.
+const (
+	RetrospectiveConfigurationRulesIncidentKindsNormal    RetrospectiveConfigurationRulesIncidentKinds = "normal"
+	RetrospectiveConfigurationRulesIncidentKindsScheduled RetrospectiveConfigurationRulesIncidentKinds = "scheduled"
+	RetrospectiveConfigurationRulesIncidentKindsTest      RetrospectiveConfigurationRulesIncidentKinds = "test"
+)
+
+// Valid indicates whether the value is a known member of the RetrospectiveConfigurationRulesIncidentKinds enum.
+func (e RetrospectiveConfigurationRulesIncidentKinds) Valid() bool {
+	switch e {
+	case RetrospectiveConfigurationRulesIncidentKindsNormal:
+		return true
+	case RetrospectiveConfigurationRulesIncidentKindsScheduled:
+		return true
+	case RetrospectiveConfigurationRulesIncidentKindsTest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RetrospectiveConfigurationRulesStatuses.
+const (
+	RetrospectiveConfigurationRulesStatusesCancelled RetrospectiveConfigurationRulesStatuses = "cancelled"
+	RetrospectiveConfigurationRulesStatusesResolved  RetrospectiveConfigurationRulesStatuses = "resolved"
+)
+
+// Valid indicates whether the value is a known member of the RetrospectiveConfigurationRulesStatuses enum.
+func (e RetrospectiveConfigurationRulesStatuses) Valid() bool {
+	switch e {
+	case RetrospectiveConfigurationRulesStatusesCancelled:
+		return true
+	case RetrospectiveConfigurationRulesStatusesResolved:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RetrospectiveConfigurationListDataType.
 const (
 	RetrospectiveConfigurationListDataTypeRetrospectiveConfigurations RetrospectiveConfigurationListDataType = "retrospective_configurations"
@@ -34780,6 +35092,7 @@ func (e RetrospectiveStepResponseDataType) Valid() bool {
 const (
 	RoleAiAutomationsPermissionsManage RoleAiAutomationsPermissions = "manage"
 	RoleAiAutomationsPermissionsRead   RoleAiAutomationsPermissions = "read"
+	RoleAiAutomationsPermissionsRun    RoleAiAutomationsPermissions = "run"
 )
 
 // Valid indicates whether the value is a known member of the RoleAiAutomationsPermissions enum.
@@ -34788,6 +35101,8 @@ func (e RoleAiAutomationsPermissions) Valid() bool {
 	case RoleAiAutomationsPermissionsManage:
 		return true
 	case RoleAiAutomationsPermissionsRead:
+		return true
+	case RoleAiAutomationsPermissionsRun:
 		return true
 	default:
 		return false
@@ -38373,6 +38688,48 @@ func (e UpdateAlertDataAttributesNoise) Valid() bool {
 	}
 }
 
+// Defines values for UpdateAlertDataAttributesNotificationTargetType.
+const (
+	UpdateAlertDataAttributesNotificationTargetTypeEscalationPolicy                     UpdateAlertDataAttributesNotificationTargetType = "EscalationPolicy"
+	UpdateAlertDataAttributesNotificationTargetTypeFunctionality                        UpdateAlertDataAttributesNotificationTargetType = "Functionality"
+	UpdateAlertDataAttributesNotificationTargetTypeGroup                                UpdateAlertDataAttributesNotificationTargetType = "Group"
+	UpdateAlertDataAttributesNotificationTargetTypeIntegrationsGoogleChatSpace          UpdateAlertDataAttributesNotificationTargetType = "Integrations::GoogleChat::Space"
+	UpdateAlertDataAttributesNotificationTargetTypeIntegrationsMicrosoftTeamsChannel    UpdateAlertDataAttributesNotificationTargetType = "Integrations::MicrosoftTeams::Channel"
+	UpdateAlertDataAttributesNotificationTargetTypeIntegrationsSlackAccountChannel      UpdateAlertDataAttributesNotificationTargetType = "Integrations::SlackAccount::Channel"
+	UpdateAlertDataAttributesNotificationTargetTypeIntegrationsSlackAccountSlackChannel UpdateAlertDataAttributesNotificationTargetType = "Integrations::SlackAccount::SlackChannel"
+	UpdateAlertDataAttributesNotificationTargetTypeService                              UpdateAlertDataAttributesNotificationTargetType = "Service"
+	UpdateAlertDataAttributesNotificationTargetTypeTeam                                 UpdateAlertDataAttributesNotificationTargetType = "Team"
+	UpdateAlertDataAttributesNotificationTargetTypeUser                                 UpdateAlertDataAttributesNotificationTargetType = "User"
+)
+
+// Valid indicates whether the value is a known member of the UpdateAlertDataAttributesNotificationTargetType enum.
+func (e UpdateAlertDataAttributesNotificationTargetType) Valid() bool {
+	switch e {
+	case UpdateAlertDataAttributesNotificationTargetTypeEscalationPolicy:
+		return true
+	case UpdateAlertDataAttributesNotificationTargetTypeFunctionality:
+		return true
+	case UpdateAlertDataAttributesNotificationTargetTypeGroup:
+		return true
+	case UpdateAlertDataAttributesNotificationTargetTypeIntegrationsGoogleChatSpace:
+		return true
+	case UpdateAlertDataAttributesNotificationTargetTypeIntegrationsMicrosoftTeamsChannel:
+		return true
+	case UpdateAlertDataAttributesNotificationTargetTypeIntegrationsSlackAccountChannel:
+		return true
+	case UpdateAlertDataAttributesNotificationTargetTypeIntegrationsSlackAccountSlackChannel:
+		return true
+	case UpdateAlertDataAttributesNotificationTargetTypeService:
+		return true
+	case UpdateAlertDataAttributesNotificationTargetTypeTeam:
+		return true
+	case UpdateAlertDataAttributesNotificationTargetTypeUser:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UpdateAlertDataAttributesSource.
 const (
 	UpdateAlertDataAttributesSourceAPI             UpdateAlertDataAttributesSource = "api"
@@ -38514,6 +38871,33 @@ func (e UpdateAlertDataAttributesSource) Valid() bool {
 	case UpdateAlertDataAttributesSourceWorkflow:
 		return true
 	case UpdateAlertDataAttributesSourceZendesk:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateAlertDataAttributesStatus.
+const (
+	UpdateAlertDataAttributesStatusAcknowledged UpdateAlertDataAttributesStatus = "acknowledged"
+	UpdateAlertDataAttributesStatusDeferred     UpdateAlertDataAttributesStatus = "deferred"
+	UpdateAlertDataAttributesStatusOpen         UpdateAlertDataAttributesStatus = "open"
+	UpdateAlertDataAttributesStatusResolved     UpdateAlertDataAttributesStatus = "resolved"
+	UpdateAlertDataAttributesStatusTriggered    UpdateAlertDataAttributesStatus = "triggered"
+)
+
+// Valid indicates whether the value is a known member of the UpdateAlertDataAttributesStatus enum.
+func (e UpdateAlertDataAttributesStatus) Valid() bool {
+	switch e {
+	case UpdateAlertDataAttributesStatusAcknowledged:
+		return true
+	case UpdateAlertDataAttributesStatusDeferred:
+		return true
+	case UpdateAlertDataAttributesStatusOpen:
+		return true
+	case UpdateAlertDataAttributesStatusResolved:
+		return true
+	case UpdateAlertDataAttributesStatusTriggered:
 		return true
 	default:
 		return false
@@ -38877,6 +39261,21 @@ func (e UpdateAlertGroupDataType) Valid() bool {
 	}
 }
 
+// Defines values for UpdateAlertGroupOrderDataType.
+const (
+	UpdateAlertGroupOrderDataTypeAlertGroupOrders UpdateAlertGroupOrderDataType = "alert_group_orders"
+)
+
+// Valid indicates whether the value is a known member of the UpdateAlertGroupOrderDataType enum.
+func (e UpdateAlertGroupOrderDataType) Valid() bool {
+	switch e {
+	case UpdateAlertGroupOrderDataTypeAlertGroupOrders:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UpdateAlertRetriggerRuleDataAttributesConditionsKind.
 const (
 	UpdateAlertRetriggerRuleDataAttributesConditionsKindAlertField UpdateAlertRetriggerRuleDataAttributesConditionsKind = "alert_field"
@@ -39138,6 +39537,33 @@ func (e UpdateAlertRouteDataAttributesRulesDestinationsCatalogType) Valid() bool
 	case UpdateAlertRouteDataAttributesRulesDestinationsCatalogTypeGroup:
 		return true
 	case UpdateAlertRouteDataAttributesRulesDestinationsCatalogTypeService:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType.
+const (
+	UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeCatalogEntity    UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "CatalogEntity"
+	UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeEscalationPolicy UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "EscalationPolicy"
+	UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeFunctionality    UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Functionality"
+	UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeGroup            UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Group"
+	UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeService          UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Service"
+)
+
+// Valid indicates whether the value is a known member of the UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType enum.
+func (e UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType) Valid() bool {
+	switch e {
+	case UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeCatalogEntity:
+		return true
+	case UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeEscalationPolicy:
+		return true
+	case UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeFunctionality:
+		return true
+	case UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeGroup:
+		return true
+	case UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeService:
 		return true
 	default:
 		return false
@@ -39560,6 +39986,7 @@ const (
 	UpdateAlertsSourceDataAttributesSourceTypeGoogleCloud    UpdateAlertsSourceDataAttributesSourceType = "google_cloud"
 	UpdateAlertsSourceDataAttributesSourceTypeGrafana        UpdateAlertsSourceDataAttributesSourceType = "grafana"
 	UpdateAlertsSourceDataAttributesSourceTypeHoneycomb      UpdateAlertsSourceDataAttributesSourceType = "honeycomb"
+	UpdateAlertsSourceDataAttributesSourceTypeKibana         UpdateAlertsSourceDataAttributesSourceType = "kibana"
 	UpdateAlertsSourceDataAttributesSourceTypeMonteCarlo     UpdateAlertsSourceDataAttributesSourceType = "monte_carlo"
 	UpdateAlertsSourceDataAttributesSourceTypeNagios         UpdateAlertsSourceDataAttributesSourceType = "nagios"
 	UpdateAlertsSourceDataAttributesSourceTypeNewRelic       UpdateAlertsSourceDataAttributesSourceType = "new_relic"
@@ -39606,6 +40033,8 @@ func (e UpdateAlertsSourceDataAttributesSourceType) Valid() bool {
 	case UpdateAlertsSourceDataAttributesSourceTypeGrafana:
 		return true
 	case UpdateAlertsSourceDataAttributesSourceTypeHoneycomb:
+		return true
+	case UpdateAlertsSourceDataAttributesSourceTypeKibana:
 		return true
 	case UpdateAlertsSourceDataAttributesSourceTypeMonteCarlo:
 		return true
@@ -40707,6 +41136,24 @@ func (e UpdateDashboardPanelDataAttributesParamsDisplay) Valid() bool {
 	case UpdateDashboardPanelDataAttributesParamsDisplayStackedColumnChart:
 		return true
 	case UpdateDashboardPanelDataAttributesParamsDisplayTable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateDashboardPanelDataAttributesParamsDowntimeEnd.
+const (
+	UpdateDashboardPanelDataAttributesParamsDowntimeEndMitigated UpdateDashboardPanelDataAttributesParamsDowntimeEnd = "mitigated"
+	UpdateDashboardPanelDataAttributesParamsDowntimeEndResolved  UpdateDashboardPanelDataAttributesParamsDowntimeEnd = "resolved"
+)
+
+// Valid indicates whether the value is a known member of the UpdateDashboardPanelDataAttributesParamsDowntimeEnd enum.
+func (e UpdateDashboardPanelDataAttributesParamsDowntimeEnd) Valid() bool {
+	switch e {
+	case UpdateDashboardPanelDataAttributesParamsDowntimeEndMitigated:
+		return true
+	case UpdateDashboardPanelDataAttributesParamsDowntimeEndResolved:
 		return true
 	default:
 		return false
@@ -48795,6 +49242,45 @@ func (e UpdateQuipPageTaskParamsTaskType) Valid() bool {
 	}
 }
 
+// Defines values for UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds.
+const (
+	UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKindsNormal    UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds = "normal"
+	UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKindsScheduled UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds = "scheduled"
+	UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKindsTest      UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds = "test"
+)
+
+// Valid indicates whether the value is a known member of the UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds enum.
+func (e UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds) Valid() bool {
+	switch e {
+	case UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKindsNormal:
+		return true
+	case UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKindsScheduled:
+		return true
+	case UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKindsTest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateRetrospectiveConfigurationDataAttributesRulesStatuses.
+const (
+	UpdateRetrospectiveConfigurationDataAttributesRulesStatusesCancelled UpdateRetrospectiveConfigurationDataAttributesRulesStatuses = "cancelled"
+	UpdateRetrospectiveConfigurationDataAttributesRulesStatusesResolved  UpdateRetrospectiveConfigurationDataAttributesRulesStatuses = "resolved"
+)
+
+// Valid indicates whether the value is a known member of the UpdateRetrospectiveConfigurationDataAttributesRulesStatuses enum.
+func (e UpdateRetrospectiveConfigurationDataAttributesRulesStatuses) Valid() bool {
+	switch e {
+	case UpdateRetrospectiveConfigurationDataAttributesRulesStatusesCancelled:
+		return true
+	case UpdateRetrospectiveConfigurationDataAttributesRulesStatusesResolved:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UpdateRetrospectiveConfigurationDataType.
 const (
 	UpdateRetrospectiveConfigurationDataTypeRetrospectiveConfigurations UpdateRetrospectiveConfigurationDataType = "retrospective_configurations"
@@ -48874,6 +49360,7 @@ func (e UpdateRetrospectiveStepDataType) Valid() bool {
 const (
 	UpdateRoleDataAttributesAiAutomationsPermissionsManage UpdateRoleDataAttributesAiAutomationsPermissions = "manage"
 	UpdateRoleDataAttributesAiAutomationsPermissionsRead   UpdateRoleDataAttributesAiAutomationsPermissions = "read"
+	UpdateRoleDataAttributesAiAutomationsPermissionsRun    UpdateRoleDataAttributesAiAutomationsPermissions = "run"
 )
 
 // Valid indicates whether the value is a known member of the UpdateRoleDataAttributesAiAutomationsPermissions enum.
@@ -48882,6 +49369,8 @@ func (e UpdateRoleDataAttributesAiAutomationsPermissions) Valid() bool {
 	case UpdateRoleDataAttributesAiAutomationsPermissionsManage:
 		return true
 	case UpdateRoleDataAttributesAiAutomationsPermissionsRead:
+		return true
+	case UpdateRoleDataAttributesAiAutomationsPermissionsRun:
 		return true
 	default:
 		return false
@@ -52679,6 +53168,7 @@ const (
 	ListAlertEventsFeedParamsFilterActionCleared                   ListAlertEventsFeedParamsFilterAction = "cleared"
 	ListAlertEventsFeedParamsFilterActionCreated                   ListAlertEventsFeedParamsFilterAction = "created"
 	ListAlertEventsFeedParamsFilterActionDeferred                  ListAlertEventsFeedParamsFilterAction = "deferred"
+	ListAlertEventsFeedParamsFilterActionDetailsUpdated            ListAlertEventsFeedParamsFilterAction = "details_updated"
 	ListAlertEventsFeedParamsFilterActionEmailed                   ListAlertEventsFeedParamsFilterAction = "emailed"
 	ListAlertEventsFeedParamsFilterActionEscalated                 ListAlertEventsFeedParamsFilterAction = "escalated"
 	ListAlertEventsFeedParamsFilterActionEscalationPolicyPaged     ListAlertEventsFeedParamsFilterAction = "escalation_policy_paged"
@@ -52737,6 +53227,8 @@ func (e ListAlertEventsFeedParamsFilterAction) Valid() bool {
 	case ListAlertEventsFeedParamsFilterActionCreated:
 		return true
 	case ListAlertEventsFeedParamsFilterActionDeferred:
+		return true
+	case ListAlertEventsFeedParamsFilterActionDetailsUpdated:
 		return true
 	case ListAlertEventsFeedParamsFilterActionEmailed:
 		return true
@@ -55291,13 +55783,16 @@ type AiAutomationAttributes struct {
 			Operator  string                    `json:"operator"`
 			Values    []string                  `json:"values"`
 		} `json:"conditions"`
-		CooldownSeconds  int                                                        `json:"cooldown_seconds"`
-		EventName        nullable.Nullable[AiAutomationAttributesTriggersEventName] `json:"event_name"`
-		ID               string                                                     `json:"id"`
-		NextRunAt        nullable.Nullable[time.Time]                               `json:"next_run_at"`
-		ScheduleRrule    nullable.Nullable[string]                                  `json:"schedule_rrule"`
-		ScheduleTimezone nullable.Nullable[string]                                  `json:"schedule_timezone"`
-		Source           AiAutomationAttributesTriggersSource                       `json:"source"`
+		CooldownSeconds int                                                        `json:"cooldown_seconds"`
+		EventName       nullable.Nullable[AiAutomationAttributesTriggersEventName] `json:"event_name"`
+		ID              string                                                     `json:"id"`
+		NextRunAt       nullable.Nullable[time.Time]                               `json:"next_run_at"`
+
+		// RepeatIntervalMinutes Incident triggers only. Minutes between repeat runs while the incident is active and still matches; null when the trigger doesn't repeat.
+		RepeatIntervalMinutes nullable.Nullable[int]               `json:"repeat_interval_minutes,omitempty"`
+		ScheduleRrule         nullable.Nullable[string]            `json:"schedule_rrule"`
+		ScheduleTimezone      nullable.Nullable[string]            `json:"schedule_timezone"`
+		Source                AiAutomationAttributesTriggersSource `json:"source"`
 
 		// WebhookSecretConfigured Webhook triggers only. The secret itself is never returned; generate one with POST /v1/ai/automations/{id}/triggers/{trigger_id}/webhook_secret.
 		WebhookSecretConfigured *bool `json:"webhook_secret_configured,omitempty"`
@@ -56048,7 +56543,7 @@ type Alert struct {
 	// AcknowledgedAt When the alert was first acknowledged. Null if it has never been acknowledged. An alert that is retriggered and acknowledged again keeps its original acknowledgement timestamp.
 	AcknowledgedAt nullable.Nullable[time.Time] `json:"acknowledged_at,omitempty"`
 
-	// AlertFieldValues Custom alert field values associated with the alert. Only present when the enable_alert_fields feature flag is enabled for the team.
+	// AlertFieldValues Custom alert field values associated with the alert.
 	AlertFieldValues nullable.Nullable[[]struct {
 		// AlertFieldID ID of the custom alert field
 		AlertFieldID string `json:"alert_field_id"`
@@ -56073,7 +56568,7 @@ type Alert struct {
 	// AlertUrgencyID The ID of the alert urgency
 	AlertUrgencyID nullable.Nullable[string] `json:"alert_urgency_id,omitempty"`
 
-	// AlertingTargets Alerting targets associated with the alert. Only present when advanced routing is enabled for the team.
+	// AlertingTargets Alerting targets associated with the alert. Types can include team, user, escalation_policy, service, functionality, slack_channel, microsoft_teams_channel, and google_chat_space. Only present when advanced routing is enabled for the team.
 	AlertingTargets nullable.Nullable[[]struct {
 		// ID ID of the alerting target
 		ID string `json:"id"`
@@ -56140,7 +56635,7 @@ type Alert struct {
 	// NotificationTargetID Only available for organizations with Rootly On-Call enabled. The identifier of the notification target object.
 	NotificationTargetID nullable.Nullable[string] `json:"notification_target_id,omitempty"`
 
-	// NotificationTargetType Only available for organizations with Rootly On-Call enabled. Can be one of Group, Service, EscalationPolicy, Functionality, User.
+	// NotificationTargetType Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces.
 	NotificationTargetType nullable.Nullable[AlertNotificationTargetType] `json:"notification_target_type,omitempty"`
 
 	// NotifiedUsers Users who were notified about the alert. Included on all non-list responses (show, create, update, resolve, etc.); on list responses only when `include=notified_users` is requested.
@@ -56206,7 +56701,7 @@ type Alert_Labels_Value struct {
 // AlertNoise Whether the alert is marked as noise
 type AlertNoise string
 
-// AlertNotificationTargetType Only available for organizations with Rootly On-Call enabled. Can be one of Group, Service, EscalationPolicy, Functionality, User.
+// AlertNotificationTargetType Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces.
 type AlertNotificationTargetType string
 
 // AlertSource The source of the alert
@@ -56230,7 +56725,7 @@ type AlertConfiguration struct {
 	} `json:"alert_acknowledgment,omitempty"`
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 
-	// DefaultUserNotificationSettings Channel defaults for new users, per urgency level. Omitted levels keep the built-in defaults; existing users are never changed. Present and accepted only while org-default-notification-settings is on for the team.
+	// DefaultUserNotificationSettings Channel defaults for new users, per urgency level. Omitted levels keep the built-in defaults; existing users are never changed. Only available to organizations with organization-wide default notification settings enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.
 	DefaultUserNotificationSettings *struct {
 		// AudibleContactTypes Channels enabled on a newly created user's audible notification rule. At least one channel is required.
 		AudibleContactTypes []AlertConfigurationDefaultUserNotificationSettingsAudibleContactTypes `json:"audible_contact_types,omitempty"`
@@ -56238,14 +56733,14 @@ type AlertConfiguration struct {
 		// QuietContactTypes Channels enabled on a newly created user's quiet notification rule. At least one channel is required.
 		QuietContactTypes []AlertConfigurationDefaultUserNotificationSettingsQuietContactTypes `json:"quiet_contact_types,omitempty"`
 
-		// RequireCriticalAlertOrCallOnFirstAudibleLevel Whether users must keep Critical Alerts or Phone Call enabled on level 1 of their audible notification rules. Defaults to true when omitted; updates that omit this key keep the stored value. Only organization owners and admins who can update the alert configuration can change it, and only while the rollout flag is on.
+		// RequireCriticalAlertOrCallOnFirstAudibleLevel Whether users must keep Critical Alerts or Phone Call enabled on level 1 of their audible notification rules. Defaults to true when omitted; updates that omit this key keep the stored value. Only organization owners and admins who can update the alert configuration can change it, and only for organizations with the critical alert or call requirement enabled. Contact support if you need it enabled.
 		RequireCriticalAlertOrCallOnFirstAudibleLevel *bool `json:"require_critical_alert_or_call_on_first_audible_level,omitempty"`
 	} `json:"default_user_notification_settings,omitempty"`
 
 	// ManualPagingFormSettings Stored entity types for the manual paging form, as configured; at least one is required. The form itself may hide a type the team cannot use yet, such as functionality.
 	ManualPagingFormSettings []AlertConfigurationManualPagingFormSettings `json:"manual_paging_form_settings,omitempty"`
 
-	// ManualPagingUrgencyIDs Alert urgency ids allowed when manually paging. Empty means all; deleted urgencies are left out. Present and accepted only while the manual-page-urgency-allowlist feature is on for the team.
+	// ManualPagingUrgencyIDs Alert urgency ids allowed when manually paging. Empty means all; deleted urgencies are left out. Only available to organizations with the manual paging urgency allowlist enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.
 	ManualPagingUrgencyIDs []openapi_types.UUID `json:"manual_paging_urgency_ids,omitempty"`
 	UpdatedAt              *time.Time           `json:"updated_at,omitempty"`
 }
@@ -56583,6 +57078,9 @@ type AlertGroup struct {
 	// OwnerGroupIDs Teams that own this alert group. Admins of an owning team can manage it, and an owned alert group can only target destinations that belong to its owning teams. Only available when owning teams for alert groups are enabled for the organization.
 	OwnerGroupIDs []openapi_types.UUID `json:"owner_group_ids,omitempty"`
 
+	// Position Where this rule sits in the evaluation order, starting at 1. Null until alert grouping rule ordering is enabled for the organization; rules are then checked from the lowest position up, and new rules are added at the end.
+	Position nullable.Nullable[int] `json:"position,omitempty"`
+
 	// Slug The slug of the alert group
 	Slug    *string `json:"slug,omitempty"`
 	Targets []struct {
@@ -56818,6 +57316,12 @@ type AlertRoute struct {
 			// CatalogType Dynamic destinations only. The catalog the matched entity belongs to
 			CatalogType *AlertRouteRulesDestinationsCatalogType `json:"catalog_type,omitempty"`
 
+			// FallbackTargetID Dynamic destinations only. The ID of the fallback target
+			FallbackTargetID nullable.Nullable[openapi_types.UUID] `json:"fallback_target_id,omitempty"`
+
+			// FallbackTargetType Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization
+			FallbackTargetType nullable.Nullable[AlertRouteRulesDestinationsFallbackTargetType] `json:"fallback_target_type,omitempty"`
+
 			// ID The ID of the destination. Returned when show_nested_ids is true
 			ID *openapi_types.UUID `json:"id,omitempty"`
 
@@ -56860,7 +57364,7 @@ type AlertRoute struct {
 		// Deprecated: Ignored under advanced routing (rules always evaluate) - disable the alert route instead. Still honoured on legacy routing.
 		Enabled *bool `json:"enabled,omitempty"`
 
-		// FallbackRule Whether this is a fallback rule
+		// FallbackRule Whether this is the fallback rule. The fallback rule is evaluated after every other rule, has no condition groups or alert sources, and supports the same destinations as other rules, including `dynamic`
 		FallbackRule *bool `json:"fallback_rule,omitempty"`
 
 		// Name The name of the alert routing rule
@@ -56888,6 +57392,9 @@ type AlertRouteRulesConditionGroupsConditionsPropertyFieldType string
 
 // AlertRouteRulesDestinationsCatalogType Dynamic destinations only. The catalog the matched entity belongs to
 type AlertRouteRulesDestinationsCatalogType string
+
+// AlertRouteRulesDestinationsFallbackTargetType Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization
+type AlertRouteRulesDestinationsFallbackTargetType string
 
 // AlertRouteRulesDestinationsMatchKeysSourceKind Where the alert value comes from
 type AlertRouteRulesDestinationsMatchKeysSourceKind string
@@ -57368,6 +57875,9 @@ type AlertsSource struct {
 
 	// Enabled Whether the alert source is enabled. Disabled sources do not create alerts from incoming events.
 	Enabled *bool `json:"enabled,omitempty"`
+
+	// MonitorIdentifierPath JSON Path to a value in the request body that identifies the monitor or rule that fired, and stays the same every time it fires. Unlike the deduplication key, it is not used to deduplicate or resolve alerts. Currently read for generic webhook sources only.
+	MonitorIdentifierPath nullable.Nullable[string] `json:"monitor_identifier_path,omitempty"`
 
 	// Name The name of the alert source
 	Name string `json:"name"`
@@ -58991,6 +59501,9 @@ type CatalogField struct {
 	CatalogType *CatalogFieldCatalogType `json:"catalog_type,omitempty"`
 	CreatedAt   string                   `json:"created_at"`
 
+	// Description Helper text shown under the property when filling in a catalog entry.
+	Description nullable.Nullable[string] `json:"description,omitempty"`
+
 	// ExternalID An external identifier for this catalog field. Must be unique within the scope.
 	ExternalID nullable.Nullable[string] `json:"external_id,omitempty"`
 	Kind       CatalogFieldKind          `json:"kind"`
@@ -59079,6 +59592,9 @@ type CatalogProperty struct {
 	// CatalogType The type of catalog the property belongs to.
 	CatalogType *CatalogPropertyCatalogType `json:"catalog_type,omitempty"`
 	CreatedAt   string                      `json:"created_at"`
+
+	// Description Helper text shown under the property when filling in a catalog entry.
+	Description nullable.Nullable[string] `json:"description,omitempty"`
 
 	// ExternalID An external identifier for this catalog property. Must be unique within the scope.
 	ExternalID nullable.Nullable[string] `json:"external_id,omitempty"`
@@ -59472,6 +59988,9 @@ type CommunicationsTemplate struct {
 				// EmailSubject Email subject for the stage
 				EmailSubject nullable.Nullable[string] `json:"email_subject,omitempty"`
 
+				// SlackBlocks Slack Block Kit JSON for the stage, with Liquid support. slack_content is sent as the notification text.
+				SlackBlocks nullable.Nullable[string] `json:"slack_blocks,omitempty"`
+
 				// SlackContent Slack content for the stage
 				SlackContent nullable.Nullable[string] `json:"slack_content,omitempty"`
 
@@ -59799,11 +60318,14 @@ type CreateConfluencePageTaskParams struct {
 	} `json:"ancestor,omitempty"`
 
 	// Content The page content
-	Content          *string `json:"content,omitempty"`
-	CreateAsLiveDoc  *bool   `json:"create_as_live_doc,omitempty"`
-	IncludeFollowUps *bool   `json:"include_follow_ups,omitempty"`
-	IncludeOverview  *bool   `json:"include_overview,omitempty"`
-	IncludeTimeline  *bool   `json:"include_timeline,omitempty"`
+	Content                     *string `json:"content,omitempty"`
+	CreateAsLiveDoc             *bool   `json:"create_as_live_doc,omitempty"`
+	IncludeCauses               *bool   `json:"include_causes,omitempty"`
+	IncludeFollowUps            *bool   `json:"include_follow_ups,omitempty"`
+	IncludeOverview             *bool   `json:"include_overview,omitempty"`
+	IncludeRetrospectiveHeading *bool   `json:"include_retrospective_heading,omitempty"`
+	IncludeSummary              *bool   `json:"include_summary,omitempty"`
+	IncludeTimeline             *bool   `json:"include_timeline,omitempty"`
 
 	// Integration Specify integration id if you have more than one Confluence instance
 	Integration *struct {
@@ -60052,11 +60574,14 @@ type CreateGoogleDocsPageTaskParams struct {
 		ID   *string `json:"id,omitempty"`
 		Name *string `json:"name,omitempty"`
 	} `json:"drive,omitempty"`
-	IncludeFollowUps          *bool `json:"include_follow_ups,omitempty"`
-	IncludeOverview           *bool `json:"include_overview,omitempty"`
-	IncludeTimeline           *bool `json:"include_timeline,omitempty"`
-	MarkPostMortemAsPublished *bool `json:"mark_post_mortem_as_published,omitempty"`
-	ParentFolder              *struct {
+	IncludeCauses               *bool `json:"include_causes,omitempty"`
+	IncludeFollowUps            *bool `json:"include_follow_ups,omitempty"`
+	IncludeOverview             *bool `json:"include_overview,omitempty"`
+	IncludeRetrospectiveHeading *bool `json:"include_retrospective_heading,omitempty"`
+	IncludeSummary              *bool `json:"include_summary,omitempty"`
+	IncludeTimeline             *bool `json:"include_timeline,omitempty"`
+	MarkPostMortemAsPublished   *bool `json:"mark_post_mortem_as_published,omitempty"`
+	ParentFolder                *struct {
 		ID   *string `json:"id,omitempty"`
 		Name *string `json:"name,omitempty"`
 	} `json:"parent_folder,omitempty"`
@@ -60627,6 +61152,8 @@ type CreateMotionTaskTaskParamsTaskType string
 type CreateNotionPageTaskParams struct {
 	// Content Custom page content with liquid templating support. When provided, only this content will be rendered (no default sections)
 	Content                   *string `json:"content,omitempty"`
+	IncludeFollowUps          *bool   `json:"include_follow_ups,omitempty"`
+	IncludeTimeline           *bool   `json:"include_timeline,omitempty"`
 	MarkPostMortemAsPublished *bool   `json:"mark_post_mortem_as_published,omitempty"`
 
 	// ParentPage The parent page id and display name
@@ -61639,8 +62166,9 @@ type DashboardPanel struct {
 			GroupBy *DashboardPanel_Params_Datasets_GroupBy `json:"group_by,omitempty"`
 			Name    nullable.Nullable[string]               `json:"name,omitempty"`
 		} `json:"datasets,omitempty"`
-		Description *string                      `json:"description,omitempty"`
-		Display     *DashboardPanelParamsDisplay `json:"display,omitempty"`
+		Description *string                          `json:"description,omitempty"`
+		Display     *DashboardPanelParamsDisplay     `json:"display,omitempty"`
+		DowntimeEnd *DashboardPanelParamsDowntimeEnd `json:"downtime_end,omitempty"`
 		Legend      *struct {
 			Groups *DashboardPanelParamsLegendGroups `json:"groups,omitempty"`
 		} `json:"legend,omitempty"`
@@ -61688,6 +62216,9 @@ type DashboardPanel_Params_Datasets_GroupBy struct {
 
 // DashboardPanelParamsDisplay defines model for DashboardPanel.Params.Display.
 type DashboardPanelParamsDisplay string
+
+// DashboardPanelParamsDowntimeEnd defines model for DashboardPanel.Params.DowntimeEnd.
+type DashboardPanelParamsDowntimeEnd string
 
 // DashboardPanelParamsLegendGroups defines model for DashboardPanel.Params.Legend.Groups.
 type DashboardPanelParamsLegendGroups string
@@ -63738,6 +64269,15 @@ type Incident struct {
 	// ClosedBy The user who closed the incident
 	ClosedBy nullable.Nullable[map[string]any] `json:"closed_by,omitempty"`
 
+	// CodaDocID Coda doc ID
+	CodaDocID nullable.Nullable[string] `json:"coda_doc_id,omitempty"`
+
+	// CodaDocURL Coda doc URL
+	CodaDocURL nullable.Nullable[string] `json:"coda_doc_url,omitempty"`
+
+	// CodaPageID Coda page ID
+	CodaPageID nullable.Nullable[string] `json:"coda_page_id,omitempty"`
+
 	// ConfluencePageID Confluence page ID
 	ConfluencePageID nullable.Nullable[string] `json:"confluence_page_id,omitempty"`
 
@@ -63914,6 +64454,12 @@ type Incident struct {
 
 	// MutedServiceIDs The Service IDs to mute alerts for during maintenance. Alerts for these services will still be triggered and attached to the incident, but won't page responders.
 	MutedServiceIDs nullable.Nullable[[]string] `json:"muted_service_ids,omitempty"`
+
+	// NotionPageID Notion page ID
+	NotionPageID nullable.Nullable[string] `json:"notion_page_id,omitempty"`
+
+	// NotionPageURL Notion page URL
+	NotionPageURL nullable.Nullable[string] `json:"notion_page_url,omitempty"`
 
 	// OpsgenieAlertID Opsgenie alert ID
 	OpsgenieAlertID nullable.Nullable[string] `json:"opsgenie_alert_id,omitempty"`
@@ -64697,6 +65243,15 @@ type IncidentPermissionSetResponseDataType string
 
 // IncidentPostMortem defines model for incident_post_mortem.
 type IncidentPostMortem struct {
+	// CodaDocID ID of the Coda doc the retrospective was exported to
+	CodaDocID nullable.Nullable[string] `json:"coda_doc_id,omitempty"`
+
+	// CodaDocURL URL of the Coda doc the retrospective was exported to
+	CodaDocURL nullable.Nullable[string] `json:"coda_doc_url,omitempty"`
+
+	// CodaPageID ID of the Coda page the retrospective was exported to
+	CodaPageID nullable.Nullable[string] `json:"coda_page_id,omitempty"`
+
 	// Content The content of the incident retrospective (Only if internal)
 	Content nullable.Nullable[string] `json:"content,omitempty"`
 
@@ -64705,6 +65260,12 @@ type IncidentPostMortem struct {
 
 	// MitigatedAt Date of mitigation
 	MitigatedAt nullable.Nullable[string] `json:"mitigated_at,omitempty"`
+
+	// NotionPageID ID of the Notion page the retrospective was exported to
+	NotionPageID nullable.Nullable[string] `json:"notion_page_id,omitempty"`
+
+	// NotionPageURL URL of the Notion page the retrospective was exported to
+	NotionPageURL nullable.Nullable[string] `json:"notion_page_url,omitempty"`
 
 	// ResolvedAt Date of resolution
 	ResolvedAt nullable.Nullable[string] `json:"resolved_at,omitempty"`
@@ -64760,6 +65321,58 @@ type IncidentPostMortemShowTimelineOrder string
 
 // IncidentPostMortemStatus The status of the incident retrospective
 type IncidentPostMortemStatus string
+
+// IncidentPostMortemComment defines model for incident_post_mortem_comment.
+type IncidentPostMortemComment struct {
+	// AuthorEmail Email of the comment author
+	AuthorEmail nullable.Nullable[string] `json:"author_email,omitempty"`
+
+	// AuthorName Display name of the comment author
+	AuthorName nullable.Nullable[string] `json:"author_name,omitempty"`
+
+	// Content The comment text. Mentions appear as @[Name](user:id) tokens
+	Content string `json:"content"`
+
+	// CreatedAt Date of creation
+	CreatedAt string `json:"created_at"`
+
+	// ParentID ID of the comment that opened the thread. Null for that first comment
+	ParentID nullable.Nullable[string] `json:"parent_id"`
+
+	// QuotedText The retrospective text the thread is anchored to
+	QuotedText nullable.Nullable[string] `json:"quoted_text,omitempty"`
+
+	// Resolved Whether the thread is resolved
+	Resolved bool `json:"resolved"`
+
+	// ResolvedAt When the thread was resolved
+	ResolvedAt nullable.Nullable[string] `json:"resolved_at,omitempty"`
+
+	// ThreadID ID of the comment thread
+	ThreadID string `json:"thread_id"`
+
+	// UpdatedAt Date of last update
+	UpdatedAt string `json:"updated_at"`
+
+	// UserID ID of the comment author, when they are a member of the team
+	UserID nullable.Nullable[int] `json:"user_id,omitempty"`
+}
+
+// IncidentPostMortemCommentList defines model for incident_post_mortem_comment_list.
+type IncidentPostMortemCommentList struct {
+	Data []struct {
+		Attributes IncidentPostMortemComment `json:"attributes"`
+
+		// ID Unique ID of the comment
+		ID   string                                `json:"id"`
+		Type IncidentPostMortemCommentListDataType `json:"type"`
+	} `json:"data"`
+	Links Links `json:"links"`
+	Meta  Meta  `json:"meta"`
+}
+
+// IncidentPostMortemCommentListDataType defines model for IncidentPostMortemCommentList.Data.Type.
+type IncidentPostMortemCommentListDataType string
 
 // IncidentPostMortemList defines model for incident_post_mortem_list.
 type IncidentPostMortemList struct {
@@ -64929,6 +65542,9 @@ type IncidentRoleTask struct {
 	// Description The description of incident task
 	Description    nullable.Nullable[string] `json:"description,omitempty"`
 	IncidentRoleID *string                   `json:"incident_role_id,omitempty"`
+
+	// Position Position of the incident task
+	Position nullable.Nullable[int] `json:"position,omitempty"`
 
 	// Priority The priority of the incident task
 	Priority *IncidentRoleTaskPriority `json:"priority,omitempty"`
@@ -66025,6 +66641,9 @@ type MeetingRecording struct {
 	// EndedAt When the recording ended
 	EndedAt nullable.Nullable[time.Time] `json:"ended_at,omitempty"`
 
+	// MeetingCallID ID of the call on the incident that this recording belongs to. Null for the incident bridge.
+	MeetingCallID nullable.Nullable[openapi_types.UUID] `json:"meeting_call_id,omitempty"`
+
 	// MeetingURL Original meeting URL
 	MeetingURL nullable.Nullable[string] `json:"meeting_url,omitempty"`
 
@@ -66046,7 +66665,7 @@ type MeetingRecording struct {
 	// Status Current recording lifecycle status
 	Status MeetingRecordingStatus `json:"status"`
 
-	// Title Human-readable label for the recording session
+	// Title Human-readable label for the recording session. For a recording on an additional call, the call name when the session has no label of its own.
 	Title nullable.Nullable[string] `json:"title,omitempty"`
 
 	// TranscriptDeletedAt When the retention policy deleted the transcript, summary and video. Platform, times and duration are kept. Null if not deleted.
@@ -66088,6 +66707,9 @@ type MeetingRecordingDetail struct {
 	// EndedAt When the recording ended
 	EndedAt nullable.Nullable[time.Time] `json:"ended_at,omitempty"`
 
+	// MeetingCallID ID of the call on the incident that this recording belongs to. Null for the incident bridge.
+	MeetingCallID nullable.Nullable[openapi_types.UUID] `json:"meeting_call_id,omitempty"`
+
 	// MeetingURL Original meeting URL
 	MeetingURL nullable.Nullable[string] `json:"meeting_url,omitempty"`
 
@@ -66118,7 +66740,7 @@ type MeetingRecordingDetail struct {
 	// Status Current recording lifecycle status
 	Status MeetingRecordingDetailStatus `json:"status"`
 
-	// Title Human-readable label for the recording session
+	// Title Human-readable label for the recording session. For a recording on an additional call, the call name when the session has no label of its own.
 	Title nullable.Nullable[string] `json:"title,omitempty"`
 
 	// Transcript Array of speaker segments when populated, empty object when no transcript exists. An empty array after the transcript retention policy deleted the transcript.
@@ -66320,7 +66942,7 @@ type NewAiAutomation struct {
 			// NextRunAt Ignored on write.
 			NextRunAt nullable.Nullable[time.Time] `json:"next_run_at,omitempty"`
 
-			// OwnerUserID Ignored on write.
+			// OwnerUserID User who is told when a run fails or the automation pauses. Must be a member who can manage automations. Defaults to the creator. null is ignored on write.
 			OwnerUserID nullable.Nullable[int] `json:"owner_user_id,omitempty"`
 			Prompt      string                 `json:"prompt"`
 
@@ -66377,6 +66999,9 @@ type NewAiAutomation struct {
 
 				// NextRunAt Read-only; accepted and ignored so GET documents can be sent back.
 				NextRunAt nullable.Nullable[time.Time] `json:"next_run_at,omitempty"`
+
+				// RepeatIntervalMinutes Incident triggers only, except incident.resolved and incident.cancelled. After a run, runs again every this many minutes while the incident is active and the trigger's conditions still match. Omit or send null to run once per event.
+				RepeatIntervalMinutes nullable.Nullable[int] `json:"repeat_interval_minutes,omitempty"`
 
 				// ScheduleFrequency Preset alternative to schedule_rrule.
 				ScheduleFrequency *NewAiAutomationDataAttributesTriggersScheduleFrequency `json:"schedule_frequency,omitempty"`
@@ -66590,15 +67215,15 @@ type NewAlert struct {
 			// NotificationTargetID Only available for organizations with Rootly On-Call enabled. The _identifier_ of the notification target object.
 			NotificationTargetID nullable.Nullable[string] `json:"notification_target_id,omitempty"`
 
-			// NotificationTargetType Only available for organizations with Rootly On-Call enabled. Can be one of Group, Service, EscalationPolicy, Functionality, User. Please contact support if you encounter issues using `Functionality` as a notification target type.
+			// NotificationTargetType Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces.
 			NotificationTargetType nullable.Nullable[NewAlertDataAttributesNotificationTargetType] `json:"notification_target_type,omitempty"`
 
-			// NotificationTargets Only available for organizations with Rootly On-Call enabled. Page multiple destinations (any combination of Group, Service, EscalationPolicy, Functionality, or User) in a single request. `Functionality` targets require the `enable_paging_functionalities` feature; a request that includes one while it is disabled is rejected. Applies to alert creation only. When provided, this takes precedence over the singular `notification_target_type` / `notification_target_id` fields.
+			// NotificationTargets Only available for organizations with Rootly On-Call enabled. Page multiple destinations (any combination of Group, Service, EscalationPolicy, Functionality, or User) in a single request. Applies to alert creation only. When provided, this takes precedence over the singular `notification_target_type` / `notification_target_id` fields.
 			NotificationTargets nullable.Nullable[[]struct {
 				// ID The identifier of the notification target object.
 				ID string `json:"id"`
 
-				// Type The type of the notification target. Can be one of Group, Service, EscalationPolicy, Functionality, User.
+				// Type Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces.
 				Type NewAlertDataAttributesNotificationTargetsType `json:"type"`
 			}] `json:"notification_targets,omitempty"`
 
@@ -66656,10 +67281,10 @@ type NewAlert_Data_Attributes_Labels_Value struct {
 // NewAlertDataAttributesNoise Whether the alert is marked as noise
 type NewAlertDataAttributesNoise string
 
-// NewAlertDataAttributesNotificationTargetType Only available for organizations with Rootly On-Call enabled. Can be one of Group, Service, EscalationPolicy, Functionality, User. Please contact support if you encounter issues using `Functionality` as a notification target type.
+// NewAlertDataAttributesNotificationTargetType Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces.
 type NewAlertDataAttributesNotificationTargetType string
 
-// NewAlertDataAttributesNotificationTargetsType The type of the notification target. Can be one of Group, Service, EscalationPolicy, Functionality, User.
+// NewAlertDataAttributesNotificationTargetsType Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces.
 type NewAlertDataAttributesNotificationTargetsType string
 
 // NewAlertDataAttributesSource The source of the alert
@@ -66767,6 +67392,9 @@ type NewAlertGroup struct {
 
 			// OwnerGroupIDs Teams that own this alert group. Admins of an owning team can manage it, and an owned alert group can only target destinations that belong to its owning teams. Only available when owning teams for alert groups are enabled for the organization.
 			OwnerGroupIDs []openapi_types.UUID `json:"owner_group_ids,omitempty"`
+
+			// Position Where this rule sits in the evaluation order, starting at 1. Rules are checked from the lowest position up. Setting it moves the rule and renumbers the others. A different position is only accepted once alert grouping rule ordering is enabled for the organization; sending the rule's current position is always accepted. Null is treated like leaving the field out.
+			Position *int `json:"position,omitempty"`
 			// Deprecated: `slug` is derived from `name`; any submitted value is ignored. This property will be removed from the request schema in a future version.
 			Slug    nullable.Nullable[string] `json:"slug,omitempty"`
 			Targets []struct {
@@ -66914,6 +67542,12 @@ type NewAlertRoute struct {
 					// CatalogType Dynamic destinations only. The catalog the matched entity belongs to
 					CatalogType *NewAlertRouteDataAttributesRulesDestinationsCatalogType `json:"catalog_type,omitempty"`
 
+					// FallbackTargetID Dynamic destinations only. The ID of the fallback target
+					FallbackTargetID nullable.Nullable[openapi_types.UUID] `json:"fallback_target_id,omitempty"`
+
+					// FallbackTargetType Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization
+					FallbackTargetType nullable.Nullable[NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType] `json:"fallback_target_type,omitempty"`
+
 					// MatchKeys Dynamic destinations only. How alert values are matched to catalog entity properties. An alert routes to the entities that match every key. Each key uses a different property. A second key is only available when dynamic alert routing is enabled for the organization
 					MatchKeys []struct {
 						// Normalizers How the alert value is cleaned up before it is compared with the catalog property. Only available when dynamic alert routing is enabled for the organization; otherwise the booleans are ignored and a prefix or suffix is rejected
@@ -66953,7 +67587,7 @@ type NewAlertRoute struct {
 				// Deprecated: Ignored under advanced routing (rules always evaluate) - disable the alert route instead. Still honoured on legacy routing.
 				Enabled *bool `json:"enabled,omitempty"`
 
-				// FallbackRule Whether this is a fallback rule
+				// FallbackRule Whether this is the fallback rule. The fallback rule is evaluated after every other rule, has no condition groups or alert sources, and supports the same destinations as other rules, including `dynamic`
 				FallbackRule *bool `json:"fallback_rule,omitempty"`
 
 				// Name The name of the alert routing rule
@@ -66984,6 +67618,9 @@ type NewAlertRouteDataAttributesRulesConditionGroupsConditionsPropertyFieldType 
 
 // NewAlertRouteDataAttributesRulesDestinationsCatalogType Dynamic destinations only. The catalog the matched entity belongs to
 type NewAlertRouteDataAttributesRulesDestinationsCatalogType string
+
+// NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization
+type NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType string
 
 // NewAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKind Where the alert value comes from
 type NewAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKind string
@@ -67154,6 +67791,9 @@ type NewAlertsSource struct {
 
 			// Enabled Whether the alert source is enabled. Disabled sources do not create alerts from incoming events.
 			Enabled *bool `json:"enabled,omitempty"`
+
+			// MonitorIdentifierPath JSON Path to a value in the request body that identifies the monitor or rule that fired, and stays the same every time it fires. Unlike the deduplication key, it is not used to deduplicate or resolve alerts. Currently read for generic webhook sources only.
+			MonitorIdentifierPath nullable.Nullable[string] `json:"monitor_identifier_path,omitempty"`
 
 			// Name The name of the alert source
 			Name string `json:"name"`
@@ -67543,6 +68183,9 @@ type NewCatalogField struct {
 			// CatalogType The type of catalog the field belongs to.
 			CatalogType *NewCatalogFieldDataAttributesCatalogType `json:"catalog_type,omitempty"`
 
+			// Description Helper text shown under the property when filling in a catalog entry.
+			Description nullable.Nullable[string] `json:"description,omitempty"`
+
 			// ExternalID An external identifier for this catalog field. Must be unique within the scope.
 			ExternalID nullable.Nullable[string]         `json:"external_id,omitempty"`
 			Kind       NewCatalogFieldDataAttributesKind `json:"kind"`
@@ -67581,6 +68224,9 @@ type NewCatalogProperty struct {
 		Attributes struct {
 			// CatalogType The type of catalog the property belongs to.
 			CatalogType *NewCatalogPropertyDataAttributesCatalogType `json:"catalog_type,omitempty"`
+
+			// Description Helper text shown under the property when filling in a catalog entry.
+			Description nullable.Nullable[string] `json:"description,omitempty"`
 
 			// ExternalID An external identifier for this catalog property. Must be unique within the scope.
 			ExternalID nullable.Nullable[string]            `json:"external_id,omitempty"`
@@ -67772,6 +68418,9 @@ type NewCommunicationsTemplate struct {
 
 				// EmailSubject Email subject for the stage
 				EmailSubject nullable.Nullable[string] `json:"email_subject,omitempty"`
+
+				// SlackBlocks Slack Block Kit JSON for the stage, with Liquid support. slack_content is sent as the notification text.
+				SlackBlocks nullable.Nullable[string] `json:"slack_blocks,omitempty"`
 
 				// SlackContent Slack content for the stage
 				SlackContent nullable.Nullable[string] `json:"slack_content,omitempty"`
@@ -67973,8 +68622,9 @@ type NewDashboardPanel struct {
 					GroupBy *NewDashboardPanel_Data_Attributes_Params_Datasets_GroupBy `json:"group_by,omitempty"`
 					Name    nullable.Nullable[string]                                  `json:"name,omitempty"`
 				} `json:"datasets,omitempty"`
-				Description *string                                       `json:"description,omitempty"`
-				Display     *NewDashboardPanelDataAttributesParamsDisplay `json:"display,omitempty"`
+				Description *string                                           `json:"description,omitempty"`
+				Display     *NewDashboardPanelDataAttributesParamsDisplay     `json:"display,omitempty"`
+				DowntimeEnd *NewDashboardPanelDataAttributesParamsDowntimeEnd `json:"downtime_end,omitempty"`
 				Legend      *struct {
 					Groups *NewDashboardPanelDataAttributesParamsLegendGroups `json:"groups,omitempty"`
 				} `json:"legend,omitempty"`
@@ -68025,6 +68675,9 @@ type NewDashboardPanel_Data_Attributes_Params_Datasets_GroupBy struct {
 
 // NewDashboardPanelDataAttributesParamsDisplay defines model for NewDashboardPanel.Data.Attributes.Params.Display.
 type NewDashboardPanelDataAttributesParamsDisplay string
+
+// NewDashboardPanelDataAttributesParamsDowntimeEnd defines model for NewDashboardPanel.Data.Attributes.Params.DowntimeEnd.
+type NewDashboardPanelDataAttributesParamsDowntimeEnd string
 
 // NewDashboardPanelDataAttributesParamsLegendGroups defines model for NewDashboardPanel.Data.Attributes.Params.Legend.Groups.
 type NewDashboardPanelDataAttributesParamsLegendGroups string
@@ -68237,7 +68890,7 @@ type NewEscalationPolicyLevel struct {
 			PagingStrategyConfigurationStrategy         nullable.Nullable[NewEscalationPolicyLevelDataAttributesPagingStrategyConfigurationStrategy]         `json:"paging_strategy_configuration_strategy,omitempty"`
 
 			// Position Position of the escalation policy level
-			Position int `json:"position"`
+			Position *int `json:"position,omitempty"`
 		} `json:"attributes"`
 		Type NewEscalationPolicyLevelDataType `json:"type"`
 	} `json:"data"`
@@ -68768,7 +69421,7 @@ type NewFormField struct {
 			// ValueKind The value kind of the form field
 			ValueKind *NewFormFieldDataAttributesValueKind `json:"value_kind,omitempty"`
 
-			// ValueKindCatalogID The ID of the catalog used when value_kind is `catalog_entity`
+			// ValueKindCatalogID The ID of the catalog used when value_kind is `catalog_entity`. Required when value_kind is `catalog_entity`.
 			ValueKindCatalogID nullable.Nullable[string] `json:"value_kind_catalog_id,omitempty"`
 		} `json:"attributes"`
 		Type NewFormFieldDataType `json:"type"`
@@ -69655,6 +70308,9 @@ type NewIncidentRoleTask struct {
 			Description    nullable.Nullable[string] `json:"description,omitempty"`
 			IncidentRoleID *string                   `json:"incident_role_id,omitempty"`
 
+			// Position Position of the incident task
+			Position nullable.Nullable[int] `json:"position,omitempty"`
+
 			// Priority The priority of the incident task
 			Priority *NewIncidentRoleTaskDataAttributesPriority `json:"priority,omitempty"`
 
@@ -69678,7 +70334,7 @@ type NewIncidentStatusPageEvent struct {
 			// Event The summary of the incident event
 			Event string `json:"event"`
 
-			// NotifySubscribers Notify all status pages subscribers
+			// NotifySubscribers Notify all status pages subscribers. Omitted or null is treated as false.
 			NotifySubscribers nullable.Nullable[bool] `json:"notify_subscribers,omitempty"`
 
 			// ShouldTweet For Statuspage.io integrated pages auto publishes a tweet for your update
@@ -70559,6 +71215,7 @@ type NewRetrospectiveStepDataType string
 type NewRole struct {
 	Data struct {
 		Attributes struct {
+			// AiAutomationsPermissions AI Automations permissions. Manage includes run.
 			AiAutomationsPermissions    []NewRoleDataAttributesAiAutomationsPermissions    `json:"ai_automations_permissions,omitempty"`
 			AiConnectorsPermissions     []NewRoleDataAttributesAiConnectorsPermissions     `json:"ai_connectors_permissions,omitempty"`
 			AiInvestigationsPermissions []NewRoleDataAttributesAiInvestigationsPermissions `json:"ai_investigations_permissions,omitempty"`
@@ -71349,14 +72006,23 @@ type NewSLADataType string
 type NewStatusPage struct {
 	Data struct {
 		Attributes struct {
+			// AllowEmailSubscribers Allow users to receive notifications via email
+			AllowEmailSubscribers *bool `json:"allow_email_subscribers,omitempty"`
+
 			// AllowIncidentSubscriptions Allow visitors to subscribe to updates for a single incident or scheduled maintenance
 			AllowIncidentSubscriptions *bool `json:"allow_incident_subscriptions,omitempty"`
 
 			// AllowPageSubscriptions Allow visitors to subscribe to all status page updates
 			AllowPageSubscriptions *bool `json:"allow_page_subscriptions,omitempty"`
 
+			// AllowRssAtomFeeds Allow users to access incident feeds via RSS/Atom
+			AllowRssAtomFeeds *bool `json:"allow_rss_atom_feeds,omitempty"`
+
 			// AllowSearchEngineIndex Allow search engines to include your public status page in search results
 			AllowSearchEngineIndex nullable.Nullable[bool] `json:"allow_search_engine_index,omitempty"`
+
+			// AllowSmsSubscribers Allow users to receive notifications via SMS
+			AllowSmsSubscribers *bool `json:"allow_sms_subscribers,omitempty"`
 
 			// AuthenticationEnabled Enable authentication
 			// Deprecated: Use authentication_method instead.
@@ -71405,6 +72071,9 @@ type NewStatusPage struct {
 
 			// PublicationStatus Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down.
 			PublicationStatus nullable.Nullable[NewStatusPageDataAttributesPublicationStatus] `json:"publication_status,omitempty"`
+
+			// ResolvedIncidentBannerHours Hours a resolved incident stays on the status page banner. 0 turns it off
+			ResolvedIncidentBannerHours *int `json:"resolved_incident_banner_hours,omitempty"`
 
 			// SamlAccessRules Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.
 			SamlAccessRules nullable.Nullable[[]struct {
@@ -71713,7 +72382,8 @@ type NewTeam struct {
 			// AlertUrgencyID The alert urgency id of the team
 			AlertUrgencyID nullable.Nullable[string] `json:"alert_urgency_id,omitempty"`
 
-			// AlertsEmailEnabled Enable alerts through email
+			// AlertsEmailEnabled Team alert emails are no longer supported; use an email alert source instead.
+			// Deprecated: Team alert emails are no longer supported; use an email alert source instead.
 			AlertsEmailEnabled nullable.Nullable[bool] `json:"alerts_email_enabled,omitempty"`
 
 			// AutoAddMembersScope Visibility-scoped auto-add behavior. Only present when the `enable_scoped_incident_channel_auto_add` feature flag is on for the organization. When set, it overrides `auto_add_members_when_attached`.
@@ -71815,10 +72485,13 @@ type NewTeam struct {
 				ID string `json:"id"`
 
 				// Name Slack channel name
-				Name string `json:"name"`
+				Name *string `json:"name,omitempty"`
 			}] `json:"slack_channels,omitempty"`
 			// Deprecated: `slug` is derived from `name`; any submitted value is ignored. This property will be removed from the request schema in a future version.
 			Slug nullable.Nullable[string] `json:"slug,omitempty"`
+
+			// SyncMembersWithSlackAliases Mirror team membership changes to the Slack user groups listed in `slack_aliases`. Only takes effect when the Slack user group sync feature is enabled for the organization.
+			SyncMembersWithSlackAliases *bool `json:"sync_members_with_slack_aliases,omitempty"`
 
 			// UserIDs The user ids of the members of this team.
 			UserIDs nullable.Nullable[[]int] `json:"user_ids,omitempty"`
@@ -71961,7 +72634,7 @@ type NewWorkflow struct {
 			// CommandFeedbackEnabled This will notify you back when the workflow is starting
 			CommandFeedbackEnabled nullable.Nullable[bool] `json:"command_feedback_enabled,omitempty"`
 
-			// ContinuouslyRepeat When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters.
+			// ContinuouslyRepeat When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters. Each repeat check where the conditions aren't met still counts toward repeat_condition_number_of_repeats and the workflow run limit.
 			ContinuouslyRepeat *bool `json:"continuously_repeat,omitempty"`
 
 			// Description The description of the workflow
@@ -72003,12 +72676,14 @@ type NewWorkflow struct {
 			// RepeatConditionDurationSinceFirstRun The workflow will stop repeating if its runtime since it's first workflow run exceeds the duration set in this field
 			RepeatConditionDurationSinceFirstRun nullable.Nullable[string] `json:"repeat_condition_duration_since_first_run,omitempty"`
 
-			// RepeatConditionNumberOfRepeats The workflow will stop repeating if the number of repeats exceeds the value set in this field
+			// RepeatConditionNumberOfRepeats The workflow will stop repeating if the number of repeats exceeds the value set in this field. The first run counts, and so does a run canceled because its conditions weren't met. When continuously_repeat is true, each repeat check where the conditions aren't met also counts, even though no run is created.
 			RepeatConditionNumberOfRepeats *int `json:"repeat_condition_number_of_repeats,omitempty"`
 
 			// RepeatEveryDuration Repeat workflow every duration
-			RepeatEveryDuration nullable.Nullable[string]           `json:"repeat_every_duration,omitempty"`
-			RepeatOn            []NewWorkflowDataAttributesRepeatOn `json:"repeat_on,omitempty"`
+			RepeatEveryDuration nullable.Nullable[string] `json:"repeat_every_duration,omitempty"`
+
+			// RepeatOn Weekdays the workflow repeats on. When repeat_every_duration is set and this is empty, the workflow never repeats.
+			RepeatOn []NewWorkflowDataAttributesRepeatOn `json:"repeat_on,omitempty"`
 
 			// RunOncePerResource When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows.
 			RunOncePerResource *bool    `json:"run_once_per_resource,omitempty"`
@@ -72930,28 +73605,40 @@ type PageRootlyOnCallRespondersTaskParams struct {
 	CreateNewAlert *bool `json:"create_new_alert,omitempty"`
 
 	// Description Alert description
-	Description            *string `json:"description,omitempty"`
-	EscalationNote         *string `json:"escalation_note,omitempty"`
+	Description *string `json:"description,omitempty"`
+
+	// EscalationNote Note sent to responders with the page. Supports Liquid. Defaults to the alert description when blank
+	EscalationNote *string `json:"escalation_note,omitempty"`
+
+	// EscalationPolicyTarget Escalation policy to page. Set only one target per task. `id` is an escalation policy ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label.
 	EscalationPolicyTarget *struct {
 		ID   *string `json:"id,omitempty"`
 		Name *string `json:"name,omitempty"`
 	} `json:"escalation_policy_target,omitempty"`
+
+	// FunctionalityTarget Functionality to page. Set only one target per task. `id` is a functionality ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label. To page all functionalities attached to the incident, use id `{{ incident.raw_functionalities | map: "id" | join: "," }}` and name `All Attached Functionalities`. To page only functionalities newly attached in this workflow run, use id `{{ workflow_run.newly_added_functionalities | map: "id" | join: "," }}` and name `Newly Attached Functionalities`.
 	FunctionalityTarget *struct {
 		ID   *string `json:"id,omitempty"`
 		Name *string `json:"name,omitempty"`
 	} `json:"functionality_target,omitempty"`
+
+	// GroupTarget Team to page. Set only one target per task. `id` is a team ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label. To page all teams attached to the incident, use id `{{ incident.raw_groups | map: "id" | join: "," }}` and name `All Attached Teams`. To page only teams newly attached in this workflow run, use id `{{ workflow_run.newly_added_groups | map: "id" | join: "," }}` and name `Newly Attached Teams`.
 	GroupTarget *struct {
 		ID   *string `json:"id,omitempty"`
 		Name *string `json:"name,omitempty"`
 	} `json:"group_target,omitempty"`
+
+	// ServiceTarget Service to page. Set only one target per task. `id` is a service ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label. To page all services attached to the incident, use id `{{ incident.raw_services | map: "id" |  join: "," }}` and name `All Attached Services`. To page only services newly attached in this workflow run, use id `{{ workflow_run.newly_added_services | map: "id" | join: "," }}` and name `Newly Attached Services`.
 	ServiceTarget *struct {
 		ID   *string `json:"id,omitempty"`
 		Name *string `json:"name,omitempty"`
 	} `json:"service_target,omitempty"`
 
 	// Summary Alert title
-	Summary    string                                        `json:"summary"`
-	TaskType   *PageRootlyOnCallRespondersTaskParamsTaskType `json:"task_type,omitempty"`
+	Summary  string                                        `json:"summary"`
+	TaskType *PageRootlyOnCallRespondersTaskParamsTaskType `json:"task_type,omitempty"`
+
+	// UserTarget User to page. Set only one target per task. `id` is a user ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label.
 	UserTarget *struct {
 		ID   *string `json:"id,omitempty"`
 		Name *string `json:"name,omitempty"`
@@ -73063,6 +73750,12 @@ type PatchAlertRoute struct {
 					// CatalogType Dynamic destinations only. The catalog the matched entity belongs to
 					CatalogType *PatchAlertRouteDataAttributesRulesDestinationsCatalogType `json:"catalog_type,omitempty"`
 
+					// FallbackTargetID Dynamic destinations only. The ID of the fallback target
+					FallbackTargetID nullable.Nullable[openapi_types.UUID] `json:"fallback_target_id,omitempty"`
+
+					// FallbackTargetType Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization
+					FallbackTargetType nullable.Nullable[PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType] `json:"fallback_target_type,omitempty"`
+
 					// ID The ID of the destination. Required for updating or deleting existing destinations.
 					ID *openapi_types.UUID `json:"id,omitempty"`
 
@@ -73105,7 +73798,7 @@ type PatchAlertRoute struct {
 				// Deprecated: Ignored under advanced routing (rules always evaluate) - disable the alert route instead. Still honoured on legacy routing.
 				Enabled *bool `json:"enabled,omitempty"`
 
-				// FallbackRule Whether this is a fallback rule
+				// FallbackRule Whether this is the fallback rule. The fallback rule is evaluated after every other rule, has no condition groups or alert sources, and supports the same destinations as other rules, including `dynamic`
 				FallbackRule *bool `json:"fallback_rule,omitempty"`
 
 				// ID The ID of the alert routing rule. Required for updating or deleting existing rules.
@@ -73142,6 +73835,9 @@ type PatchAlertRouteDataAttributesRulesConditionGroupsConditionsPropertyFieldTyp
 
 // PatchAlertRouteDataAttributesRulesDestinationsCatalogType Dynamic destinations only. The catalog the matched entity belongs to
 type PatchAlertRouteDataAttributesRulesDestinationsCatalogType string
+
+// PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization
+type PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType string
 
 // PatchAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKind Where the alert value comes from
 type PatchAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKind string
@@ -74527,6 +75223,24 @@ type RetrospectiveConfiguration struct {
 	// Kind The kind of the configuration.
 	Kind *RetrospectiveConfigurationKind `json:"kind,omitempty"`
 
+	// Rules The rules of the retrospective configuration, in order. An incident matches a rule when it meets every condition set on that rule, and matches the configuration when it matches any rule. Each rule must set at least one condition. Sending rules replaces every rule of the configuration, cannot be combined with severity_ids, incident_type_ids or group_ids, and is only accepted when multi-condition retrospective rules are enabled for the organization. Rules identical to the current ones (same rule order; the order of values inside a condition does not matter) count as not sent, so a response body can be sent back unchanged. A condition whose records were all deleted lists their ids and matches nothing; a new or changed rule can only reference records that exist. When a configuration has no rules yet but has severity_ids, incident_type_ids or group_ids, sending an empty rules array without those fields clears them. Sending rules as null leaves the rules, and any of severity_ids, incident_type_ids and group_ids that is not sent, unchanged
+	Rules nullable.Nullable[[]struct {
+		// GroupIDs The Team IDs the incident must match
+		GroupIDs []string `json:"group_ids,omitempty"`
+
+		// IncidentKinds The incident kinds the incident must match. `scheduled` is a maintenance window
+		IncidentKinds []RetrospectiveConfigurationRulesIncidentKinds `json:"incident_kinds,omitempty"`
+
+		// IncidentTypeIDs The Incident Type IDs the incident must match
+		IncidentTypeIDs []string `json:"incident_type_ids,omitempty"`
+
+		// SeverityIDs The Severity IDs the incident must match
+		SeverityIDs []string `json:"severity_ids,omitempty"`
+
+		// Statuses The statuses the incident must be in
+		Statuses []RetrospectiveConfigurationRulesStatuses `json:"statuses,omitempty"`
+	}] `json:"rules,omitempty"`
+
 	// SeverityIDs The Severity IDs to attach to the retrospective configuration
 	SeverityIDs nullable.Nullable[[]string] `json:"severity_ids,omitempty"`
 
@@ -74536,6 +75250,12 @@ type RetrospectiveConfiguration struct {
 
 // RetrospectiveConfigurationKind The kind of the configuration.
 type RetrospectiveConfigurationKind string
+
+// RetrospectiveConfigurationRulesIncidentKinds defines model for RetrospectiveConfiguration.Rules.IncidentKinds.
+type RetrospectiveConfigurationRulesIncidentKinds string
+
+// RetrospectiveConfigurationRulesStatuses defines model for RetrospectiveConfiguration.Rules.Statuses.
+type RetrospectiveConfigurationRulesStatuses string
 
 // RetrospectiveConfigurationList defines model for retrospective_configuration_list.
 type RetrospectiveConfigurationList struct {
@@ -74784,6 +75504,7 @@ type RetrospectiveStepResponseDataType string
 
 // Role defines model for role.
 type Role struct {
+	// AiAutomationsPermissions AI Automations permissions. Manage includes run.
 	AiAutomationsPermissions         []RoleAiAutomationsPermissions         `json:"ai_automations_permissions,omitempty"`
 	AiConnectorsPermissions          []RoleAiConnectorsPermissions          `json:"ai_connectors_permissions,omitempty"`
 	AiInvestigationsPermissions      []RoleAiInvestigationsPermissions      `json:"ai_investigations_permissions,omitempty"`
@@ -76656,14 +77377,23 @@ type StatusListDataType string
 
 // StatusPage defines model for status_page.
 type StatusPage struct {
+	// AllowEmailSubscribers Allow users to receive notifications via email
+	AllowEmailSubscribers *bool `json:"allow_email_subscribers,omitempty"`
+
 	// AllowIncidentSubscriptions Allow visitors to subscribe to updates for a single incident or scheduled maintenance
 	AllowIncidentSubscriptions *bool `json:"allow_incident_subscriptions,omitempty"`
 
 	// AllowPageSubscriptions Allow visitors to subscribe to all status page updates
 	AllowPageSubscriptions *bool `json:"allow_page_subscriptions,omitempty"`
 
+	// AllowRssAtomFeeds Allow users to access incident feeds via RSS/Atom
+	AllowRssAtomFeeds *bool `json:"allow_rss_atom_feeds,omitempty"`
+
 	// AllowSearchEngineIndex Allow search engines to include your public status page in search results
 	AllowSearchEngineIndex nullable.Nullable[bool] `json:"allow_search_engine_index,omitempty"`
+
+	// AllowSmsSubscribers Allow users to receive notifications via SMS
+	AllowSmsSubscribers *bool `json:"allow_sms_subscribers,omitempty"`
 
 	// AuthenticationEnabled Enable authentication
 	// Deprecated: Use authentication_method instead.
@@ -76718,6 +77448,9 @@ type StatusPage struct {
 
 	// PublicationStatus Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down.
 	PublicationStatus nullable.Nullable[StatusPagePublicationStatus] `json:"publication_status,omitempty"`
+
+	// ResolvedIncidentBannerHours Hours a resolved incident stays on the status page banner. 0 turns it off
+	ResolvedIncidentBannerHours *int `json:"resolved_incident_banner_hours,omitempty"`
 
 	// SamlAccessRules Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.
 	SamlAccessRules nullable.Nullable[[]struct {
@@ -77304,10 +78037,12 @@ type Team struct {
 	// AlertUrgencyID The alert urgency id of the team
 	AlertUrgencyID nullable.Nullable[string] `json:"alert_urgency_id,omitempty"`
 
-	// AlertsEmailAddress Email generated to send alerts to
+	// AlertsEmailAddress Team alert emails are no longer supported; use an email alert source instead.
+	// Deprecated: Team alert emails are no longer supported; use an email alert source instead.
 	AlertsEmailAddress nullable.Nullable[string] `json:"alerts_email_address,omitempty"`
 
-	// AlertsEmailEnabled Enable alerts through email
+	// AlertsEmailEnabled Team alert emails are no longer supported; use an email alert source instead.
+	// Deprecated: Team alert emails are no longer supported; use an email alert source instead.
 	AlertsEmailEnabled nullable.Nullable[bool] `json:"alerts_email_enabled,omitempty"`
 
 	// AutoAddMembersScope Visibility-scoped auto-add behavior. Only present when the `enable_scoped_incident_channel_auto_add` feature flag is on for the organization. When set, it overrides `auto_add_members_when_attached`.
@@ -77412,6 +78147,9 @@ type Team struct {
 		Name string `json:"name"`
 	}] `json:"slack_channels,omitempty"`
 	Slug *string `json:"slug,omitempty"`
+
+	// SyncMembersWithSlackAliases Mirror team membership changes to the Slack user groups listed in `slack_aliases`. Only takes effect when the Slack user group sync feature is enabled for the organization.
+	SyncMembersWithSlackAliases *bool `json:"sync_members_with_slack_aliases,omitempty"`
 
 	// UpdatedAt Date of last update
 	UpdatedAt string `json:"updated_at"`
@@ -77656,7 +78394,7 @@ type UpdateAiAutomation struct {
 			// NextRunAt Ignored on write.
 			NextRunAt nullable.Nullable[time.Time] `json:"next_run_at,omitempty"`
 
-			// OwnerUserID Ignored on write.
+			// OwnerUserID User who is told when a run fails or the automation pauses. Must be a member who can manage automations. Defaults to the creator. null is ignored on write.
 			OwnerUserID nullable.Nullable[int] `json:"owner_user_id,omitempty"`
 			Prompt      *string                `json:"prompt,omitempty"`
 
@@ -77713,6 +78451,9 @@ type UpdateAiAutomation struct {
 
 				// NextRunAt Read-only; accepted and ignored so GET documents can be sent back.
 				NextRunAt nullable.Nullable[time.Time] `json:"next_run_at,omitempty"`
+
+				// RepeatIntervalMinutes Incident triggers only, except incident.resolved and incident.cancelled. After a run, runs again every this many minutes while the incident is active and the trigger's conditions still match. Omit or send null to run once per event.
+				RepeatIntervalMinutes nullable.Nullable[int] `json:"repeat_interval_minutes,omitempty"`
 
 				// ScheduleFrequency Preset alternative to schedule_rrule.
 				ScheduleFrequency *UpdateAiAutomationDataAttributesTriggersScheduleFrequency `json:"schedule_frequency,omitempty"`
@@ -77925,10 +78666,10 @@ type UpdateAlert struct {
 			// ExternalURL External Url
 			ExternalURL nullable.Nullable[string] `json:"external_url,omitempty"`
 
-			// FunctionalityIDs The Functionality IDs to attach to the alert
+			// FunctionalityIDs The Functionality IDs to attach directly to the alert. Existing associations derived from routing or callbacks remain derived when echoed; v1 cannot promote them to direct attachments.
 			FunctionalityIDs nullable.Nullable[[]string] `json:"functionality_ids,omitempty"`
 
-			// GroupIDs The Group IDs to attach to the alert
+			// GroupIDs The Group IDs to attach directly to the alert. Existing associations derived from routing, ownership, or callbacks remain derived when echoed; v1 cannot promote them to direct attachments.
 			GroupIDs nullable.Nullable[[]string] `json:"group_ids,omitempty"`
 			Labels   []nullable.Nullable[struct {
 				// Key Key of the tag
@@ -77941,7 +78682,13 @@ type UpdateAlert struct {
 			// Noise Whether the alert is marked as noise
 			Noise nullable.Nullable[UpdateAlertDataAttributesNoise] `json:"noise,omitempty"`
 
-			// ServiceIDs The Service IDs to attach to the alert
+			// NotificationTargetID Only available for organizations with Rootly On-Call enabled. On update, this may be sent alone to reuse the persisted target type, or set to `null` to clear both singular notification target fields.
+			NotificationTargetID nullable.Nullable[string] `json:"notification_target_id,omitempty"`
+
+			// NotificationTargetType Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces. On update, provide this with `notification_target_id` to replace the singular target.
+			NotificationTargetType nullable.Nullable[UpdateAlertDataAttributesNotificationTargetType] `json:"notification_target_type,omitempty"`
+
+			// ServiceIDs The Service IDs to attach directly to the alert. Existing associations derived from routing or callbacks remain derived when echoed; v1 cannot promote them to direct attachments.
 			ServiceIDs nullable.Nullable[[]string] `json:"service_ids,omitempty"`
 
 			// Source The source of the alert
@@ -77950,6 +78697,9 @@ type UpdateAlert struct {
 
 			// StartedAt Alert start datetime
 			StartedAt nullable.Nullable[time.Time] `json:"started_at,omitempty"`
+
+			// Status The alert status. Setting an acknowledged, resolved, or deferred alert to `triggered` retriggers paging and requires page permission.
+			Status *UpdateAlertDataAttributesStatus `json:"status,omitempty"`
 
 			// Summary The summary of the alert
 			Summary *string `json:"summary,omitempty"`
@@ -77995,10 +78745,16 @@ type UpdateAlert_Data_Attributes_Labels_Value struct {
 // UpdateAlertDataAttributesNoise Whether the alert is marked as noise
 type UpdateAlertDataAttributesNoise string
 
+// UpdateAlertDataAttributesNotificationTargetType Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces. On update, provide this with `notification_target_id` to replace the singular target.
+type UpdateAlertDataAttributesNotificationTargetType string
+
 // UpdateAlertDataAttributesSource The source of the alert
 //
 // Deprecated: Accepted for backwards compatibility; new clients should omit. Defaults to `api`.
 type UpdateAlertDataAttributesSource string
+
+// UpdateAlertDataAttributesStatus The alert status. Setting an acknowledged, resolved, or deferred alert to `triggered` retriggers paging and requires page permission.
+type UpdateAlertDataAttributesStatus string
 
 // UpdateAlertDataType defines model for UpdateAlert.Data.Type.
 type UpdateAlertDataType string
@@ -78020,7 +78776,7 @@ type UpdateAlertConfiguration struct {
 				TimeoutMinutes *UpdateAlertConfigurationDataAttributesAlertAcknowledgmentTimeoutMinutes `json:"timeout_minutes,omitempty"`
 			} `json:"alert_acknowledgment,omitempty"`
 
-			// DefaultUserNotificationSettings Channel defaults for new users, per urgency level. Omitted levels keep the built-in defaults; existing users are never changed. Present and accepted only while org-default-notification-settings is on for the team.
+			// DefaultUserNotificationSettings Channel defaults for new users, per urgency level. Omitted levels keep the built-in defaults; existing users are never changed. Only available to organizations with organization-wide default notification settings enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.
 			DefaultUserNotificationSettings *struct {
 				// AudibleContactTypes Channels enabled on a newly created user's audible notification rule. At least one channel is required.
 				AudibleContactTypes []UpdateAlertConfigurationDataAttributesDefaultUserNotificationSettingsAudibleContactTypes `json:"audible_contact_types,omitempty"`
@@ -78028,14 +78784,14 @@ type UpdateAlertConfiguration struct {
 				// QuietContactTypes Channels enabled on a newly created user's quiet notification rule. At least one channel is required.
 				QuietContactTypes []UpdateAlertConfigurationDataAttributesDefaultUserNotificationSettingsQuietContactTypes `json:"quiet_contact_types,omitempty"`
 
-				// RequireCriticalAlertOrCallOnFirstAudibleLevel Whether users must keep Critical Alerts or Phone Call enabled on level 1 of their audible notification rules. Defaults to true when omitted; updates that omit this key keep the stored value. Only organization owners and admins who can update the alert configuration can change it, and only while the rollout flag is on.
+				// RequireCriticalAlertOrCallOnFirstAudibleLevel Whether users must keep Critical Alerts or Phone Call enabled on level 1 of their audible notification rules. Defaults to true when omitted; updates that omit this key keep the stored value. Only organization owners and admins who can update the alert configuration can change it, and only for organizations with the critical alert or call requirement enabled. Contact support if you need it enabled.
 				RequireCriticalAlertOrCallOnFirstAudibleLevel *bool `json:"require_critical_alert_or_call_on_first_audible_level,omitempty"`
 			} `json:"default_user_notification_settings,omitempty"`
 
 			// ManualPagingFormSettings Stored entity types for the manual paging form, as configured; at least one is required. The form itself may hide a type the team cannot use yet, such as functionality.
 			ManualPagingFormSettings []UpdateAlertConfigurationDataAttributesManualPagingFormSettings `json:"manual_paging_form_settings,omitempty"`
 
-			// ManualPagingUrgencyIDs Alert urgency ids allowed when manually paging. Empty means all; deleted urgencies are left out. Present and accepted only while the manual-page-urgency-allowlist feature is on for the team.
+			// ManualPagingUrgencyIDs Alert urgency ids allowed when manually paging. Empty means all; deleted urgencies are left out. Only available to organizations with the manual paging urgency allowlist enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.
 			ManualPagingUrgencyIDs []openapi_types.UUID `json:"manual_paging_urgency_ids,omitempty"`
 		} `json:"attributes"`
 
@@ -78156,8 +78912,13 @@ type UpdateAlertGroup struct {
 
 			// OwnerGroupIDs Teams that own this alert group. Admins of an owning team can manage it, and an owned alert group can only target destinations that belong to its owning teams. Only available when owning teams for alert groups are enabled for the organization.
 			OwnerGroupIDs []openapi_types.UUID `json:"owner_group_ids,omitempty"`
+
+			// Position Where this rule sits in the evaluation order, starting at 1. Rules are checked from the lowest position up. Setting it moves the rule and renumbers the others. A different position is only accepted once alert grouping rule ordering is enabled for the organization; sending the rule's current position is always accepted. Null is treated like leaving the field out.
+			Position *int `json:"position,omitempty"`
 			// Deprecated: `slug` is derived from `name`; any submitted value is ignored. This property will be removed from the request schema in a future version.
-			Slug    nullable.Nullable[string] `json:"slug,omitempty"`
+			Slug nullable.Nullable[string] `json:"slug,omitempty"`
+
+			// Targets Destinations to add to the alert group. A destination it already has isn't added again, and its other destinations stay.
 			Targets []struct {
 				// TargetID id for the Group, Service, EscalationPolicy or Functionality
 				TargetID openapi_types.UUID `json:"target_id"`
@@ -78203,6 +78964,20 @@ type UpdateAlertGroupDataAttributesTargetsTargetType string
 
 // UpdateAlertGroupDataType defines model for UpdateAlertGroup.Data.Type.
 type UpdateAlertGroupDataType string
+
+// UpdateAlertGroupOrder Sets the evaluation order of the listed alert groups. The listed alert groups are put in the given order while moving as few alert groups as possible: listed alert groups already in that order stay where they are, and each other one moves to just after the alert group before it in the list (the first moves to just before the earliest one that stays). Alert groups that are not listed keep their place relative to the ones that stay. Only accepted once alert grouping rule ordering is enabled for the organization.
+type UpdateAlertGroupOrder struct {
+	Data struct {
+		Attributes struct {
+			// AlertGroupIDs IDs of the alert groups to reorder, in the order they should be evaluated. Each ID can be listed once.
+			AlertGroupIDs []openapi_types.UUID `json:"alert_group_ids"`
+		} `json:"attributes"`
+		Type UpdateAlertGroupOrderDataType `json:"type"`
+	} `json:"data"`
+}
+
+// UpdateAlertGroupOrderDataType defines model for UpdateAlertGroupOrder.Data.Type.
+type UpdateAlertGroupOrderDataType string
 
 // UpdateAlertRetriggerRule defines model for update_alert_retrigger_rule.
 type UpdateAlertRetriggerRule struct {
@@ -78309,6 +79084,12 @@ type UpdateAlertRoute struct {
 					// CatalogType Dynamic destinations only. The catalog the matched entity belongs to
 					CatalogType *UpdateAlertRouteDataAttributesRulesDestinationsCatalogType `json:"catalog_type,omitempty"`
 
+					// FallbackTargetID Dynamic destinations only. The ID of the fallback target
+					FallbackTargetID nullable.Nullable[openapi_types.UUID] `json:"fallback_target_id,omitempty"`
+
+					// FallbackTargetType Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization
+					FallbackTargetType nullable.Nullable[UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType] `json:"fallback_target_type,omitempty"`
+
 					// MatchKeys Dynamic destinations only. How alert values are matched to catalog entity properties. An alert routes to the entities that match every key. Each key uses a different property. A second key is only available when dynamic alert routing is enabled for the organization
 					MatchKeys []struct {
 						// Normalizers How the alert value is cleaned up before it is compared with the catalog property. Only available when dynamic alert routing is enabled for the organization; otherwise the booleans are ignored and a prefix or suffix is rejected
@@ -78348,7 +79129,7 @@ type UpdateAlertRoute struct {
 				// Deprecated: Ignored under advanced routing (rules always evaluate) - disable the alert route instead. Still honoured on legacy routing.
 				Enabled *bool `json:"enabled,omitempty"`
 
-				// FallbackRule Whether this is a fallback rule
+				// FallbackRule Whether this is the fallback rule. The fallback rule is evaluated after every other rule, has no condition groups or alert sources, and supports the same destinations as other rules, including `dynamic`
 				FallbackRule *bool `json:"fallback_rule,omitempty"`
 
 				// Name The name of the alert routing rule
@@ -78382,6 +79163,9 @@ type UpdateAlertRouteDataAttributesRulesConditionGroupsConditionsPropertyFieldTy
 
 // UpdateAlertRouteDataAttributesRulesDestinationsCatalogType Dynamic destinations only. The catalog the matched entity belongs to
 type UpdateAlertRouteDataAttributesRulesDestinationsCatalogType string
+
+// UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization
+type UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType string
 
 // UpdateAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKind Where the alert value comes from
 type UpdateAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKind string
@@ -78564,6 +79348,9 @@ type UpdateAlertsSource struct {
 
 			// Enabled Whether the alert source is enabled. Disabled sources do not create alerts from incoming events.
 			Enabled *bool `json:"enabled,omitempty"`
+
+			// MonitorIdentifierPath JSON Path to a value in the request body that identifies the monitor or rule that fired, and stays the same every time it fires. Unlike the deduplication key, it is not used to deduplicate or resolve alerts. Currently read for generic webhook sources only.
+			MonitorIdentifierPath nullable.Nullable[string] `json:"monitor_identifier_path,omitempty"`
 
 			// Name The name of the alert source
 			Name *string `json:"name,omitempty"`
@@ -78951,6 +79738,9 @@ type UpdateCatalogField struct {
 			// CatalogType The type of catalog the field belongs to.
 			CatalogType *UpdateCatalogFieldDataAttributesCatalogType `json:"catalog_type,omitempty"`
 
+			// Description Helper text shown under the property when filling in a catalog entry.
+			Description nullable.Nullable[string] `json:"description,omitempty"`
+
 			// ExternalID An external identifier for this catalog field. Must be unique within the scope.
 			ExternalID nullable.Nullable[string]             `json:"external_id,omitempty"`
 			Kind       *UpdateCatalogFieldDataAttributesKind `json:"kind,omitempty"`
@@ -78989,6 +79779,9 @@ type UpdateCatalogProperty struct {
 		Attributes struct {
 			// CatalogType The type of catalog the property belongs to.
 			CatalogType *UpdateCatalogPropertyDataAttributesCatalogType `json:"catalog_type,omitempty"`
+
+			// Description Helper text shown under the property when filling in a catalog entry.
+			Description nullable.Nullable[string] `json:"description,omitempty"`
 
 			// ExternalID An external identifier for this catalog property. Must be unique within the scope.
 			ExternalID nullable.Nullable[string]                `json:"external_id,omitempty"`
@@ -79257,6 +80050,9 @@ type UpdateCommunicationsTemplate struct {
 				// ID ID of the communication template stage
 				ID nullable.Nullable[string] `json:"id,omitempty"`
 
+				// SlackBlocks Slack Block Kit JSON for the stage, with Liquid support. slack_content is sent as the notification text.
+				SlackBlocks nullable.Nullable[string] `json:"slack_blocks,omitempty"`
+
 				// SlackContent Slack content for the stage
 				SlackContent nullable.Nullable[string] `json:"slack_content,omitempty"`
 
@@ -79320,10 +80116,13 @@ type UpdateConfluencePageTaskParams struct {
 	Content *string `json:"content,omitempty"`
 
 	// FileID The Confluence page ID
-	FileID           string `json:"file_id"`
-	IncludeFollowUps *bool  `json:"include_follow_ups,omitempty"`
-	IncludeOverview  *bool  `json:"include_overview,omitempty"`
-	IncludeTimeline  *bool  `json:"include_timeline,omitempty"`
+	FileID                      string `json:"file_id"`
+	IncludeCauses               *bool  `json:"include_causes,omitempty"`
+	IncludeFollowUps            *bool  `json:"include_follow_ups,omitempty"`
+	IncludeOverview             *bool  `json:"include_overview,omitempty"`
+	IncludeRetrospectiveHeading *bool  `json:"include_retrospective_heading,omitempty"`
+	IncludeSummary              *bool  `json:"include_summary,omitempty"`
+	IncludeTimeline             *bool  `json:"include_timeline,omitempty"`
 
 	// Integration Specify integration id if you have more than one Confluence instance
 	Integration *struct {
@@ -79509,8 +80308,9 @@ type UpdateDashboardPanel struct {
 					GroupBy *UpdateDashboardPanel_Data_Attributes_Params_Datasets_GroupBy `json:"group_by,omitempty"`
 					Name    nullable.Nullable[string]                                     `json:"name,omitempty"`
 				} `json:"datasets,omitempty"`
-				Description *string                                          `json:"description,omitempty"`
-				Display     *UpdateDashboardPanelDataAttributesParamsDisplay `json:"display,omitempty"`
+				Description *string                                              `json:"description,omitempty"`
+				Display     *UpdateDashboardPanelDataAttributesParamsDisplay     `json:"display,omitempty"`
+				DowntimeEnd *UpdateDashboardPanelDataAttributesParamsDowntimeEnd `json:"downtime_end,omitempty"`
 				Legend      *struct {
 					Groups *UpdateDashboardPanelDataAttributesParamsLegendGroups `json:"groups,omitempty"`
 				} `json:"legend,omitempty"`
@@ -79564,6 +80364,9 @@ type UpdateDashboardPanel_Data_Attributes_Params_Datasets_GroupBy struct {
 
 // UpdateDashboardPanelDataAttributesParamsDisplay defines model for UpdateDashboardPanel.Data.Attributes.Params.Display.
 type UpdateDashboardPanelDataAttributesParamsDisplay string
+
+// UpdateDashboardPanelDataAttributesParamsDowntimeEnd defines model for UpdateDashboardPanel.Data.Attributes.Params.DowntimeEnd.
+type UpdateDashboardPanelDataAttributesParamsDowntimeEnd string
 
 // UpdateDashboardPanelDataAttributesParamsLegendGroups defines model for UpdateDashboardPanel.Data.Attributes.Params.Legend.Groups.
 type UpdateDashboardPanelDataAttributesParamsLegendGroups string
@@ -80338,7 +81141,7 @@ type UpdateFormField struct {
 			// ValueKind The value kind of the form field
 			ValueKind *UpdateFormFieldDataAttributesValueKind `json:"value_kind,omitempty"`
 
-			// ValueKindCatalogID The ID of the catalog used when value_kind is `catalog_entity`
+			// ValueKindCatalogID The ID of the catalog used when value_kind is `catalog_entity`. Required when value_kind is `catalog_entity`.
 			ValueKindCatalogID nullable.Nullable[string] `json:"value_kind_catalog_id,omitempty"`
 		} `json:"attributes"`
 
@@ -80821,10 +81624,13 @@ type UpdateGoogleDocsPageTaskParams struct {
 	DocumentMode *UpdateGoogleDocsPageTaskParamsDocumentMode `json:"document_mode,omitempty"`
 
 	// FileID The Google Doc file ID
-	FileID           string `json:"file_id"`
-	IncludeFollowUps *bool  `json:"include_follow_ups,omitempty"`
-	IncludeOverview  *bool  `json:"include_overview,omitempty"`
-	IncludeTimeline  *bool  `json:"include_timeline,omitempty"`
+	FileID                      string `json:"file_id"`
+	IncludeCauses               *bool  `json:"include_causes,omitempty"`
+	IncludeFollowUps            *bool  `json:"include_follow_ups,omitempty"`
+	IncludeOverview             *bool  `json:"include_overview,omitempty"`
+	IncludeRetrospectiveHeading *bool  `json:"include_retrospective_heading,omitempty"`
+	IncludeSummary              *bool  `json:"include_summary,omitempty"`
+	IncludeTimeline             *bool  `json:"include_timeline,omitempty"`
 
 	// PostMortemTemplateID Retrospective template to use when updating page, if desired
 	PostMortemTemplateID *string                                 `json:"post_mortem_template_id,omitempty"`
@@ -81547,6 +82353,9 @@ type UpdateIncidentRoleTask struct {
 			// Description The description of the incident task
 			Description nullable.Nullable[string] `json:"description,omitempty"`
 
+			// Position Position of the incident task
+			Position nullable.Nullable[int] `json:"position,omitempty"`
+
 			// Priority The priority of the incident task
 			Priority *UpdateIncidentRoleTaskDataAttributesPriority `json:"priority,omitempty"`
 
@@ -81573,13 +82382,13 @@ type UpdateIncidentStatusPageEvent struct {
 			// Event The summary of the incident event
 			Event *string `json:"event,omitempty"`
 
-			// NotifySubscribers Notify all status pages subscribers
+			// NotifySubscribers Notify all status pages subscribers. Omitted or null leaves the current value unchanged.
 			NotifySubscribers nullable.Nullable[bool] `json:"notify_subscribers,omitempty"`
 
 			// ShouldTweet For Statuspage.io integrated pages auto publishes a tweet for your update
 			ShouldTweet nullable.Nullable[bool] `json:"should_tweet,omitempty"`
 
-			// StartedAt When the event started.
+			// StartedAt When the event started. Omitted or null leaves the current value unchanged.
 			StartedAt nullable.Nullable[time.Time] `json:"started_at,omitempty"`
 
 			// Status The status of the incident event
@@ -82024,7 +82833,9 @@ type UpdateNotionPageTaskParams struct {
 	Content *string `json:"content,omitempty"`
 
 	// FileID The Notion page ID
-	FileID string `json:"file_id"`
+	FileID           string `json:"file_id"`
+	IncludeFollowUps *bool  `json:"include_follow_ups,omitempty"`
+	IncludeTimeline  *bool  `json:"include_timeline,omitempty"`
 
 	// PostMortemTemplateID Retrospective template to use when creating page task, if desired
 	PostMortemTemplateID   *string                             `json:"post_mortem_template_id,omitempty"`
@@ -82732,6 +83543,24 @@ type UpdateRetrospectiveConfiguration struct {
 			// IncidentTypeIDs The Incident Type IDs to attach to the retrospective configuration
 			IncidentTypeIDs nullable.Nullable[[]string] `json:"incident_type_ids,omitempty"`
 
+			// Rules The rules of the retrospective configuration, in order. An incident matches a rule when it meets every condition set on that rule, and matches the configuration when it matches any rule. Each rule must set at least one condition. Sending rules replaces every rule of the configuration, cannot be combined with severity_ids, incident_type_ids or group_ids, and is only accepted when multi-condition retrospective rules are enabled for the organization. Rules identical to the current ones (same rule order; the order of values inside a condition does not matter) count as not sent, so a response body can be sent back unchanged. A condition whose records were all deleted lists their ids and matches nothing; a new or changed rule can only reference records that exist. When a configuration has no rules yet but has severity_ids, incident_type_ids or group_ids, sending an empty rules array without those fields clears them. Sending rules as null leaves the rules, and any of severity_ids, incident_type_ids and group_ids that is not sent, unchanged
+			Rules nullable.Nullable[[]struct {
+				// GroupIDs The Team IDs the incident must match
+				GroupIDs nullable.Nullable[[]string] `json:"group_ids,omitempty"`
+
+				// IncidentKinds The incident kinds the incident must match. `scheduled` is a maintenance window
+				IncidentKinds nullable.Nullable[[]UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds] `json:"incident_kinds,omitempty"`
+
+				// IncidentTypeIDs The Incident Type IDs the incident must match
+				IncidentTypeIDs nullable.Nullable[[]string] `json:"incident_type_ids,omitempty"`
+
+				// SeverityIDs The Severity IDs the incident must match
+				SeverityIDs nullable.Nullable[[]string] `json:"severity_ids,omitempty"`
+
+				// Statuses The statuses the incident must be in
+				Statuses nullable.Nullable[[]UpdateRetrospectiveConfigurationDataAttributesRulesStatuses] `json:"statuses,omitempty"`
+			}] `json:"rules,omitempty"`
+
 			// SeverityIDs The Severity IDs to attach to the retrospective configuration
 			SeverityIDs nullable.Nullable[[]string] `json:"severity_ids,omitempty"`
 		} `json:"attributes"`
@@ -82741,6 +83570,12 @@ type UpdateRetrospectiveConfiguration struct {
 		Type UpdateRetrospectiveConfigurationDataType `json:"type"`
 	} `json:"data"`
 }
+
+// UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds defines model for UpdateRetrospectiveConfiguration.Data.Attributes.Rules.IncidentKinds.
+type UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds string
+
+// UpdateRetrospectiveConfigurationDataAttributesRulesStatuses defines model for UpdateRetrospectiveConfiguration.Data.Attributes.Rules.Statuses.
+type UpdateRetrospectiveConfigurationDataAttributesRulesStatuses string
 
 // UpdateRetrospectiveConfigurationDataType defines model for UpdateRetrospectiveConfiguration.Data.Type.
 type UpdateRetrospectiveConfigurationDataType string
@@ -82860,6 +83695,7 @@ type UpdateRetrospectiveStepDataType string
 type UpdateRole struct {
 	Data struct {
 		Attributes struct {
+			// AiAutomationsPermissions AI Automations permissions. Manage includes run.
 			AiAutomationsPermissions    []UpdateRoleDataAttributesAiAutomationsPermissions    `json:"ai_automations_permissions,omitempty"`
 			AiConnectorsPermissions     []UpdateRoleDataAttributesAiConnectorsPermissions     `json:"ai_connectors_permissions,omitempty"`
 			AiInvestigationsPermissions []UpdateRoleDataAttributesAiInvestigationsPermissions `json:"ai_investigations_permissions,omitempty"`
@@ -83796,14 +84632,23 @@ type UpdateSlackChannelTopicTaskParamsTaskType string
 type UpdateStatusPage struct {
 	Data struct {
 		Attributes struct {
+			// AllowEmailSubscribers Allow users to receive notifications via email
+			AllowEmailSubscribers *bool `json:"allow_email_subscribers,omitempty"`
+
 			// AllowIncidentSubscriptions Allow visitors to subscribe to updates for a single incident or scheduled maintenance
 			AllowIncidentSubscriptions *bool `json:"allow_incident_subscriptions,omitempty"`
 
 			// AllowPageSubscriptions Allow visitors to subscribe to all status page updates
 			AllowPageSubscriptions *bool `json:"allow_page_subscriptions,omitempty"`
 
+			// AllowRssAtomFeeds Allow users to access incident feeds via RSS/Atom
+			AllowRssAtomFeeds *bool `json:"allow_rss_atom_feeds,omitempty"`
+
 			// AllowSearchEngineIndex Allow search engines to include your public status page in search results
 			AllowSearchEngineIndex nullable.Nullable[bool] `json:"allow_search_engine_index,omitempty"`
+
+			// AllowSmsSubscribers Allow users to receive notifications via SMS
+			AllowSmsSubscribers *bool `json:"allow_sms_subscribers,omitempty"`
 
 			// AuthenticationEnabled Enable authentication
 			// Deprecated: Use authentication_method instead.
@@ -83841,7 +84686,7 @@ type UpdateStatusPage struct {
 			// IncidentHistoryWindow How far back resolved incidents and completed maintenances are shown
 			IncidentHistoryWindow nullable.Nullable[UpdateStatusPageDataAttributesIncidentHistoryWindow] `json:"incident_history_window,omitempty"`
 
-			// Public Make the status page accessible to the public
+			// Public Whether the status page is public. The page type can only be set when the page is created. Omit it, send null, or send the current value. A different value returns 422.
 			Public nullable.Nullable[bool] `json:"public,omitempty"`
 
 			// PublicDescription The public description of the status page
@@ -83852,6 +84697,9 @@ type UpdateStatusPage struct {
 
 			// PublicationStatus Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down.
 			PublicationStatus nullable.Nullable[UpdateStatusPageDataAttributesPublicationStatus] `json:"publication_status,omitempty"`
+
+			// ResolvedIncidentBannerHours Hours a resolved incident stays on the status page banner. 0 turns it off
+			ResolvedIncidentBannerHours *int `json:"resolved_incident_banner_hours,omitempty"`
 
 			// SamlAccessRules Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.
 			SamlAccessRules nullable.Nullable[[]struct {
@@ -84180,7 +85028,8 @@ type UpdateTeam struct {
 			// AlertUrgencyID The alert urgency id of the team
 			AlertUrgencyID nullable.Nullable[string] `json:"alert_urgency_id,omitempty"`
 
-			// AlertsEmailEnabled Enable alerts through email
+			// AlertsEmailEnabled Team alert emails are no longer supported; use an email alert source instead.
+			// Deprecated: Team alert emails are no longer supported; use an email alert source instead.
 			AlertsEmailEnabled nullable.Nullable[bool] `json:"alerts_email_enabled,omitempty"`
 
 			// AutoAddMembersScope Visibility-scoped auto-add behavior. Only present when the `enable_scoped_incident_channel_auto_add` feature flag is on for the organization. When set, it overrides `auto_add_members_when_attached`.
@@ -84279,10 +85128,13 @@ type UpdateTeam struct {
 				ID string `json:"id"`
 
 				// Name Slack channel name
-				Name string `json:"name"`
+				Name *string `json:"name,omitempty"`
 			}] `json:"slack_channels,omitempty"`
 			// Deprecated: `slug` is derived from `name`; any submitted value is ignored. This property will be removed from the request schema in a future version.
 			Slug nullable.Nullable[string] `json:"slug,omitempty"`
+
+			// SyncMembersWithSlackAliases Mirror team membership changes to the Slack user groups listed in `slack_aliases`. Only takes effect when the Slack user group sync feature is enabled for the organization.
+			SyncMembersWithSlackAliases *bool `json:"sync_members_with_slack_aliases,omitempty"`
 
 			// UserIDs The user ids of the members of this team.
 			UserIDs nullable.Nullable[[]int] `json:"user_ids,omitempty"`
@@ -84527,7 +85379,7 @@ type UpdateWorkflow struct {
 			// CommandFeedbackEnabled This will notify you back when the workflow is starting
 			CommandFeedbackEnabled nullable.Nullable[bool] `json:"command_feedback_enabled,omitempty"`
 
-			// ContinuouslyRepeat When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters.
+			// ContinuouslyRepeat When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters. Each repeat check where the conditions aren't met still counts toward repeat_condition_number_of_repeats and the workflow run limit.
 			ContinuouslyRepeat *bool `json:"continuously_repeat,omitempty"`
 
 			// Description The description of the workflow
@@ -84566,7 +85418,7 @@ type UpdateWorkflow struct {
 			// RepeatConditionDurationSinceFirstRun The workflow will stop repeating if its runtime since it's first workflow run exceeds the duration set in this field
 			RepeatConditionDurationSinceFirstRun nullable.Nullable[string] `json:"repeat_condition_duration_since_first_run,omitempty"`
 
-			// RepeatConditionNumberOfRepeats The workflow will stop repeating if the number of repeats exceeds the value set in this field
+			// RepeatConditionNumberOfRepeats The workflow will stop repeating if the number of repeats exceeds the value set in this field. The first run counts, and so does a run canceled because its conditions weren't met. When continuously_repeat is true, each repeat check where the conditions aren't met also counts, even though no run is created.
 			RepeatConditionNumberOfRepeats *int `json:"repeat_condition_number_of_repeats,omitempty"`
 
 			// RepeatEveryDuration Repeat workflow every duration
@@ -85327,7 +86179,7 @@ type Workflow struct {
 	// CommandFeedbackEnabled This will notify you back when the workflow is starting
 	CommandFeedbackEnabled nullable.Nullable[bool] `json:"command_feedback_enabled,omitempty"`
 
-	// ContinuouslyRepeat When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters.
+	// ContinuouslyRepeat When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters. Each repeat check where the conditions aren't met still counts toward repeat_condition_number_of_repeats and the workflow run limit.
 	ContinuouslyRepeat *bool `json:"continuously_repeat,omitempty"`
 
 	// CreatedAt Date of creation
@@ -85369,12 +86221,14 @@ type Workflow struct {
 	// RepeatConditionDurationSinceFirstRun The workflow will stop repeating if its runtime since it's first workflow run exceeds the duration set in this field
 	RepeatConditionDurationSinceFirstRun nullable.Nullable[string] `json:"repeat_condition_duration_since_first_run,omitempty"`
 
-	// RepeatConditionNumberOfRepeats The workflow will stop repeating if the number of repeats exceeds the value set in this field
+	// RepeatConditionNumberOfRepeats The workflow will stop repeating if the number of repeats exceeds the value set in this field. The first run counts, and so does a run canceled because its conditions weren't met. When continuously_repeat is true, each repeat check where the conditions aren't met also counts, even though no run is created.
 	RepeatConditionNumberOfRepeats *int `json:"repeat_condition_number_of_repeats,omitempty"`
 
 	// RepeatEveryDuration Repeat workflow every duration
-	RepeatEveryDuration nullable.Nullable[string]             `json:"repeat_every_duration,omitempty"`
-	RepeatOn            nullable.Nullable[[]WorkflowRepeatOn] `json:"repeat_on,omitempty"`
+	RepeatEveryDuration nullable.Nullable[string] `json:"repeat_every_duration,omitempty"`
+
+	// RepeatOn Weekdays the workflow repeats on. When repeat_every_duration is set and this is empty, the workflow never repeats.
+	RepeatOn nullable.Nullable[[]WorkflowRepeatOn] `json:"repeat_on,omitempty"`
 
 	// RunOncePerResource When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows.
 	RunOncePerResource *bool    `json:"run_once_per_resource,omitempty"`
@@ -85980,6 +86834,12 @@ type ListAISkillsParams struct {
 // ListAISkillsParamsSort defines parameters for ListAISkills.
 type ListAISkillsParamsSort string
 
+// GetAISkillParams defines parameters for GetAISkill.
+type GetAISkillParams struct {
+	// Load Set to true when an agent loads the skill to follow it. Rootly MCP server requests then count as a skill load.
+	Load *bool `form:"load,omitempty" json:"load,omitempty"`
+}
+
 // ListInvestigationRulesParams defines parameters for ListInvestigationRules.
 type ListInvestigationRulesParams struct {
 	FilterName         *string `form:"filter[name],omitempty" json:"filter[name],omitempty"`
@@ -86063,7 +86923,12 @@ type ListAlertFieldsParams struct {
 
 // ListAlertGroupsParams defines parameters for ListAlertGroups.
 type ListAlertGroupsParams struct {
-	Include         *string `form:"include,omitempty" json:"include,omitempty"`
+	Include    *string `form:"include,omitempty" json:"include,omitempty"`
+	PageNumber *int    `form:"page[number],omitempty" json:"page[number],omitempty"`
+	PageSize   *int    `form:"page[size],omitempty" json:"page[size],omitempty"`
+
+	// Sort Comma-separated fields to sort by, prefixed with - for descending: id, team_id, name, slug, description, time_window, condition_type, position, created_at, updated_at. Defaults to -created_at. When alert grouping rule ordering is enabled for the organization, sort by position to list rules in the order they are evaluated. When it is off, position does not set the evaluation order.
+	Sort            *string `form:"sort,omitempty" json:"sort,omitempty"`
 	FilterSlugEq    *string `form:"filter[slug][eq],omitempty" json:"filter[slug][eq],omitempty"`
 	FilterSlugNotEq *string `form:"filter[slug][not_eq],omitempty" json:"filter[slug][not_eq],omitempty"`
 	FilterSlugIn    *string `form:"filter[slug][in],omitempty" json:"filter[slug][in],omitempty"`
@@ -87630,6 +88495,12 @@ type ListMeetingRecordingsParams struct {
 type CreateMeetingRecordingParams struct {
 	// Platform Meeting platform
 	Platform *CreateMeetingRecordingParamsPlatform `form:"platform,omitempty" json:"platform,omitempty"`
+
+	// MeetingURL A Zoom, Google Meet, Microsoft Teams or Webex meeting link to send the bot to, instead of the incident's meeting. The platform comes from the link.
+	MeetingURL *string `form:"meeting_url,omitempty" json:"meeting_url,omitempty"`
+
+	// Title A name for the call, used when meeting_url adds a new call to the incident
+	Title *string `form:"title,omitempty" json:"title,omitempty"`
 }
 
 // CreateMeetingRecordingParamsPlatform defines parameters for CreateMeetingRecording.
@@ -87955,6 +88826,12 @@ type ListIncidentPostMortemsParams struct {
 	FilterResolvedAtLt   *string `form:"filter[resolved_at][lt],omitempty" json:"filter[resolved_at][lt],omitempty"`
 	FilterResolvedAtLte  *string `form:"filter[resolved_at][lte],omitempty" json:"filter[resolved_at][lte],omitempty"`
 	Sort                 *string `form:"sort,omitempty" json:"sort,omitempty"`
+}
+
+// ListIncidentPostMortemCommentsParams defines parameters for ListIncidentPostMortemComments.
+type ListIncidentPostMortemCommentsParams struct {
+	PageNumber *int `form:"page[number],omitempty" json:"page[number],omitempty"`
+	PageSize   *int `form:"page[size],omitempty" json:"page[size],omitempty"`
 }
 
 // ListPrivateAgentsParams defines parameters for ListPrivateAgents.
@@ -88805,6 +89682,9 @@ type UpdateAlertFieldApplicationVndAPIPlusJSONRequestBody = UpdateAlertField
 
 // CreateAlertGroupApplicationVndAPIPlusJSONRequestBody defines body for CreateAlertGroup for application/vnd.api+json ContentType.
 type CreateAlertGroupApplicationVndAPIPlusJSONRequestBody = NewAlertGroup
+
+// UpdateAlertGroupOrderApplicationVndAPIPlusJSONRequestBody defines body for UpdateAlertGroupOrder for application/vnd.api+json ContentType.
+type UpdateAlertGroupOrderApplicationVndAPIPlusJSONRequestBody = UpdateAlertGroupOrder
 
 // UpdateAlertGroupApplicationVndAPIPlusJSONRequestBody defines body for UpdateAlertGroup for application/vnd.api+json ContentType.
 type UpdateAlertGroupApplicationVndAPIPlusJSONRequestBody = UpdateAlertGroup
@@ -110763,7 +111643,7 @@ type ClientInterface interface {
 	// Requires OAuth scope `ai.skills:read`.
 	//
 	// Corresponds with GET /v1/ai/skills/{id} (the `GetAISkill` operationId).
-	GetAISkill(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetAISkill(ctx context.Context, id ID, params *GetAISkillParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateAISkillWithBody Updates an AI skill
 	//
@@ -111089,6 +111969,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/alert_groups (the `CreateAlertGroup` operationId).
 	CreateAlertGroupWithApplicationVndAPIPlusJSONBody(ctx context.Context, body CreateAlertGroupApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAlertGroupOrderWithBody Set the order of alert groups
+	//
+	// Sets the order in which the listed alert groups are evaluated. The listed alert groups are put in the given order while moving as few alert groups as possible: listed alert groups already in that order stay where they are, and each other one moves to just after the alert group before it in the list (the first moves to just before the earliest one that stays). Alert groups that are not listed keep their place relative to the ones that stay. Needs permission to read and update alert groups, and is only accepted once alert grouping rule ordering is enabled for the organization.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/alert_groups/order (the `UpdateAlertGroupOrder` operationId).
+	UpdateAlertGroupOrderWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAlertGroupOrderWithApplicationVndAPIPlusJSONBody Set the order of alert groups
+	//
+	// Sets the order in which the listed alert groups are evaluated. The listed alert groups are put in the given order while moving as few alert groups as possible: listed alert groups already in that order stay where they are, and each other one moves to just after the alert group before it in the list (the first moves to just before the earliest one that stays). Alert groups that are not listed keep their place relative to the ones that stay. Needs permission to read and update alert groups, and is only accepted once alert grouping rule ordering is enabled for the organization.
+	//
+	// Takes a body of the `application/vnd.api+json` content type.
+	//
+	// Corresponds with PUT /v1/alert_groups/order (the `UpdateAlertGroupOrder` operationId).
+	UpdateAlertGroupOrderWithApplicationVndAPIPlusJSONBody(ctx context.Context, body UpdateAlertGroupOrderApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteAlertGroup Delete an alert group
 	//
@@ -112764,7 +113662,7 @@ type ClientInterface interface {
 
 	// UpdateDashboardPanelWithBody Update a dashboard panel
 	//
-	// Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+	// Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -112773,7 +113671,7 @@ type ClientInterface interface {
 
 	// UpdateDashboardPanelWithApplicationVndAPIPlusJSONBody Update a dashboard panel
 	//
-	// Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+	// Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 	//
 	// Takes a body of the `application/vnd.api+json` content type.
 	//
@@ -112782,7 +113680,7 @@ type ClientInterface interface {
 
 	// DuplicateDashboardPanel Duplicates a dashboard panel
 	//
-	// Duplicates a dashboard panel. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+	// Duplicates a dashboard panel. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 	//
 	// Corresponds with POST /v1/dashboard_panels/{id}/duplicate (the `DuplicateDashboardPanel` operationId).
 	DuplicateDashboardPanel(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -112821,7 +113719,7 @@ type ClientInterface interface {
 
 	// CreateDashboardPanelWithBody Creates a dashboard panel
 	//
-	// Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+	// Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -112830,7 +113728,7 @@ type ClientInterface interface {
 
 	// CreateDashboardPanelWithApplicationVndAPIPlusJSONBody Creates a dashboard panel
 	//
-	// Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+	// Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 	//
 	// Takes a body of the `application/vnd.api+json` content type.
 	//
@@ -112871,7 +113769,7 @@ type ClientInterface interface {
 
 	// DuplicateDashboard Duplicates a dashboard
 	//
-	// Duplicates a dashboard. OAuth tokens need the `ir.dashboards:write` scope.
+	// Duplicates a dashboard. OAuth tokens need the `ir.dashboards:write` scope. When the dashboard panel collection write check is enabled for the team, panels that target a collection outside the caller's alert-only or incident-only access are left out of the copy.
 	//
 	// Corresponds with POST /v1/dashboards/{id}/duplicate (the `DuplicateDashboard` operationId).
 	DuplicateDashboard(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -115027,7 +115925,7 @@ type ClientInterface interface {
 
 	// CreateMeetingRecording Create meeting recording
 	//
-	// Invite a recording bot to the incident's meeting. If no previous recordings exist for the platform, a new bot is invited (session 1). If previous sessions exist, a new session is created (re-invite). The bot joins the meeting, records audio/video, and generates a transcript when the session ends.
+	// Invite a recording bot to the incident's meeting. If no previous recordings exist for the platform, a new bot is invited (session 1). If previous sessions exist, a new session is created (re-invite). The bot joins the meeting, records audio/video, and generates a transcript when the session ends. Pass meeting_url to send the bot to another call on the incident instead.
 	//
 	// Corresponds with POST /v1/incidents/{incident_id}/meeting_recordings (the `CreateMeetingRecording` operationId).
 	CreateMeetingRecording(ctx context.Context, incidentID string, params *CreateMeetingRecordingParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -115753,6 +116651,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /v1/post_mortems/{id} (the `UpdateIncidentPostmortem` operationId).
 	UpdateIncidentPostmortemWithApplicationVndAPIPlusJSONBody(ctx context.Context, id ID, body UpdateIncidentPostmortemApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListIncidentPostMortemComments List comments on an incident retrospective
+	//
+	// List the comments on an incident retrospective's document, oldest first. Replies carry the ID of the comment that opened their thread in parent_id.
+	//
+	// Corresponds with GET /v1/post_mortems/{incident_post_mortem_id}/comments (the `ListIncidentPostMortemComments` operationId).
+	ListIncidentPostMortemComments(ctx context.Context, incidentPostMortemID string, params *ListIncidentPostMortemCommentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListPrivateAgents List private agents
 	//
@@ -118652,8 +119557,8 @@ func (c *Client) DeleteAISkill(ctx context.Context, id ID, reqEditors ...Request
 // Requires OAuth scope `ai.skills:read`.
 //
 // Corresponds with GET /v1/ai/skills/{id} (the `GetAISkill` operationId).
-func (c *Client) GetAISkill(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAISkillRequest(c.Server, id)
+func (c *Client) GetAISkill(ctx context.Context, id ID, params *GetAISkillParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAISkillRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -119369,6 +120274,44 @@ func (c *Client) CreateAlertGroupWithBody(ctx context.Context, contentType strin
 // Corresponds with POST /v1/alert_groups (the `CreateAlertGroup` operationId).
 func (c *Client) CreateAlertGroupWithApplicationVndAPIPlusJSONBody(ctx context.Context, body CreateAlertGroupApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateAlertGroupRequestWithApplicationVndAPIPlusJSONBody(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAlertGroupOrderWithBody Set the order of alert groups
+//
+// Sets the order in which the listed alert groups are evaluated. The listed alert groups are put in the given order while moving as few alert groups as possible: listed alert groups already in that order stay where they are, and each other one moves to just after the alert group before it in the list (the first moves to just before the earliest one that stays). Alert groups that are not listed keep their place relative to the ones that stay. Needs permission to read and update alert groups, and is only accepted once alert grouping rule ordering is enabled for the organization.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/alert_groups/order (the `UpdateAlertGroupOrder` operationId).
+func (c *Client) UpdateAlertGroupOrderWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAlertGroupOrderRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAlertGroupOrderWithApplicationVndAPIPlusJSONBody Set the order of alert groups
+//
+// Sets the order in which the listed alert groups are evaluated. The listed alert groups are put in the given order while moving as few alert groups as possible: listed alert groups already in that order stay where they are, and each other one moves to just after the alert group before it in the list (the first moves to just before the earliest one that stays). Alert groups that are not listed keep their place relative to the ones that stay. Needs permission to read and update alert groups, and is only accepted once alert grouping rule ordering is enabled for the organization.
+//
+// Takes a body of the `application/vnd.api+json` content type.
+//
+// Corresponds with PUT /v1/alert_groups/order (the `UpdateAlertGroupOrder` operationId).
+func (c *Client) UpdateAlertGroupOrderWithApplicationVndAPIPlusJSONBody(ctx context.Context, body UpdateAlertGroupOrderApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAlertGroupOrderRequestWithApplicationVndAPIPlusJSONBody(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -122962,7 +123905,7 @@ func (c *Client) GetDashboardPanel(ctx context.Context, id ID, params *GetDashbo
 
 // UpdateDashboardPanelWithBody Update a dashboard panel
 //
-// Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+// Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -122981,7 +123924,7 @@ func (c *Client) UpdateDashboardPanelWithBody(ctx context.Context, id ID, conten
 
 // UpdateDashboardPanelWithApplicationVndAPIPlusJSONBody Update a dashboard panel
 //
-// Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+// Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 //
 // Takes a body of the `application/vnd.api+json` content type.
 //
@@ -123000,7 +123943,7 @@ func (c *Client) UpdateDashboardPanelWithApplicationVndAPIPlusJSONBody(ctx conte
 
 // DuplicateDashboardPanel Duplicates a dashboard panel
 //
-// Duplicates a dashboard panel. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+// Duplicates a dashboard panel. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 //
 // Corresponds with POST /v1/dashboard_panels/{id}/duplicate (the `DuplicateDashboardPanel` operationId).
 func (c *Client) DuplicateDashboardPanel(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -123089,7 +124032,7 @@ func (c *Client) ListDashboardPanels(ctx context.Context, dashboardID string, pa
 
 // CreateDashboardPanelWithBody Creates a dashboard panel
 //
-// Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+// Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -123108,7 +124051,7 @@ func (c *Client) CreateDashboardPanelWithBody(ctx context.Context, dashboardID s
 
 // CreateDashboardPanelWithApplicationVndAPIPlusJSONBody Creates a dashboard panel
 //
-// Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+// Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 //
 // Takes a body of the `application/vnd.api+json` content type.
 //
@@ -123199,7 +124142,7 @@ func (c *Client) UpdateDashboardWithApplicationVndAPIPlusJSONBody(ctx context.Co
 
 // DuplicateDashboard Duplicates a dashboard
 //
-// Duplicates a dashboard. OAuth tokens need the `ir.dashboards:write` scope.
+// Duplicates a dashboard. OAuth tokens need the `ir.dashboards:write` scope. When the dashboard panel collection write check is enabled for the team, panels that target a collection outside the caller's alert-only or incident-only access are left out of the copy.
 //
 // Corresponds with POST /v1/dashboards/{id}/duplicate (the `DuplicateDashboard` operationId).
 func (c *Client) DuplicateDashboard(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -128068,7 +129011,7 @@ func (c *Client) ListMeetingRecordings(ctx context.Context, incidentID string, p
 
 // CreateMeetingRecording Create meeting recording
 //
-// Invite a recording bot to the incident's meeting. If no previous recordings exist for the platform, a new bot is invited (session 1). If previous sessions exist, a new session is created (re-invite). The bot joins the meeting, records audio/video, and generates a transcript when the session ends.
+// Invite a recording bot to the incident's meeting. If no previous recordings exist for the platform, a new bot is invited (session 1). If previous sessions exist, a new session is created (re-invite). The bot joins the meeting, records audio/video, and generates a transcript when the session ends. Pass meeting_url to send the bot to another call on the incident instead.
 //
 // Corresponds with POST /v1/incidents/{incident_id}/meeting_recordings (the `CreateMeetingRecording` operationId).
 func (c *Client) CreateMeetingRecording(ctx context.Context, incidentID string, params *CreateMeetingRecordingParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -129735,6 +130678,23 @@ func (c *Client) UpdateIncidentPostmortemWithBody(ctx context.Context, id ID, co
 // Corresponds with PUT /v1/post_mortems/{id} (the `UpdateIncidentPostmortem` operationId).
 func (c *Client) UpdateIncidentPostmortemWithApplicationVndAPIPlusJSONBody(ctx context.Context, id ID, body UpdateIncidentPostmortemApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateIncidentPostmortemRequestWithApplicationVndAPIPlusJSONBody(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListIncidentPostMortemComments List comments on an incident retrospective
+//
+// List the comments on an incident retrospective's document, oldest first. Replies carry the ID of the comment that opened their thread in parent_id.
+//
+// Corresponds with GET /v1/post_mortems/{incident_post_mortem_id}/comments (the `ListIncidentPostMortemComments` operationId).
+func (c *Client) ListIncidentPostMortemComments(ctx context.Context, incidentPostMortemID string, params *ListIncidentPostMortemCommentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListIncidentPostMortemCommentsRequest(c.Server, incidentPostMortemID, params)
 	if err != nil {
 		return nil, err
 	}
@@ -137020,7 +137980,7 @@ func NewDeleteAISkillRequest(server string, id ID) (*http.Request, error) {
 }
 
 // NewGetAISkillRequest constructs an http.Request for the GetAISkill method
-func NewGetAISkillRequest(server string, id ID) (*http.Request, error) {
+func NewGetAISkillRequest(server string, id ID, params *GetAISkillParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -137043,6 +138003,33 @@ func NewGetAISkillRequest(server string, id ID) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Load != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "load", *params.Load, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -138611,6 +139598,42 @@ func NewListAlertGroupsRequest(server string, params *ListAlertGroupsParams) (*h
 
 		}
 
+		if params.PageNumber != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[number]", *params.PageNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[size]", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.FilterSlugEq != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[slug][eq]", *params.FilterSlugEq, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -138752,6 +139775,46 @@ func NewCreateAlertGroupRequestWithBody(server string, contentType string, body 
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUpdateAlertGroupOrderRequestWithApplicationVndAPIPlusJSONBody calls the generic UpdateAlertGroupOrder builder with application/vnd.api+json body
+func NewUpdateAlertGroupOrderRequestWithApplicationVndAPIPlusJSONBody(server string, body UpdateAlertGroupOrderApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateAlertGroupOrderRequestWithBody(server, "application/vnd.api+json", bodyReader)
+}
+
+// NewUpdateAlertGroupOrderRequestWithBody constructs an http.Request for the UpdateAlertGroupOrder method, with any body, and a specified content type
+func NewUpdateAlertGroupOrderRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/alert_groups/order"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -162960,6 +164023,30 @@ func NewCreateMeetingRecordingRequest(server string, incidentID string, params *
 
 		}
 
+		if params.MeetingURL != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "meeting_url", *params.MeetingURL, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Title != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "title", *params.Title, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -167291,6 +168378,79 @@ func NewUpdateIncidentPostmortemRequestWithBody(server string, id ID, contentTyp
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListIncidentPostMortemCommentsRequest constructs an http.Request for the ListIncidentPostMortemComments method
+func NewListIncidentPostMortemCommentsRequest(server string, incidentPostMortemID string, params *ListIncidentPostMortemCommentsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "incident_post_mortem_id", incidentPostMortemID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/post_mortems/" + pathParam0 + "/comments"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.PageNumber != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[number]", *params.PageNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[size]", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -180985,7 +182145,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ai/skills/{id} (the `GetAISkill` operationId).
-	GetAISkillWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*GetAISkillResponse, error)
+	GetAISkillWithResponse(ctx context.Context, id ID, params *GetAISkillParams, reqEditors ...RequestEditorFn) (*GetAISkillResponse, error)
 
 	// UpdateAISkillWithBodyWithResponse Updates an AI skill
 	//
@@ -181341,6 +182501,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/alert_groups (the `CreateAlertGroup` operationId).
 	CreateAlertGroupWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, body CreateAlertGroupApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAlertGroupResponse, error)
+
+	// UpdateAlertGroupOrderWithBodyWithResponse Set the order of alert groups
+	//
+	// Sets the order in which the listed alert groups are evaluated. The listed alert groups are put in the given order while moving as few alert groups as possible: listed alert groups already in that order stay where they are, and each other one moves to just after the alert group before it in the list (the first moves to just before the earliest one that stays). Alert groups that are not listed keep their place relative to the ones that stay. Needs permission to read and update alert groups, and is only accepted once alert grouping rule ordering is enabled for the organization.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/alert_groups/order (the `UpdateAlertGroupOrder` operationId).
+	UpdateAlertGroupOrderWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAlertGroupOrderResponse, error)
+
+	// UpdateAlertGroupOrderWithApplicationVndAPIPlusJSONBodyWithResponse Set the order of alert groups
+	//
+	// Sets the order in which the listed alert groups are evaluated. The listed alert groups are put in the given order while moving as few alert groups as possible: listed alert groups already in that order stay where they are, and each other one moves to just after the alert group before it in the list (the first moves to just before the earliest one that stays). Alert groups that are not listed keep their place relative to the ones that stay. Needs permission to read and update alert groups, and is only accepted once alert grouping rule ordering is enabled for the organization.
+	//
+	// Takes a body of the `application/vnd.api+json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/alert_groups/order (the `UpdateAlertGroupOrder` operationId).
+	UpdateAlertGroupOrderWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, body UpdateAlertGroupOrderApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAlertGroupOrderResponse, error)
 
 	// DeleteAlertGroupWithResponse Delete an alert group
 	//
@@ -183176,7 +184354,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateDashboardPanelWithBodyWithResponse Update a dashboard panel
 	//
-	// Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+	// Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -183185,7 +184363,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateDashboardPanelWithApplicationVndAPIPlusJSONBodyWithResponse Update a dashboard panel
 	//
-	// Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+	// Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 	//
 	// Takes a body of the `application/vnd.api+json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -183194,7 +184372,7 @@ type ClientWithResponsesInterface interface {
 
 	// DuplicateDashboardPanelWithResponse Duplicates a dashboard panel
 	//
-	// Duplicates a dashboard panel. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+	// Duplicates a dashboard panel. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -183239,7 +184417,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateDashboardPanelWithBodyWithResponse Creates a dashboard panel
 	//
-	// Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+	// Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -183248,7 +184426,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateDashboardPanelWithApplicationVndAPIPlusJSONBodyWithResponse Creates a dashboard panel
 	//
-	// Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+	// Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 	//
 	// Takes a body of the `application/vnd.api+json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -183293,7 +184471,7 @@ type ClientWithResponsesInterface interface {
 
 	// DuplicateDashboardWithResponse Duplicates a dashboard
 	//
-	// Duplicates a dashboard. OAuth tokens need the `ir.dashboards:write` scope.
+	// Duplicates a dashboard. OAuth tokens need the `ir.dashboards:write` scope. When the dashboard panel collection write check is enabled for the team, panels that target a collection outside the caller's alert-only or incident-only access are left out of the copy.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -185665,7 +186843,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateMeetingRecordingWithResponse Create meeting recording
 	//
-	// Invite a recording bot to the incident's meeting. If no previous recordings exist for the platform, a new bot is invited (session 1). If previous sessions exist, a new session is created (re-invite). The bot joins the meeting, records audio/video, and generates a transcript when the session ends.
+	// Invite a recording bot to the incident's meeting. If no previous recordings exist for the platform, a new bot is invited (session 1). If previous sessions exist, a new session is created (re-invite). The bot joins the meeting, records audio/video, and generates a transcript when the session ends. Pass meeting_url to send the bot to another call on the incident instead.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -186489,6 +187667,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /v1/post_mortems/{id} (the `UpdateIncidentPostmortem` operationId).
 	UpdateIncidentPostmortemWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, id ID, body UpdateIncidentPostmortemApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateIncidentPostmortemResponse, error)
+
+	// ListIncidentPostMortemCommentsWithResponse List comments on an incident retrospective
+	//
+	// List the comments on an incident retrospective's document, oldest first. Replies carry the ID of the comment that opened their thread in parent_id.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/post_mortems/{incident_post_mortem_id}/comments (the `ListIncidentPostMortemComments` operationId).
+	ListIncidentPostMortemCommentsWithResponse(ctx context.Context, incidentPostMortemID string, params *ListIncidentPostMortemCommentsParams, reqEditors ...RequestEditorFn) (*ListIncidentPostMortemCommentsResponse, error)
 
 	// ListPrivateAgentsWithResponse List private agents
 	//
@@ -190945,6 +192132,41 @@ func (r CreateAlertGroupResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateAlertGroupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateAlertGroupOrderResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationVndAPIJSON200 the response for an HTTP 200 `application/vnd.api+json` response
+	ApplicationVndAPIJSON200 *AlertGroupList
+	// ApplicationVndAPIJSON404 the response for an HTTP 404 `application/vnd.api+json` response
+	ApplicationVndAPIJSON404 *ErrorsList
+	// ApplicationVndAPIJSON422 the response for an HTTP 422 `application/vnd.api+json` response
+	ApplicationVndAPIJSON422 *ErrorsList
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateAlertGroupOrderResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateAlertGroupOrderResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateAlertGroupOrderResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -195461,6 +196683,8 @@ type UpdateDashboardPanelResponse struct {
 	HTTPResponse *http.Response
 	// ApplicationVndAPIJSON200 the response for an HTTP 200 `application/vnd.api+json` response
 	ApplicationVndAPIJSON200 *DashboardPanelResponse
+	// ApplicationVndAPIJSON404 the response for an HTTP 404 `application/vnd.api+json` response
+	ApplicationVndAPIJSON404 *ErrorsList
 }
 
 // Status returns HTTPResponse.Status
@@ -195494,6 +196718,8 @@ type DuplicateDashboardPanelResponse struct {
 	ApplicationVndAPIJSON201 *DashboardPanelResponse
 	// ApplicationVndAPIJSON401 the response for an HTTP 401 `application/vnd.api+json` response
 	ApplicationVndAPIJSON401 *ErrorsList
+	// ApplicationVndAPIJSON404 the response for an HTTP 404 `application/vnd.api+json` response
+	ApplicationVndAPIJSON404 *ErrorsList
 }
 
 // Status returns HTTPResponse.Status
@@ -195624,6 +196850,8 @@ type CreateDashboardPanelResponse struct {
 	ApplicationVndAPIJSON201 *DashboardPanelResponse
 	// ApplicationVndAPIJSON401 the response for an HTTP 401 `application/vnd.api+json` response
 	ApplicationVndAPIJSON401 *ErrorsList
+	// ApplicationVndAPIJSON404 the response for an HTTP 404 `application/vnd.api+json` response
+	ApplicationVndAPIJSON404 *ErrorsList
 	// ApplicationVndAPIJSON422 the response for an HTTP 422 `application/vnd.api+json` response
 	ApplicationVndAPIJSON422 *ErrorsList
 }
@@ -201096,6 +202324,8 @@ type DeleteIncidentResponse struct {
 	ApplicationVndAPIJSON200 *IncidentResponse
 	// ApplicationVndAPIJSON404 the response for an HTTP 404 `application/vnd.api+json` response
 	ApplicationVndAPIJSON404 *ErrorsList
+	// ApplicationVndAPIJSON409 the response for an HTTP 409 `application/vnd.api+json` response
+	ApplicationVndAPIJSON409 *ErrorsList
 }
 
 // Status returns HTTPResponse.Status
@@ -204528,6 +205758,41 @@ func (r UpdateIncidentPostmortemResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateIncidentPostmortemResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListIncidentPostMortemCommentsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationVndAPIJSON200 the response for an HTTP 200 `application/vnd.api+json` response
+	ApplicationVndAPIJSON200 *IncidentPostMortemCommentList
+	// ApplicationVndAPIJSON404 the response for an HTTP 404 `application/vnd.api+json` response
+	ApplicationVndAPIJSON404 *ErrorsList
+	// ApplicationVndAPIJSON502 the response for an HTTP 502 `application/vnd.api+json` response
+	ApplicationVndAPIJSON502 *ErrorsList
+}
+
+// Status returns HTTPResponse.Status
+func (r ListIncidentPostMortemCommentsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListIncidentPostMortemCommentsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListIncidentPostMortemCommentsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -211655,8 +212920,8 @@ func (c *ClientWithResponses) DeleteAISkillWithResponse(ctx context.Context, id 
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ai/skills/{id} (the `GetAISkill` operationId).
-func (c *ClientWithResponses) GetAISkillWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*GetAISkillResponse, error) {
-	rsp, err := c.GetAISkill(ctx, id, reqEditors...)
+func (c *ClientWithResponses) GetAISkillWithResponse(ctx context.Context, id ID, params *GetAISkillParams, reqEditors ...RequestEditorFn) (*GetAISkillResponse, error) {
+	rsp, err := c.GetAISkill(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -212250,6 +213515,36 @@ func (c *ClientWithResponses) CreateAlertGroupWithApplicationVndAPIPlusJSONBodyW
 		return nil, err
 	}
 	return ParseCreateAlertGroupResponse(rsp)
+}
+
+// UpdateAlertGroupOrderWithBodyWithResponse Set the order of alert groups
+//
+// Sets the order in which the listed alert groups are evaluated. The listed alert groups are put in the given order while moving as few alert groups as possible: listed alert groups already in that order stay where they are, and each other one moves to just after the alert group before it in the list (the first moves to just before the earliest one that stays). Alert groups that are not listed keep their place relative to the ones that stay. Needs permission to read and update alert groups, and is only accepted once alert grouping rule ordering is enabled for the organization.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/alert_groups/order (the `UpdateAlertGroupOrder` operationId).
+func (c *ClientWithResponses) UpdateAlertGroupOrderWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAlertGroupOrderResponse, error) {
+	rsp, err := c.UpdateAlertGroupOrderWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAlertGroupOrderResponse(rsp)
+}
+
+// UpdateAlertGroupOrderWithApplicationVndAPIPlusJSONBodyWithResponse Set the order of alert groups
+//
+// Sets the order in which the listed alert groups are evaluated. The listed alert groups are put in the given order while moving as few alert groups as possible: listed alert groups already in that order stay where they are, and each other one moves to just after the alert group before it in the list (the first moves to just before the earliest one that stays). Alert groups that are not listed keep their place relative to the ones that stay. Needs permission to read and update alert groups, and is only accepted once alert grouping rule ordering is enabled for the organization.
+//
+// Takes a body of the `application/vnd.api+json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/alert_groups/order (the `UpdateAlertGroupOrder` operationId).
+func (c *ClientWithResponses) UpdateAlertGroupOrderWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, body UpdateAlertGroupOrderApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAlertGroupOrderResponse, error) {
+	rsp, err := c.UpdateAlertGroupOrderWithApplicationVndAPIPlusJSONBody(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAlertGroupOrderResponse(rsp)
 }
 
 // DeleteAlertGroupWithResponse Delete an alert group
@@ -215241,7 +216536,7 @@ func (c *ClientWithResponses) GetDashboardPanelWithResponse(ctx context.Context,
 
 // UpdateDashboardPanelWithBodyWithResponse Update a dashboard panel
 //
-// Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+// Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -215256,7 +216551,7 @@ func (c *ClientWithResponses) UpdateDashboardPanelWithBodyWithResponse(ctx conte
 
 // UpdateDashboardPanelWithApplicationVndAPIPlusJSONBodyWithResponse Update a dashboard panel
 //
-// Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+// Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 //
 // Takes a body of the `application/vnd.api+json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -215271,7 +216566,7 @@ func (c *ClientWithResponses) UpdateDashboardPanelWithApplicationVndAPIPlusJSONB
 
 // DuplicateDashboardPanelWithResponse Duplicates a dashboard panel
 //
-// Duplicates a dashboard panel. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+// Duplicates a dashboard panel. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -215346,7 +216641,7 @@ func (c *ClientWithResponses) ListDashboardPanelsWithResponse(ctx context.Contex
 
 // CreateDashboardPanelWithBodyWithResponse Creates a dashboard panel
 //
-// Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+// Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -215361,7 +216656,7 @@ func (c *ClientWithResponses) CreateDashboardPanelWithBodyWithResponse(ctx conte
 
 // CreateDashboardPanelWithApplicationVndAPIPlusJSONBodyWithResponse Creates a dashboard panel
 //
-// Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).
+// Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.
 //
 // Takes a body of the `application/vnd.api+json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -215436,7 +216731,7 @@ func (c *ClientWithResponses) UpdateDashboardWithApplicationVndAPIPlusJSONBodyWi
 
 // DuplicateDashboardWithResponse Duplicates a dashboard
 //
-// Duplicates a dashboard. OAuth tokens need the `ir.dashboards:write` scope.
+// Duplicates a dashboard. OAuth tokens need the `ir.dashboards:write` scope. When the dashboard panel collection write check is enabled for the team, panels that target a collection outside the caller's alert-only or incident-only access are left out of the copy.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -219438,7 +220733,7 @@ func (c *ClientWithResponses) ListMeetingRecordingsWithResponse(ctx context.Cont
 
 // CreateMeetingRecordingWithResponse Create meeting recording
 //
-// Invite a recording bot to the incident's meeting. If no previous recordings exist for the platform, a new bot is invited (session 1). If previous sessions exist, a new session is created (re-invite). The bot joins the meeting, records audio/video, and generates a transcript when the session ends.
+// Invite a recording bot to the incident's meeting. If no previous recordings exist for the platform, a new bot is invited (session 1). If previous sessions exist, a new session is created (re-invite). The bot joins the meeting, records audio/video, and generates a transcript when the session ends. Pass meeting_url to send the bot to another call on the incident instead.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -220831,6 +222126,21 @@ func (c *ClientWithResponses) UpdateIncidentPostmortemWithApplicationVndAPIPlusJ
 		return nil, err
 	}
 	return ParseUpdateIncidentPostmortemResponse(rsp)
+}
+
+// ListIncidentPostMortemCommentsWithResponse List comments on an incident retrospective
+//
+// List the comments on an incident retrospective's document, oldest first. Replies carry the ID of the comment that opened their thread in parent_id.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/post_mortems/{incident_post_mortem_id}/comments (the `ListIncidentPostMortemComments` operationId).
+func (c *ClientWithResponses) ListIncidentPostMortemCommentsWithResponse(ctx context.Context, incidentPostMortemID string, params *ListIncidentPostMortemCommentsParams, reqEditors ...RequestEditorFn) (*ListIncidentPostMortemCommentsResponse, error) {
+	rsp, err := c.ListIncidentPostMortemComments(ctx, incidentPostMortemID, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListIncidentPostMortemCommentsResponse(rsp)
 }
 
 // ListPrivateAgentsWithResponse List private agents
@@ -227134,6 +228444,46 @@ func ParseCreateAlertGroupResponse(rsp *http.Response) (*CreateAlertGroupRespons
 	return response, nil
 }
 
+// ParseUpdateAlertGroupOrderResponse parses an HTTP response from a UpdateAlertGroupOrderWithResponse call
+func ParseUpdateAlertGroupOrderResponse(rsp *http.Response) (*UpdateAlertGroupOrderResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateAlertGroupOrderResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertGroupList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationVndAPIJSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorsList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationVndAPIJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorsList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationVndAPIJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseDeleteAlertGroupResponse parses an HTTP response from a DeleteAlertGroupWithResponse call
 func ParseDeleteAlertGroupResponse(rsp *http.Response) (*DeleteAlertGroupResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -231594,6 +232944,13 @@ func ParseUpdateDashboardPanelResponse(rsp *http.Response) (*UpdateDashboardPane
 		}
 		response.ApplicationVndAPIJSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorsList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationVndAPIJSON404 = &dest
+
 	}
 
 	return response, nil
@@ -231626,6 +232983,13 @@ func ParseDuplicateDashboardPanelResponse(rsp *http.Response) (*DuplicateDashboa
 			return nil, err
 		}
 		response.ApplicationVndAPIJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorsList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationVndAPIJSON404 = &dest
 
 	}
 
@@ -231751,6 +233115,13 @@ func ParseCreateDashboardPanelResponse(rsp *http.Response) (*CreateDashboardPane
 			return nil, err
 		}
 		response.ApplicationVndAPIJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorsList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationVndAPIJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ErrorsList
@@ -237191,6 +238562,13 @@ func ParseDeleteIncidentResponse(rsp *http.Response) (*DeleteIncidentResponse, e
 		}
 		response.ApplicationVndAPIJSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorsList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationVndAPIJSON409 = &dest
+
 	}
 
 	return response, nil
@@ -240721,6 +242099,46 @@ func ParseUpdateIncidentPostmortemResponse(rsp *http.Response) (*UpdateIncidentP
 			return nil, err
 		}
 		response.ApplicationVndAPIJSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListIncidentPostMortemCommentsResponse parses an HTTP response from a ListIncidentPostMortemCommentsWithResponse call
+func ParseListIncidentPostMortemCommentsResponse(rsp *http.Response) (*ListIncidentPostMortemCommentsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListIncidentPostMortemCommentsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest IncidentPostMortemCommentList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationVndAPIJSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorsList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationVndAPIJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest ErrorsList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationVndAPIJSON502 = &dest
 
 	}
 
