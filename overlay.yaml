@@ -1692,3 +1692,24 @@ actions:
     update:
       description: ""
       x-deprecated-reason: "Use publication_status instead. True only when the status page is active."
+
+
+  - target: $.components.schemas.new_team.properties.data.properties.attributes.properties.alerts_email_enabled
+    update:
+      description: "Team alert emails are no longer supported; use an email alert source instead."
+      x-deprecated-reason: "Team alert emails are no longer supported; use an email alert source instead."
+
+  - target: $.components.schemas.team.properties.alerts_email_address
+    update:
+      description: "Team alert emails are no longer supported; use an email alert source instead."
+      x-deprecated-reason: "Team alert emails are no longer supported; use an email alert source instead."
+
+  - target: $.components.schemas.team.properties.alerts_email_enabled
+    update:
+      description: "Team alert emails are no longer supported; use an email alert source instead."
+      x-deprecated-reason: "Team alert emails are no longer supported; use an email alert source instead."
+
+  - target: $.components.schemas.update_team.properties.data.properties.attributes.properties.alerts_email_enabled
+    update:
+      description: "Team alert emails are no longer supported; use an email alert source instead."
+      x-deprecated-reason: "Team alert emails are no longer supported; use an email alert source instead."

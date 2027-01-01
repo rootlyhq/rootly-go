@@ -107,7 +107,7 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "on-call admin can write sre",
+            "description": "on-call admin on an AI SRE team writes global",
             "content": {
               "application/vnd.api+json": {
                 "schema": {
@@ -193,10 +193,10 @@
         ],
         "responses": {
           "204": {
-            "description": "slot cleared"
+            "description": "on-call admin on an AI SRE team deletes global"
           },
           "403": {
-            "description": "on-call admin cannot delete global"
+            "description": "on-call user cannot delete global"
           }
         }
       }
@@ -1222,7 +1222,7 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "a null credit limit clears the stored limit",
+            "description": "incident triggers repeat every 5 to 1,440 minutes",
             "content": {
               "application/vnd.api+json": {
                 "schema": {
@@ -2323,6 +2323,17 @@
           "AISkills"
         ],
         "operationId": "GetAISkill",
+        "parameters": [
+          {
+            "name": "load",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Set to true when an agent loads the skill to follow it. Rootly MCP server requests then count as a skill load."
+          }
+        ],
         "responses": {
           "200": {
             "description": "OAuth read scope permits access",
@@ -2634,7 +2645,7 @@
             }
           },
           "404": {
-            "description": "team has no alert configuration",
+            "description": "alerting is not enabled for the team or the caller cannot read the configuration",
             "content": {
               "application/vnd.api+json": {
                 "schema": {
@@ -2659,7 +2670,7 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "an explicit first-audible-level policy overrides the stored value",
+            "description": "team without an alert configuration stores no manual paging entity types, so it follows the default, when the request leaves them out",
             "content": {
               "application/vnd.api+json": {
                 "schema": {
@@ -2679,7 +2690,7 @@
             }
           },
           "404": {
-            "description": "team has no alert configuration",
+            "description": "alerting is not enabled for the team or the caller cannot update the configuration",
             "content": {
               "application/vnd.api+json": {
                 "schema": {
@@ -2804,7 +2815,7 @@
         "parameters": [],
         "responses": {
           "201": {
-            "description": "alert event created with Rootly bot user",
+            "description": "alert event created for another human does not emit the actor-authored trigger",
             "content": {
               "application/vnd.api+json": {
                 "schema": {
@@ -2948,6 +2959,7 @@
                 "snoozed",
                 "retrigger_suppressed",
                 "retrigger_cancelled",
+                "details_updated",
                 "triggered",
                 "open",
                 "updated",
@@ -3621,6 +3633,31 @@
             }
           },
           {
+            "name": "page[number]",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated fields to sort by, prefixed with - for descending: id, team_id, name, slug, description, time_window, condition_type, position, created_at, updated_at. Defaults to -created_at. When alert grouping rule ordering is enabled for the organization, sort by position to list rules in the order they are evaluated. When it is off, position does not set the evaluation order.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "filter[slug][eq]",
             "in": "query",
             "required": false,
@@ -3848,6 +3885,64 @@
         }
       }
     },
+    "/v1/alert_groups/order": {
+      "put": {
+        "summary": "Set the order of alert groups",
+        "security": [
+          {
+            "bearer_auth": []
+          }
+        ],
+        "tags": [
+          "AlertGroups"
+        ],
+        "description": "Sets the order in which the listed alert groups are evaluated. The listed alert groups are put in the given order while moving as few alert groups as possible: listed alert groups already in that order stay where they are, and each other one moves to just after the alert group before it in the list (the first moves to just before the earliest one that stays). Alert groups that are not listed keep their place relative to the ones that stay. Needs permission to read and update alert groups, and is only accepted once alert grouping rule ordering is enabled for the organization.",
+        "operationId": "updateAlertGroupOrder",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "alert groups reordered",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/alert_group_list"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "rule ordering is not enabled for the organization",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/errors_list"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "alert group not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/errors_list"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "$ref": "#/components/schemas/update_alert_group_order"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/v1/alert_routes": {
       "get": {
         "summary": "List alert routes",
@@ -4025,7 +4120,7 @@
             }
           },
           "403": {
-            "description": "non-paging rules, dynamic destinations, rule-level sources, value normalization and matching on more than one property not available for the organization",
+            "description": "non-paging rules, dynamic destinations, rule-level sources, value normalization, matching on more than one property and fallback destinations not available for the organization",
             "content": {
               "application/vnd.api+json": {
                 "schema": {
@@ -4169,7 +4264,7 @@
             }
           },
           "403": {
-            "description": "non-paging rules, dynamic destinations, rule-level sources, value normalization and matching on more than one property not available for the organization",
+            "description": "non-paging rules, dynamic destinations, rule-level sources, value normalization, matching on more than one property and fallback destinations not available for the organization",
             "content": {
               "application/vnd.api+json": {
                 "schema": {
@@ -4225,7 +4320,7 @@
             }
           },
           "403": {
-            "description": "non-paging rules, dynamic destinations, rule-level sources, value normalization and matching on more than one property not available for the organization",
+            "description": "non-paging rules, dynamic destinations, rule-level sources, value normalization, matching on more than one property and fallback destinations not available for the organization",
             "content": {
               "application/vnd.api+json": {
                 "schema": {
@@ -6044,7 +6139,7 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "updates one field value and preserves others",
+            "description": "replaces the notification target and retriggers a resolved alert",
             "content": {
               "application/vnd.api+json": {
                 "schema": {
@@ -12326,7 +12421,7 @@
         "tags": [
           "DashboardPanels"
         ],
-        "description": "Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).",
+        "description": "Creates a new dashboard panel from provided data. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.",
         "operationId": "createDashboardPanel",
         "parameters": [],
         "responses": {
@@ -12342,6 +12437,16 @@
           },
           "422": {
             "description": "rejects a group_by on a field that cannot be grouped",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/errors_list"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not found or unauthorized",
             "content": {
               "application/vnd.api+json": {
                 "schema": {
@@ -12445,7 +12550,7 @@
         "tags": [
           "DashboardPanels"
         ],
-        "description": "Duplicates a dashboard panel. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).",
+        "description": "Duplicates a dashboard panel. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.",
         "operationId": "duplicateDashboardPanel",
         "responses": {
           "201": {
@@ -12454,6 +12559,16 @@
               "application/vnd.api+json": {
                 "schema": {
                   "$ref": "#/components/schemas/dashboard_panel_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not found or unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/errors_list"
                 }
               }
             }
@@ -12546,7 +12661,7 @@
         "tags": [
           "DashboardPanels"
         ],
-        "description": "Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`).",
+        "description": "Update a specific dashboard panel by id. OAuth tokens need the `ir.dashboards:write` scope. Panel data only includes records the token's other scopes allow (e.g. `ir.incidents:read`, `oc.alerts:read`). When the dashboard panel collection write check is enabled for the team, members limited to alert data, or to incident data, receive a 404 when the panel targets a collection outside that limit.",
         "operationId": "updateDashboardPanel",
         "parameters": [],
         "responses": {
@@ -12556,6 +12671,16 @@
               "application/vnd.api+json": {
                 "schema": {
                   "$ref": "#/components/schemas/dashboard_panel_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not found or unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/errors_list"
                 }
               }
             }
@@ -12743,7 +12868,7 @@
         "tags": [
           "Dashboards"
         ],
-        "description": "Duplicates a dashboard. OAuth tokens need the `ir.dashboards:write` scope.",
+        "description": "Duplicates a dashboard. OAuth tokens need the `ir.dashboards:write` scope. When the dashboard panel collection write check is enabled for the team, panels that target a collection outside the caller's alert-only or incident-only access are left out of the copy.",
         "operationId": "duplicateDashboard",
         "responses": {
           "201": {
@@ -24013,6 +24138,82 @@
         }
       }
     },
+    "/v1/post_mortems/{incident_post_mortem_id}/comments": {
+      "parameters": [
+        {
+          "name": "incident_post_mortem_id",
+          "in": "path",
+          "description": "Retrospective ID",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "List comments on an incident retrospective",
+        "security": [
+          {
+            "bearer_auth": []
+          }
+        ],
+        "tags": [
+          "IncidentRetrospectives"
+        ],
+        "description": "List the comments on an incident retrospective's document, oldest first. Replies carry the ID of the comment that opened their thread in parent_id.",
+        "operationId": "listIncidentPostMortemComments",
+        "parameters": [
+          {
+            "name": "page[number]",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paginated",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/incident_post_mortem_comment_list"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "retrospective not found",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/errors_list"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "comments could not be loaded",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/errors_list"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/post_mortems": {
       "get": {
         "summary": "List incident retrospectives",
@@ -28015,6 +28216,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "retrospective content operation in flight",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/errors_list"
+                }
+              }
+            }
           }
         }
       }
@@ -29759,7 +29970,7 @@
         "tags": [
           "Meeting Recordings"
         ],
-        "description": "Invite a recording bot to the incident's meeting. If no previous recordings exist for the platform, a new bot is invited (session 1). If previous sessions exist, a new session is created (re-invite). The bot joins the meeting, records audio/video, and generates a transcript when the session ends.",
+        "description": "Invite a recording bot to the incident's meeting. If no previous recordings exist for the platform, a new bot is invited (session 1). If previous sessions exist, a new session is created (re-invite). The bot joins the meeting, records audio/video, and generates a transcript when the session ends. Pass meeting_url to send the bot to another call on the incident instead.",
         "operationId": "createMeetingRecording",
         "parameters": [
           {
@@ -29785,6 +29996,24 @@
               ]
             },
             "required": false
+          },
+          {
+            "name": "meeting_url",
+            "in": "query",
+            "description": "A Zoom, Google Meet, Microsoft Teams or Webex meeting link to send the bot to, instead of the incident's meeting. The platform comes from the link.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "title",
+            "in": "query",
+            "description": "A name for the call, used when meeting_url adds a new call to the incident",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -40638,7 +40867,7 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "incident_history_window persisted",
+            "description": "resolved_incident_banner_hours persisted",
             "content": {
               "application/vnd.api+json": {
                 "schema": {
@@ -40648,7 +40877,7 @@
             }
           },
           "422": {
-            "description": "invalid incident_history_window",
+            "description": "invalid resolved_incident_banner_hours",
             "content": {
               "application/vnd.api+json": {
                 "schema": {
@@ -45592,6 +45821,11 @@
                 "cooldown_seconds": {
                   "type": "integer"
                 },
+                "repeat_interval_minutes": {
+                  "type": "integer",
+                  "nullable": true,
+                  "description": "Incident triggers only. Minutes between repeat runs while the incident is active and still matches; null when the trigger doesn't repeat."
+                },
                 "webhook_url": {
                   "type": "string",
                   "description": "Webhook triggers only. POST JSON here with the secret in the X-Webhook-Secret header."
@@ -46754,6 +46988,13 @@
                           "maximum": 604800,
                           "description": "Minimum seconds between runs started by this trigger. Event triggers only; schedule triggers must omit it or send 0."
                         },
+                        "repeat_interval_minutes": {
+                          "type": "integer",
+                          "nullable": true,
+                          "minimum": 5,
+                          "maximum": 1440,
+                          "description": "Incident triggers only, except incident.resolved and incident.cancelled. After a run, runs again every this many minutes while the incident is active and the trigger's conditions still match. Omit or send null to run once per event."
+                        },
                         "next_run_at": {
                           "type": "string",
                           "format": "date-time",
@@ -47051,6 +47292,11 @@
                     ],
                     "description": "Defaults to 1_day. Stored value is returned even when limits are disabled and only applies when limits_enabled is true."
                   },
+                  "owner_user_id": {
+                    "type": "integer",
+                    "nullable": true,
+                    "description": "User who is told when a run fails or the automation pauses. Must be a member who can manage automations. Defaults to the creator. null is ignored on write."
+                  },
                   "id": {
                     "type": "string",
                     "readOnly": true,
@@ -47058,12 +47304,6 @@
                   },
                   "destination_slack_channel_name": {
                     "type": "string",
-                    "nullable": true,
-                    "readOnly": true,
-                    "description": "Ignored on write."
-                  },
-                  "owner_user_id": {
-                    "type": "integer",
                     "nullable": true,
                     "readOnly": true,
                     "description": "Ignored on write."
@@ -47242,6 +47482,13 @@
                           "minimum": 0,
                           "maximum": 604800,
                           "description": "Minimum seconds between runs started by this trigger. Event triggers only; schedule triggers must omit it or send 0."
+                        },
+                        "repeat_interval_minutes": {
+                          "type": "integer",
+                          "nullable": true,
+                          "minimum": 5,
+                          "maximum": 1440,
+                          "description": "Incident triggers only, except incident.resolved and incident.cancelled. After a run, runs again every this many minutes while the incident is active and the trigger's conditions still match. Omit or send null to run once per event."
                         },
                         "next_run_at": {
                           "type": "string",
@@ -47540,6 +47787,11 @@
                     ],
                     "description": "The stored value is returned even when limits are disabled and only applies when limits_enabled is true."
                   },
+                  "owner_user_id": {
+                    "type": "integer",
+                    "nullable": true,
+                    "description": "User who is told when a run fails or the automation pauses. Must be a member who can manage automations. Defaults to the creator. null is ignored on write."
+                  },
                   "id": {
                     "type": "string",
                     "readOnly": true,
@@ -47547,12 +47799,6 @@
                   },
                   "destination_slack_channel_name": {
                     "type": "string",
-                    "nullable": true,
-                    "readOnly": true,
-                    "description": "Ignored on write."
-                  },
-                  "owner_user_id": {
-                    "type": "integer",
                     "nullable": true,
                     "readOnly": true,
                     "description": "Ignored on write."
@@ -49033,11 +49279,16 @@
                     "enum": [
                       "User",
                       "Group",
+                      "Team",
                       "EscalationPolicy",
                       "Service",
-                      "Functionality"
+                      "Functionality",
+                      "Integrations::SlackAccount::SlackChannel",
+                      "Integrations::SlackAccount::Channel",
+                      "Integrations::MicrosoftTeams::Channel",
+                      "Integrations::GoogleChat::Space"
                     ],
-                    "description": "Only available for organizations with Rootly On-Call enabled. Can be one of Group, Service, EscalationPolicy, Functionality, User. Please contact support if you encounter issues using `Functionality` as a notification target type.",
+                    "description": "Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces.",
                     "nullable": true
                   },
                   "notification_target_id": {
@@ -49047,7 +49298,7 @@
                   },
                   "notification_targets": {
                     "type": "array",
-                    "description": "Only available for organizations with Rootly On-Call enabled. Page multiple destinations (any combination of Group, Service, EscalationPolicy, Functionality, or User) in a single request. `Functionality` targets require the `enable_paging_functionalities` feature; a request that includes one while it is disabled is rejected. Applies to alert creation only. When provided, this takes precedence over the singular `notification_target_type` / `notification_target_id` fields.",
+                    "description": "Only available for organizations with Rootly On-Call enabled. Page multiple destinations (any combination of Group, Service, EscalationPolicy, Functionality, or User) in a single request. Applies to alert creation only. When provided, this takes precedence over the singular `notification_target_type` / `notification_target_id` fields.",
                     "nullable": true,
                     "minItems": 1,
                     "items": {
@@ -49059,11 +49310,16 @@
                           "enum": [
                             "User",
                             "Group",
+                            "Team",
                             "EscalationPolicy",
                             "Service",
-                            "Functionality"
+                            "Functionality",
+                            "Integrations::SlackAccount::SlackChannel",
+                            "Integrations::SlackAccount::Channel",
+                            "Integrations::MicrosoftTeams::Channel",
+                            "Integrations::GoogleChat::Space"
                           ],
-                          "description": "The type of the notification target. Can be one of Group, Service, EscalationPolicy, Functionality, User."
+                          "description": "Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces."
                         },
                         "id": {
                           "type": "string",
@@ -49179,6 +49435,17 @@
               "attributes": {
                 "type": "object",
                 "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "open",
+                      "triggered",
+                      "acknowledged",
+                      "resolved",
+                      "deferred"
+                    ],
+                    "description": "The alert status. Setting an acknowledged, resolved, or deferred alert to `triggered` retriggers paging and requires page permission."
+                  },
                   "actor": {
                     "type": "object",
                     "description": "The user to record as performing this action. Only available when actor attribution is enabled for the organization; otherwise it is ignored. Only supported with Global and Team API keys; with a Team API key the user must belong to one of the key's teams. When omitted or null, the action is attributed to the API key. Otherwise provide either `email` or `user_id`, not both.",
@@ -49237,7 +49504,7 @@
                   },
                   "service_ids": {
                     "type": "array",
-                    "description": "The Service IDs to attach to the alert",
+                    "description": "The Service IDs to attach directly to the alert. Existing associations derived from routing or callbacks remain derived when echoed; v1 cannot promote them to direct attachments.",
                     "items": {
                       "type": "string"
                     },
@@ -49245,7 +49512,7 @@
                   },
                   "group_ids": {
                     "type": "array",
-                    "description": "The Group IDs to attach to the alert",
+                    "description": "The Group IDs to attach directly to the alert. Existing associations derived from routing, ownership, or callbacks remain derived when echoed; v1 cannot promote them to direct attachments.",
                     "items": {
                       "type": "string"
                     },
@@ -49253,7 +49520,7 @@
                   },
                   "functionality_ids": {
                     "type": "array",
-                    "description": "The Functionality IDs to attach to the alert",
+                    "description": "The Functionality IDs to attach directly to the alert. Existing associations derived from routing or callbacks remain derived when echoed; v1 cannot promote them to direct attachments.",
                     "items": {
                       "type": "string"
                     },
@@ -49292,6 +49559,28 @@
                   "alert_urgency_id": {
                     "type": "string",
                     "description": "The ID of the alert urgency",
+                    "nullable": true
+                  },
+                  "notification_target_type": {
+                    "type": "string",
+                    "enum": [
+                      "User",
+                      "Group",
+                      "Team",
+                      "EscalationPolicy",
+                      "Service",
+                      "Functionality",
+                      "Integrations::SlackAccount::SlackChannel",
+                      "Integrations::SlackAccount::Channel",
+                      "Integrations::MicrosoftTeams::Channel",
+                      "Integrations::GoogleChat::Space"
+                    ],
+                    "description": "Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces. On update, provide this with `notification_target_id` to replace the singular target.",
+                    "nullable": true
+                  },
+                  "notification_target_id": {
+                    "type": "string",
+                    "description": "Only available for organizations with Rootly On-Call enabled. On update, this may be sent alone to reuse the persisted target type, or set to `null` to clear both singular notification target fields.",
                     "nullable": true
                   },
                   "labels": {
@@ -49570,11 +49859,16 @@
             "enum": [
               "User",
               "Group",
+              "Team",
               "EscalationPolicy",
               "Service",
-              "Functionality"
+              "Functionality",
+              "Integrations::SlackAccount::SlackChannel",
+              "Integrations::SlackAccount::Channel",
+              "Integrations::MicrosoftTeams::Channel",
+              "Integrations::GoogleChat::Space"
             ],
-            "description": "Only available for organizations with Rootly On-Call enabled. Can be one of Group, Service, EscalationPolicy, Functionality, User.",
+            "description": "Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces.",
             "nullable": true
           },
           "notification_target_id": {
@@ -49589,7 +49883,7 @@
           },
           "alert_field_values": {
             "type": "array",
-            "description": "Custom alert field values associated with the alert. Only present when the enable_alert_fields feature flag is enabled for the team.",
+            "description": "Custom alert field values associated with the alert.",
             "items": {
               "type": "object",
               "properties": {
@@ -49657,7 +49951,7 @@
           },
           "alerting_targets": {
             "type": "array",
-            "description": "Alerting targets associated with the alert. Only present when advanced routing is enabled for the team.",
+            "description": "Alerting targets associated with the alert. Types can include team, user, escalation_policy, service, functionality, slack_channel, microsoft_teams_channel, and google_chat_space. Only present when advanced routing is enabled for the team.",
             "items": {
               "type": "object",
               "properties": {
@@ -50323,6 +50617,7 @@
               "snoozed",
               "retrigger_suppressed",
               "retrigger_cancelled",
+              "details_updated",
               "triggered",
               "open",
               "updated",
@@ -50830,6 +51125,7 @@
                       "app_dynamics",
                       "catchpoint",
                       "cloudflare",
+                      "kibana",
                       "datadog",
                       "dynatrace",
                       "alertmanager",
@@ -50875,6 +51171,11 @@
                   "deduplication_key_regexp": {
                     "type": "string",
                     "description": "Regular expression to extract key from value found at key path.",
+                    "nullable": true
+                  },
+                  "monitor_identifier_path": {
+                    "type": "string",
+                    "description": "JSON Path to a value in the request body that identifies the monitor or rule that fired, and stays the same every time it fires. Unlike the deduplication key, it is not used to deduplicate or resolve alerts. Currently read for generic webhook sources only.",
                     "nullable": true
                   },
                   "owner_group_ids": {
@@ -51205,6 +51506,7 @@
                       "app_dynamics",
                       "catchpoint",
                       "cloudflare",
+                      "kibana",
                       "datadog",
                       "dynatrace",
                       "alertmanager",
@@ -51250,6 +51552,11 @@
                   "deduplication_key_regexp": {
                     "type": "string",
                     "description": "Regular expression to extract key from value found at key path.",
+                    "nullable": true
+                  },
+                  "monitor_identifier_path": {
+                    "type": "string",
+                    "description": "JSON Path to a value in the request body that identifies the monitor or rule that fired, and stays the same every time it fires. Unlike the deduplication key, it is not used to deduplicate or resolve alerts. Currently read for generic webhook sources only.",
                     "nullable": true
                   },
                   "owner_group_ids": {
@@ -51566,6 +51873,7 @@
               "app_dynamics",
               "catchpoint",
               "cloudflare",
+              "kibana",
               "datadog",
               "dynatrace",
               "alertmanager",
@@ -51611,6 +51919,11 @@
           "deduplication_key_regexp": {
             "type": "string",
             "description": "Regular expression to extract key from value found at key path.",
+            "nullable": true
+          },
+          "monitor_identifier_path": {
+            "type": "string",
+            "description": "JSON Path to a value in the request body that identifies the monitor or rule that fired, and stays the same every time it fires. Unlike the deduplication key, it is not used to deduplicate or resolve alerts. Currently read for generic webhook sources only.",
             "nullable": true
           },
           "owner_group_ids": {
@@ -52084,7 +52397,7 @@
                         },
                         "fallback_rule": {
                           "type": "boolean",
-                          "description": "Whether this is a fallback rule",
+                          "description": "Whether this is the fallback rule. The fallback rule is evaluated after every other rule, has no condition groups or alert sources, and supports the same destinations as other rules, including `dynamic`",
                           "default": false
                         },
                         "non_paging": {
@@ -52155,6 +52468,24 @@
                                 "format": "uuid",
                                 "nullable": true,
                                 "description": "Dynamic destinations only. The custom catalog's ID when catalog_type is CatalogEntity, null otherwise"
+                              },
+                              "fallback_target_type": {
+                                "type": "string",
+                                "enum": [
+                                  "Service",
+                                  "Group",
+                                  "Functionality",
+                                  "EscalationPolicy",
+                                  "CatalogEntity"
+                                ],
+                                "nullable": true,
+                                "description": "Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization"
+                              },
+                              "fallback_target_id": {
+                                "type": "string",
+                                "format": "uuid",
+                                "nullable": true,
+                                "description": "Dynamic destinations only. The ID of the fallback target"
                               },
                               "match_keys": {
                                 "type": "array",
@@ -52397,7 +52728,7 @@
                         },
                         "fallback_rule": {
                           "type": "boolean",
-                          "description": "Whether this is a fallback rule",
+                          "description": "Whether this is the fallback rule. The fallback rule is evaluated after every other rule, has no condition groups or alert sources, and supports the same destinations as other rules, including `dynamic`",
                           "default": false
                         },
                         "non_paging": {
@@ -52468,6 +52799,24 @@
                                 "format": "uuid",
                                 "nullable": true,
                                 "description": "Dynamic destinations only. The custom catalog's ID when catalog_type is CatalogEntity, null otherwise"
+                              },
+                              "fallback_target_type": {
+                                "type": "string",
+                                "enum": [
+                                  "Service",
+                                  "Group",
+                                  "Functionality",
+                                  "EscalationPolicy",
+                                  "CatalogEntity"
+                                ],
+                                "nullable": true,
+                                "description": "Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization"
+                              },
+                              "fallback_target_id": {
+                                "type": "string",
+                                "format": "uuid",
+                                "nullable": true,
+                                "description": "Dynamic destinations only. The ID of the fallback target"
                               },
                               "match_keys": {
                                 "type": "array",
@@ -52722,7 +53071,7 @@
                         },
                         "fallback_rule": {
                           "type": "boolean",
-                          "description": "Whether this is a fallback rule",
+                          "description": "Whether this is the fallback rule. The fallback rule is evaluated after every other rule, has no condition groups or alert sources, and supports the same destinations as other rules, including `dynamic`",
                           "default": false
                         },
                         "non_paging": {
@@ -52802,6 +53151,24 @@
                                 "format": "uuid",
                                 "nullable": true,
                                 "description": "Dynamic destinations only. The custom catalog's ID when catalog_type is CatalogEntity, null otherwise"
+                              },
+                              "fallback_target_type": {
+                                "type": "string",
+                                "enum": [
+                                  "Service",
+                                  "Group",
+                                  "Functionality",
+                                  "EscalationPolicy",
+                                  "CatalogEntity"
+                                ],
+                                "nullable": true,
+                                "description": "Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization"
+                              },
+                              "fallback_target_id": {
+                                "type": "string",
+                                "format": "uuid",
+                                "nullable": true,
+                                "description": "Dynamic destinations only. The ID of the fallback target"
                               },
                               "match_keys": {
                                 "type": "array",
@@ -53034,7 +53401,7 @@
                 },
                 "fallback_rule": {
                   "type": "boolean",
-                  "description": "Whether this is a fallback rule",
+                  "description": "Whether this is the fallback rule. The fallback rule is evaluated after every other rule, has no condition groups or alert sources, and supports the same destinations as other rules, including `dynamic`",
                   "default": false
                 },
                 "non_paging": {
@@ -53106,6 +53473,24 @@
                         "format": "uuid",
                         "nullable": true,
                         "description": "Dynamic destinations only. The custom catalog's ID when catalog_type is CatalogEntity, null otherwise"
+                      },
+                      "fallback_target_type": {
+                        "type": "string",
+                        "enum": [
+                          "Service",
+                          "Group",
+                          "Functionality",
+                          "EscalationPolicy",
+                          "CatalogEntity"
+                        ],
+                        "nullable": true,
+                        "description": "Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization"
+                      },
+                      "fallback_target_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true,
+                        "description": "Dynamic destinations only. The ID of the fallback target"
                       },
                       "match_keys": {
                         "type": "array",
@@ -54255,7 +54640,7 @@
                   },
                   "manual_paging_urgency_ids": {
                     "type": "array",
-                    "description": "Alert urgency ids allowed when manually paging. Empty means all; deleted urgencies are left out. Present and accepted only while the manual-page-urgency-allowlist feature is on for the team.",
+                    "description": "Alert urgency ids allowed when manually paging. Empty means all; deleted urgencies are left out. Only available to organizations with the manual paging urgency allowlist enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.",
                     "items": {
                       "type": "string",
                       "format": "uuid"
@@ -54263,7 +54648,7 @@
                   },
                   "default_user_notification_settings": {
                     "type": "object",
-                    "description": "Channel defaults for new users, per urgency level. Omitted levels keep the built-in defaults; existing users are never changed. Present and accepted only while org-default-notification-settings is on for the team.",
+                    "description": "Channel defaults for new users, per urgency level. Omitted levels keep the built-in defaults; existing users are never changed. Only available to organizations with organization-wide default notification settings enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.",
                     "properties": {
                       "audible_contact_types": {
                         "type": "array",
@@ -54297,7 +54682,7 @@
                       },
                       "require_critical_alert_or_call_on_first_audible_level": {
                         "type": "boolean",
-                        "description": "Whether users must keep Critical Alerts or Phone Call enabled on level 1 of their audible notification rules. Defaults to true when omitted; updates that omit this key keep the stored value. Only organization owners and admins who can update the alert configuration can change it, and only while the rollout flag is on."
+                        "description": "Whether users must keep Critical Alerts or Phone Call enabled on level 1 of their audible notification rules. Defaults to true when omitted; updates that omit this key keep the stored value. Only organization owners and admins who can update the alert configuration can change it, and only for organizations with the critical alert or call requirement enabled. Contact support if you need it enabled."
                       }
                     },
                     "additionalProperties": false
@@ -54372,7 +54757,7 @@
           },
           "manual_paging_urgency_ids": {
             "type": "array",
-            "description": "Alert urgency ids allowed when manually paging. Empty means all; deleted urgencies are left out. Present and accepted only while the manual-page-urgency-allowlist feature is on for the team.",
+            "description": "Alert urgency ids allowed when manually paging. Empty means all; deleted urgencies are left out. Only available to organizations with the manual paging urgency allowlist enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.",
             "items": {
               "type": "string",
               "format": "uuid"
@@ -54380,7 +54765,7 @@
           },
           "default_user_notification_settings": {
             "type": "object",
-            "description": "Channel defaults for new users, per urgency level. Omitted levels keep the built-in defaults; existing users are never changed. Present and accepted only while org-default-notification-settings is on for the team.",
+            "description": "Channel defaults for new users, per urgency level. Omitted levels keep the built-in defaults; existing users are never changed. Only available to organizations with organization-wide default notification settings enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.",
             "properties": {
               "audible_contact_types": {
                 "type": "array",
@@ -54414,7 +54799,7 @@
               },
               "require_critical_alert_or_call_on_first_audible_level": {
                 "type": "boolean",
-                "description": "Whether users must keep Critical Alerts or Phone Call enabled on level 1 of their audible notification rules. Defaults to true when omitted; updates that omit this key keep the stored value. Only organization owners and admins who can update the alert configuration can change it, and only while the rollout flag is on."
+                "description": "Whether users must keep Critical Alerts or Phone Call enabled on level 1 of their audible notification rules. Defaults to true when omitted; updates that omit this key keep the stored value. Only organization owners and admins who can update the alert configuration can change it, and only for organizations with the critical alert or call requirement enabled. Contact support if you need it enabled."
               }
             },
             "additionalProperties": false
@@ -55052,6 +55437,11 @@
                     "type": "integer",
                     "description": "The length of time an Alert Group should stay open and accept new alerts"
                   },
+                  "position": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Where this rule sits in the evaluation order, starting at 1. Rules are checked from the lowest position up. Setting it moves the rule and renumbers the others. A different position is only accepted once alert grouping rule ordering is enabled for the organization; sending the rule's current position is always accepted. Null is treated like leaving the field out."
+                  },
                   "owner_group_ids": {
                     "type": "array",
                     "items": {
@@ -55257,6 +55647,11 @@
                     "type": "integer",
                     "description": "The length of time an Alert Group should stay open and accept new alerts"
                   },
+                  "position": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Where this rule sits in the evaluation order, starting at 1. Rules are checked from the lowest position up. Setting it moves the rule and renumbers the others. A different position is only accepted once alert grouping rule ordering is enabled for the organization; sending the rule's current position is always accepted. Null is treated like leaving the field out."
+                  },
                   "owner_group_ids": {
                     "type": "array",
                     "items": {
@@ -55267,6 +55662,7 @@
                   },
                   "targets": {
                     "type": "array",
+                    "description": "Destinations to add to the alert group. A destination it already has isn't added again, and its other destinations stay.",
                     "items": {
                       "type": "object",
                       "properties": {
@@ -55421,6 +55817,51 @@
           "data"
         ]
       },
+      "update_alert_group_order": {
+        "type": "object",
+        "description": "Sets the evaluation order of the listed alert groups. The listed alert groups are put in the given order while moving as few alert groups as possible: listed alert groups already in that order stay where they are, and each other one moves to just after the alert group before it in the list (the first moves to just before the earliest one that stays). Alert groups that are not listed keep their place relative to the ones that stay. Only accepted once alert grouping rule ordering is enabled for the organization.",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "alert_group_orders"
+                ]
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "alert_group_ids": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "description": "IDs of the alert groups to reorder, in the order they should be evaluated. Each ID can be listed once."
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "alert_group_ids"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "attributes"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "data"
+        ]
+      },
       "alert_group": {
         "type": "object",
         "properties": {
@@ -55445,6 +55886,11 @@
           "time_window": {
             "type": "integer",
             "description": "Time window for the alert grouping"
+          },
+          "position": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Where this rule sits in the evaluation order, starting at 1. Null until alert grouping rule ordering is enabled for the organization; rules are then checked from the lowest position up, and new rules are added at the end."
           },
           "group_by_alert_title": {
             "type": "boolean",
@@ -56125,6 +56571,11 @@
             "type": "string",
             "description": "Describes the object in which the action was taken on",
             "enum": [
+              "AlertGroup",
+              "AlertGroupAttribute",
+              "AlertGroupCondition",
+              "AlertGroupConditionValueRecord",
+              "AlertGroupTarget",
               "AlertRoute",
               "AlertRoutingRule",
               "Alerts::Source",
@@ -56191,6 +56642,10 @@
               "ProblemActionItem",
               "ProblemLink",
               "ProblemRoleAssignment",
+              "Pattern",
+              "PatternActionItem",
+              "PatternLink",
+              "PatternRoleAssignment",
               "FormFieldSelection",
               "FormFieldSelectionCatalogEntity",
               "FormFieldSelectionCause",
@@ -56961,6 +57416,12 @@
                   "name": {
                     "type": "string"
                   },
+                  "description": {
+                    "type": "string",
+                    "description": "Helper text shown under the property when filling in a catalog entry.",
+                    "maxLength": 500,
+                    "nullable": true
+                  },
                   "kind": {
                     "type": "string",
                     "enum": [
@@ -57060,6 +57521,12 @@
                   "name": {
                     "type": "string"
                   },
+                  "description": {
+                    "type": "string",
+                    "description": "Helper text shown under the property when filling in a catalog entry.",
+                    "maxLength": 500,
+                    "nullable": true
+                  },
                   "kind": {
                     "type": "string",
                     "enum": [
@@ -57132,6 +57599,12 @@
           },
           "name": {
             "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "description": "Helper text shown under the property when filling in a catalog entry.",
+            "maxLength": 500,
+            "nullable": true
           },
           "slug": {
             "type": "string",
@@ -57340,6 +57813,12 @@
                   "name": {
                     "type": "string"
                   },
+                  "description": {
+                    "type": "string",
+                    "description": "Helper text shown under the property when filling in a catalog entry.",
+                    "maxLength": 500,
+                    "nullable": true
+                  },
                   "kind": {
                     "type": "string",
                     "enum": [
@@ -57439,6 +57918,12 @@
                   "name": {
                     "type": "string"
                   },
+                  "description": {
+                    "type": "string",
+                    "description": "Helper text shown under the property when filling in a catalog entry.",
+                    "maxLength": 500,
+                    "nullable": true
+                  },
                   "kind": {
                     "type": "string",
                     "enum": [
@@ -57511,6 +57996,12 @@
           },
           "name": {
             "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "description": "Helper text shown under the property when filling in a catalog entry.",
+            "maxLength": 500,
+            "nullable": true
           },
           "slug": {
             "type": "string",
@@ -60284,6 +60775,11 @@
                           "type": "string",
                           "description": "Slack content for the stage",
                           "nullable": true
+                        },
+                        "slack_blocks": {
+                          "type": "string",
+                          "description": "Slack Block Kit JSON for the stage, with Liquid support. slack_content is sent as the notification text.",
+                          "nullable": true
                         }
                       },
                       "additionalProperties": false
@@ -60377,6 +60873,11 @@
                           "type": "string",
                           "description": "Slack content for the stage",
                           "nullable": true
+                        },
+                        "slack_blocks": {
+                          "type": "string",
+                          "description": "Slack Block Kit JSON for the stage, with Liquid support. slack_content is sent as the notification text.",
+                          "nullable": true
                         }
                       },
                       "additionalProperties": false
@@ -60468,6 +60969,11 @@
                         "slack_content": {
                           "type": "string",
                           "description": "Slack content for the stage",
+                          "nullable": true
+                        },
+                        "slack_blocks": {
+                          "type": "string",
+                          "description": "Slack Block Kit JSON for the stage, with Liquid support. slack_content is sent as the notification text.",
                           "nullable": true
                         },
                         "sms_content": {
@@ -62238,6 +62744,14 @@
                       "description": {
                         "type": "string"
                       },
+                      "downtime_end": {
+                        "type": "string",
+                        "enum": [
+                          "resolved",
+                          "mitigated"
+                        ],
+                        "default": "resolved"
+                      },
                       "table_fields": {
                         "type": "array",
                         "items": {
@@ -62478,6 +62992,14 @@
                       "description": {
                         "type": "string"
                       },
+                      "downtime_end": {
+                        "type": "string",
+                        "enum": [
+                          "resolved",
+                          "mitigated"
+                        ],
+                        "default": "resolved"
+                      },
                       "table_fields": {
                         "type": "array",
                         "items": {
@@ -62698,6 +63220,14 @@
               },
               "description": {
                 "type": "string"
+              },
+              "downtime_end": {
+                "type": "string",
+                "enum": [
+                  "resolved",
+                  "mitigated"
+                ],
+                "default": "resolved"
               },
               "table_fields": {
                 "type": "array",
@@ -72442,7 +72972,6 @@
                   }
                 },
                 "required": [
-                  "position",
                   "notification_target_params"
                 ],
                 "additionalProperties": false
@@ -74357,7 +74886,7 @@
                   },
                   "value_kind_catalog_id": {
                     "type": "string",
-                    "description": "The ID of the catalog used when value_kind is `catalog_entity`",
+                    "description": "The ID of the catalog used when value_kind is `catalog_entity`. Required when value_kind is `catalog_entity`.",
                     "nullable": true
                   },
                   "name": {
@@ -74546,7 +75075,7 @@
                   },
                   "value_kind_catalog_id": {
                     "type": "string",
-                    "description": "The ID of the catalog used when value_kind is `catalog_entity`",
+                    "description": "The ID of the catalog used when value_kind is `catalog_entity`. Required when value_kind is `catalog_entity`.",
                     "nullable": true
                   },
                   "name": {
@@ -77818,6 +78347,18 @@
             "type": "boolean",
             "default": true
           },
+          "include_summary": {
+            "type": "boolean",
+            "default": true
+          },
+          "include_retrospective_heading": {
+            "type": "boolean",
+            "default": true
+          },
+          "include_causes": {
+            "type": "boolean",
+            "default": true
+          },
           "create_as_live_doc": {
             "type": "boolean",
             "default": false
@@ -78376,6 +78917,18 @@
           "include_follow_ups": {
             "type": "boolean",
             "default": true
+          },
+          "include_summary": {
+            "type": "boolean",
+            "default": true
+          },
+          "include_retrospective_heading": {
+            "type": "boolean",
+            "default": true
+          },
+          "include_causes": {
+            "type": "boolean",
+            "default": true
           }
         },
         "required": [
@@ -78667,6 +79220,18 @@
             "default": true
           },
           "include_follow_ups": {
+            "type": "boolean",
+            "default": true
+          },
+          "include_summary": {
+            "type": "boolean",
+            "default": true
+          },
+          "include_retrospective_heading": {
+            "type": "boolean",
+            "default": true
+          },
+          "include_causes": {
             "type": "boolean",
             "default": true
           }
@@ -80222,6 +80787,14 @@
           },
           "show_action_items_as_table": {
             "type": "boolean"
+          },
+          "include_timeline": {
+            "type": "boolean",
+            "default": true
+          },
+          "include_follow_ups": {
+            "type": "boolean",
+            "default": true
           }
         },
         "required": [
@@ -80406,6 +80979,14 @@
           },
           "show_action_items_as_table": {
             "type": "boolean"
+          },
+          "include_timeline": {
+            "type": "boolean",
+            "default": true
+          },
+          "include_follow_ups": {
+            "type": "boolean",
+            "default": true
           }
         },
         "required": [
@@ -80504,6 +81085,18 @@
             "default": true
           },
           "include_follow_ups": {
+            "type": "boolean",
+            "default": true
+          },
+          "include_summary": {
+            "type": "boolean",
+            "default": true
+          },
+          "include_retrospective_heading": {
+            "type": "boolean",
+            "default": true
+          },
+          "include_causes": {
             "type": "boolean",
             "default": true
           }
@@ -82637,7 +83230,8 @@
               "name": {
                 "type": "string"
               }
-            }
+            },
+            "description": "Escalation policy to page. Set only one target per task. `id` is an escalation policy ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label."
           },
           "service_target": {
             "type": "object",
@@ -82648,7 +83242,8 @@
               "name": {
                 "type": "string"
               }
-            }
+            },
+            "description": "Service to page. Set only one target per task. `id` is a service ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label. To page all services attached to the incident, use id `{{ incident.raw_services | map: \"id\" |  join: \",\" }}` and name `All Attached Services`. To page only services newly attached in this workflow run, use id `{{ workflow_run.newly_added_services | map: \"id\" | join: \",\" }}` and name `Newly Attached Services`."
           },
           "user_target": {
             "type": "object",
@@ -82659,7 +83254,8 @@
               "name": {
                 "type": "string"
               }
-            }
+            },
+            "description": "User to page. Set only one target per task. `id` is a user ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label."
           },
           "group_target": {
             "type": "object",
@@ -82670,7 +83266,8 @@
               "name": {
                 "type": "string"
               }
-            }
+            },
+            "description": "Team to page. Set only one target per task. `id` is a team ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label. To page all teams attached to the incident, use id `{{ incident.raw_groups | map: \"id\" | join: \",\" }}` and name `All Attached Teams`. To page only teams newly attached in this workflow run, use id `{{ workflow_run.newly_added_groups | map: \"id\" | join: \",\" }}` and name `Newly Attached Teams`."
           },
           "functionality_target": {
             "type": "object",
@@ -82681,7 +83278,8 @@
               "name": {
                 "type": "string"
               }
-            }
+            },
+            "description": "Functionality to page. Set only one target per task. `id` is a functionality ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label. To page all functionalities attached to the incident, use id `{{ incident.raw_functionalities | map: \"id\" | join: \",\" }}` and name `All Attached Functionalities`. To page only functionalities newly attached in this workflow run, use id `{{ workflow_run.newly_added_functionalities | map: \"id\" | join: \",\" }}` and name `Newly Attached Functionalities`."
           },
           "alert_urgency_id": {
             "type": "string",
@@ -82696,7 +83294,8 @@
             "description": "Alert description"
           },
           "escalation_note": {
-            "type": "string"
+            "type": "string",
+            "description": "Note sent to responders with the page. Supports Liquid. Defaults to the alert description when blank"
           },
           "create_new_alert": {
             "type": "boolean",
@@ -89325,11 +89924,11 @@
                   },
                   "repeat_condition_number_of_repeats": {
                     "type": "integer",
-                    "description": "The workflow will stop repeating if the number of repeats exceeds the value set in this field"
+                    "description": "The workflow will stop repeating if the number of repeats exceeds the value set in this field. The first run counts, and so does a run canceled because its conditions weren't met. When continuously_repeat is true, each repeat check where the conditions aren't met also counts, even though no run is created."
                   },
                   "continuously_repeat": {
                     "type": "boolean",
-                    "description": "When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters."
+                    "description": "When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters. Each repeat check where the conditions aren't met still counts toward repeat_condition_number_of_repeats and the workflow run limit."
                   },
                   "run_once_per_resource": {
                     "type": "boolean",
@@ -89337,6 +89936,7 @@
                   },
                   "repeat_on": {
                     "type": "array",
+                    "description": "Weekdays the workflow repeats on. When repeat_every_duration is set and this is empty, the workflow never repeats.",
                     "items": {
                       "type": "string",
                       "description": "Repeat on weekdays",
@@ -89520,7 +90120,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "description": "Actions that trigger the workflow. One of custom_fields.<slug>.updated, incident_in_triage, incident_created, incident_started, incident_updated, title_updated, summary_updated, status_updated, severity_updated, notify_emails_updated, scheduled_for_updated, scheduled_until_updated, environments_added, environments_removed, environments_updated, incident_types_added, incident_types_removed, incident_types_updated, services_added, services_removed, services_updated, visibility_updated, functionalities_added, functionalities_removed, functionalities_updated, teams_added, teams_removed, teams_updated, causes_added, causes_removed, causes_updated, timeline_updated, status_page_timeline_updated, role_assignments_updated, role_assignments_added, role_assignments_removed, slack_command, slack_channel_created, slack_channel_converted, microsoft_teams_channel_created, microsoft_teams_chat_created, google_chat_space_created, subscribers_updated, subscribers_added, subscribers_removed, user_joined_slack_channel, user_left_slack_channel, meeting_summary_created, retrospective_completed, retrospective_step_updated, retrospective_step_completed"
+              "description": "Actions that trigger the workflow. One of custom_fields.<slug>.updated, status_page.<status_page_id>.updated, incident_in_triage, incident_created, incident_started, incident_updated, title_updated, summary_updated, status_updated, severity_updated, notify_emails_updated, scheduled_for_updated, scheduled_until_updated, environments_added, environments_removed, environments_updated, incident_types_added, incident_types_removed, incident_types_updated, services_added, services_removed, services_updated, visibility_updated, functionalities_added, functionalities_removed, functionalities_updated, teams_added, teams_removed, teams_updated, causes_added, causes_removed, causes_updated, timeline_updated, status_page_timeline_updated, role_assignments_updated, role_assignments_added, role_assignments_removed, slack_command, slack_channel_created, slack_channel_converted, microsoft_teams_channel_created, microsoft_teams_chat_created, google_chat_space_created, subscribers_updated, subscribers_added, subscribers_removed, user_joined_slack_channel, user_left_slack_channel, meeting_summary_created, retrospective_completed, retrospective_step_updated, retrospective_step_completed"
             }
           },
           "incident_visibilities": {
@@ -90820,7 +91420,26 @@
               "description": "Actions that trigger the workflow",
               "enum": [
                 "alert_created",
-                "alert_status_updated"
+                "alert_updated",
+                "alert_status_updated",
+                "alert_summary_updated",
+                "alert_description_updated",
+                "alert_labels_updated",
+                "alert_timeline_event_added",
+                "alert_responder_added",
+                "alert_services_added",
+                "alert_services_removed",
+                "alert_services_updated",
+                "alert_teams_added",
+                "alert_teams_removed",
+                "alert_teams_updated",
+                "alert_environments_added",
+                "alert_environments_removed",
+                "alert_environments_updated",
+                "alert_functionalities_added",
+                "alert_functionalities_removed",
+                "alert_functionalities_updated",
+                "alert_incident_attached"
               ]
             }
           },
@@ -91271,11 +91890,11 @@
                   },
                   "repeat_condition_number_of_repeats": {
                     "type": "integer",
-                    "description": "The workflow will stop repeating if the number of repeats exceeds the value set in this field"
+                    "description": "The workflow will stop repeating if the number of repeats exceeds the value set in this field. The first run counts, and so does a run canceled because its conditions weren't met. When continuously_repeat is true, each repeat check where the conditions aren't met also counts, even though no run is created."
                   },
                   "continuously_repeat": {
                     "type": "boolean",
-                    "description": "When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters."
+                    "description": "When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters. Each repeat check where the conditions aren't met still counts toward repeat_condition_number_of_repeats and the workflow run limit."
                   },
                   "run_once_per_resource": {
                     "type": "boolean",
@@ -91478,11 +92097,11 @@
           },
           "repeat_condition_number_of_repeats": {
             "type": "integer",
-            "description": "The workflow will stop repeating if the number of repeats exceeds the value set in this field"
+            "description": "The workflow will stop repeating if the number of repeats exceeds the value set in this field. The first run counts, and so does a run canceled because its conditions weren't met. When continuously_repeat is true, each repeat check where the conditions aren't met also counts, even though no run is created."
           },
           "continuously_repeat": {
             "type": "boolean",
-            "description": "When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters."
+            "description": "When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters. Each repeat check where the conditions aren't met still counts toward repeat_condition_number_of_repeats and the workflow run limit."
           },
           "run_once_per_resource": {
             "type": "boolean",
@@ -91490,6 +92109,7 @@
           },
           "repeat_on": {
             "type": "array",
+            "description": "Weekdays the workflow repeats on. When repeat_every_duration is set and this is empty, the workflow never repeats.",
             "items": {
               "type": "string",
               "description": "Repeat on weekdays",
@@ -96345,6 +96965,31 @@
             "type": "string",
             "description": "The url to the incident retrospective"
           },
+          "notion_page_id": {
+            "type": "string",
+            "description": "ID of the Notion page the retrospective was exported to",
+            "nullable": true
+          },
+          "notion_page_url": {
+            "type": "string",
+            "description": "URL of the Notion page the retrospective was exported to",
+            "nullable": true
+          },
+          "coda_doc_id": {
+            "type": "string",
+            "description": "ID of the Coda doc the retrospective was exported to",
+            "nullable": true
+          },
+          "coda_doc_url": {
+            "type": "string",
+            "description": "URL of the Coda doc the retrospective was exported to",
+            "nullable": true
+          },
+          "coda_page_id": {
+            "type": "string",
+            "description": "ID of the Coda page the retrospective was exported to",
+            "nullable": true
+          },
           "created_at": {
             "type": "string",
             "description": "Date of creation"
@@ -96457,6 +97102,126 @@
             "items": {
               "$ref": "#/components/schemas/jsonapi_included_resource"
             }
+          }
+        },
+        "required": [
+          "data",
+          "links",
+          "meta"
+        ]
+      },
+      "incident_post_mortem_comment": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "description": "ID of the comment thread"
+          },
+          "parent_id": {
+            "type": "string",
+            "nullable": true,
+            "description": "ID of the comment that opened the thread. Null for that first comment"
+          },
+          "content": {
+            "type": "string",
+            "description": "The comment text. Mentions appear as @[Name](user:id) tokens"
+          },
+          "quoted_text": {
+            "type": "string",
+            "nullable": true,
+            "description": "The retrospective text the thread is anchored to"
+          },
+          "author_name": {
+            "type": "string",
+            "nullable": true,
+            "description": "Display name of the comment author"
+          },
+          "author_email": {
+            "type": "string",
+            "nullable": true,
+            "description": "Email of the comment author"
+          },
+          "user_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "ID of the comment author, when they are a member of the team"
+          },
+          "resolved": {
+            "type": "boolean",
+            "description": "Whether the thread is resolved"
+          },
+          "resolved_at": {
+            "type": "string",
+            "nullable": true,
+            "description": "When the thread was resolved"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "Date of creation"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "Date of last update"
+          }
+        },
+        "required": [
+          "thread_id",
+          "parent_id",
+          "content",
+          "resolved",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "incident_post_mortem_comment_list": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique ID of the comment"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "incident_post_mortem_comments"
+                  ]
+                },
+                "attributes": {
+                  "type": "object",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/incident_post_mortem_comment"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          },
+          "links": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/links"
+              }
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/meta"
+              }
+            ]
           }
         },
         "required": [
@@ -96686,6 +97451,11 @@
                       "medium",
                       "low"
                     ]
+                  },
+                  "position": {
+                    "type": "integer",
+                    "description": "Position of the incident task",
+                    "nullable": true
                   }
                 },
                 "additionalProperties": false,
@@ -96742,6 +97512,11 @@
                       "medium",
                       "low"
                     ]
+                  },
+                  "position": {
+                    "type": "integer",
+                    "description": "Position of the incident task",
+                    "nullable": true
                   }
                 },
                 "additionalProperties": false
@@ -96782,6 +97557,11 @@
               "medium",
               "low"
             ]
+          },
+          "position": {
+            "type": "integer",
+            "description": "Position of the incident task",
+            "nullable": true
           },
           "created_at": {
             "type": "string",
@@ -97234,7 +98014,7 @@
                   },
                   "notify_subscribers": {
                     "type": "boolean",
-                    "description": "Notify all status pages subscribers",
+                    "description": "Notify all status pages subscribers. Omitted or null is treated as false.",
                     "default": false,
                     "nullable": true
                   },
@@ -97340,7 +98120,7 @@
                   },
                   "notify_subscribers": {
                     "type": "boolean",
-                    "description": "Notify all status pages subscribers",
+                    "description": "Notify all status pages subscribers. Omitted or null leaves the current value unchanged.",
                     "default": false,
                     "nullable": true
                   },
@@ -97353,7 +98133,7 @@
                   "started_at": {
                     "type": "string",
                     "format": "date-time",
-                    "description": "When the event started.",
+                    "description": "When the event started. Omitted or null leaves the current value unchanged.",
                     "nullable": true
                   }
                 },
@@ -99644,6 +100424,31 @@
             "description": "Quip page URL",
             "nullable": true
           },
+          "notion_page_id": {
+            "type": "string",
+            "description": "Notion page ID",
+            "nullable": true
+          },
+          "notion_page_url": {
+            "type": "string",
+            "description": "Notion page URL",
+            "nullable": true
+          },
+          "coda_doc_id": {
+            "type": "string",
+            "description": "Coda doc ID",
+            "nullable": true
+          },
+          "coda_doc_url": {
+            "type": "string",
+            "description": "Coda doc URL",
+            "nullable": true
+          },
+          "coda_page_id": {
+            "type": "string",
+            "description": "Coda page ID",
+            "nullable": true
+          },
           "sharepoint_page_id": {
             "type": "string",
             "description": "SharePoint page ID",
@@ -100387,13 +101192,19 @@
           },
           "title": {
             "type": "string",
-            "description": "Human-readable label for the recording session",
+            "description": "Human-readable label for the recording session. For a recording on an additional call, the call name when the session has no label of its own.",
             "nullable": true
           },
           "meeting_url": {
             "type": "string",
             "nullable": true,
             "description": "Original meeting URL"
+          },
+          "meeting_call_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "ID of the call on the incident that this recording belongs to. Null for the incident bridge."
           },
           "video_url": {
             "type": "string",
@@ -106334,6 +107145,66 @@
                       "type": "string"
                     },
                     "nullable": true
+                  },
+                  "rules": {
+                    "type": "array",
+                    "description": "The rules of the retrospective configuration, in order. An incident matches a rule when it meets every condition set on that rule, and matches the configuration when it matches any rule. Each rule must set at least one condition. Sending rules replaces every rule of the configuration, cannot be combined with severity_ids, incident_type_ids or group_ids, and is only accepted when multi-condition retrospective rules are enabled for the organization. Rules identical to the current ones (same rule order; the order of values inside a condition does not matter) count as not sent, so a response body can be sent back unchanged. A condition whose records were all deleted lists their ids and matches nothing; a new or changed rule can only reference records that exist. When a configuration has no rules yet but has severity_ids, incident_type_ids or group_ids, sending an empty rules array without those fields clears them. Sending rules as null leaves the rules, and any of severity_ids, incident_type_ids and group_ids that is not sent, unchanged",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "severity_ids": {
+                          "type": "array",
+                          "description": "The Severity IDs the incident must match",
+                          "items": {
+                            "type": "string"
+                          },
+                          "nullable": true
+                        },
+                        "incident_type_ids": {
+                          "type": "array",
+                          "description": "The Incident Type IDs the incident must match",
+                          "items": {
+                            "type": "string"
+                          },
+                          "nullable": true
+                        },
+                        "group_ids": {
+                          "type": "array",
+                          "description": "The Team IDs the incident must match",
+                          "items": {
+                            "type": "string"
+                          },
+                          "nullable": true
+                        },
+                        "incident_kinds": {
+                          "type": "array",
+                          "description": "The incident kinds the incident must match. `scheduled` is a maintenance window",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "normal",
+                              "scheduled",
+                              "test"
+                            ]
+                          },
+                          "nullable": true
+                        },
+                        "statuses": {
+                          "type": "array",
+                          "description": "The statuses the incident must be in",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "resolved",
+                              "cancelled"
+                            ]
+                          },
+                          "nullable": true
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "nullable": true
                   }
                 },
                 "additionalProperties": false
@@ -106383,6 +107254,60 @@
             "description": "The Incident Type IDs to attach to the retrospective configuration",
             "items": {
               "type": "string"
+            },
+            "nullable": true
+          },
+          "rules": {
+            "type": "array",
+            "description": "The rules of the retrospective configuration, in order. An incident matches a rule when it meets every condition set on that rule, and matches the configuration when it matches any rule. Each rule must set at least one condition. Sending rules replaces every rule of the configuration, cannot be combined with severity_ids, incident_type_ids or group_ids, and is only accepted when multi-condition retrospective rules are enabled for the organization. Rules identical to the current ones (same rule order; the order of values inside a condition does not matter) count as not sent, so a response body can be sent back unchanged. A condition whose records were all deleted lists their ids and matches nothing; a new or changed rule can only reference records that exist. When a configuration has no rules yet but has severity_ids, incident_type_ids or group_ids, sending an empty rules array without those fields clears them. Sending rules as null leaves the rules, and any of severity_ids, incident_type_ids and group_ids that is not sent, unchanged",
+            "items": {
+              "type": "object",
+              "properties": {
+                "severity_ids": {
+                  "type": "array",
+                  "description": "The Severity IDs the incident must match",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "incident_type_ids": {
+                  "type": "array",
+                  "description": "The Incident Type IDs the incident must match",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "group_ids": {
+                  "type": "array",
+                  "description": "The Team IDs the incident must match",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "incident_kinds": {
+                  "type": "array",
+                  "description": "The incident kinds the incident must match. `scheduled` is a maintenance window",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "normal",
+                      "scheduled",
+                      "test"
+                    ]
+                  }
+                },
+                "statuses": {
+                  "type": "array",
+                  "description": "The statuses the incident must be in",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "resolved",
+                      "cancelled"
+                    ]
+                  }
+                }
+              }
             },
             "nullable": true
           },
@@ -107598,10 +108523,12 @@
                   },
                   "ai_automations_permissions": {
                     "type": "array",
+                    "description": "AI Automations permissions. Manage includes run.",
                     "items": {
                       "type": "string",
                       "enum": [
                         "read",
+                        "run",
                         "manage"
                       ]
                     }
@@ -108099,10 +109026,12 @@
                   },
                   "ai_automations_permissions": {
                     "type": "array",
+                    "description": "AI Automations permissions. Manage includes run.",
                     "items": {
                       "type": "string",
                       "enum": [
                         "read",
+                        "run",
                         "manage"
                       ]
                     }
@@ -108600,10 +109529,12 @@
           },
           "ai_automations_permissions": {
             "type": "array",
+            "description": "AI Automations permissions. Manage includes run.",
             "items": {
               "type": "string",
               "enum": [
                 "read",
+                "run",
                 "manage"
               ]
             }
@@ -115054,6 +115985,18 @@
                     "description": "Allow search engines to include your public status page in search results",
                     "nullable": true
                   },
+                  "allow_email_subscribers": {
+                    "type": "boolean",
+                    "description": "Allow users to receive notifications via email"
+                  },
+                  "allow_sms_subscribers": {
+                    "type": "boolean",
+                    "description": "Allow users to receive notifications via SMS"
+                  },
+                  "allow_rss_atom_feeds": {
+                    "type": "boolean",
+                    "description": "Allow users to access incident feeds via RSS/Atom"
+                  },
                   "allow_page_subscriptions": {
                     "type": "boolean",
                     "description": "Allow visitors to subscribe to all status page updates",
@@ -115091,6 +116034,13 @@
                     ],
                     "default": "all",
                     "nullable": true
+                  },
+                  "resolved_incident_banner_hours": {
+                    "type": "integer",
+                    "description": "Hours a resolved incident stays on the status page banner. 0 turns it off",
+                    "minimum": 0,
+                    "maximum": 24,
+                    "default": 1
                   },
                   "success_message": {
                     "type": "string",
@@ -115378,6 +116328,18 @@
                     "description": "Allow search engines to include your public status page in search results",
                     "nullable": true
                   },
+                  "allow_email_subscribers": {
+                    "type": "boolean",
+                    "description": "Allow users to receive notifications via email"
+                  },
+                  "allow_sms_subscribers": {
+                    "type": "boolean",
+                    "description": "Allow users to receive notifications via SMS"
+                  },
+                  "allow_rss_atom_feeds": {
+                    "type": "boolean",
+                    "description": "Allow users to access incident feeds via RSS/Atom"
+                  },
                   "allow_page_subscriptions": {
                     "type": "boolean",
                     "description": "Allow visitors to subscribe to all status page updates"
@@ -115412,6 +116374,12 @@
                       "none"
                     ],
                     "nullable": true
+                  },
+                  "resolved_incident_banner_hours": {
+                    "type": "integer",
+                    "description": "Hours a resolved incident stays on the status page banner. 0 turns it off",
+                    "minimum": 0,
+                    "maximum": 24
                   },
                   "success_message": {
                     "type": "string",
@@ -115582,7 +116550,7 @@
                   },
                   "public": {
                     "type": "boolean",
-                    "description": "Make the status page accessible to the public",
+                    "description": "Whether the status page is public. The page type can only be set when the page is created. Omit it, send null, or send the current value. A different value returns 422.",
                     "nullable": true
                   },
                   "service_ids": {
@@ -115672,6 +116640,18 @@
             "description": "Allow search engines to include your public status page in search results",
             "nullable": true
           },
+          "allow_email_subscribers": {
+            "type": "boolean",
+            "description": "Allow users to receive notifications via email"
+          },
+          "allow_sms_subscribers": {
+            "type": "boolean",
+            "description": "Allow users to receive notifications via SMS"
+          },
+          "allow_rss_atom_feeds": {
+            "type": "boolean",
+            "description": "Allow users to access incident feeds via RSS/Atom"
+          },
           "allow_page_subscriptions": {
             "type": "boolean",
             "description": "Allow visitors to subscribe to all status page updates"
@@ -115706,6 +116686,12 @@
               "none"
             ],
             "nullable": true
+          },
+          "resolved_incident_banner_hours": {
+            "type": "integer",
+            "description": "Hours a resolved incident stays on the status page banner. 0 turns it off",
+            "minimum": 0,
+            "maximum": 24
           },
           "success_message": {
             "type": "string",
@@ -116177,8 +117163,9 @@
                   },
                   "alerts_email_enabled": {
                     "type": "boolean",
-                    "description": "Enable alerts through email",
-                    "nullable": true
+                    "description": "Deprecated. Team alert emails are no longer supported; use an email alert source instead.",
+                    "nullable": true,
+                    "deprecated": true
                   },
                   "alert_urgency_id": {
                     "type": "string",
@@ -116202,8 +117189,7 @@
                       },
                       "additionalProperties": false,
                       "required": [
-                        "id",
-                        "name"
+                        "id"
                       ]
                     },
                     "nullable": true
@@ -116294,6 +117280,10 @@
                     ],
                     "description": "Visibility-scoped auto-add behavior. Only present when the `enable_scoped_incident_channel_auto_add` feature flag is on for the organization. When set, it overrides `auto_add_members_when_attached`.",
                     "nullable": true
+                  },
+                  "sync_members_with_slack_aliases": {
+                    "type": "boolean",
+                    "description": "Mirror team membership changes to the Slack user groups listed in `slack_aliases`. Only takes effect when the Slack user group sync feature is enabled for the organization."
                   },
                   "schedule_override_policy": {
                     "type": "string",
@@ -116480,8 +117470,9 @@
                   },
                   "alerts_email_enabled": {
                     "type": "boolean",
-                    "description": "Enable alerts through email",
-                    "nullable": true
+                    "description": "Deprecated. Team alert emails are no longer supported; use an email alert source instead.",
+                    "nullable": true,
+                    "deprecated": true
                   },
                   "alert_urgency_id": {
                     "type": "string",
@@ -116505,8 +117496,7 @@
                       },
                       "additionalProperties": false,
                       "required": [
-                        "id",
-                        "name"
+                        "id"
                       ]
                     },
                     "nullable": true
@@ -116597,6 +117587,10 @@
                     ],
                     "description": "Visibility-scoped auto-add behavior. Only present when the `enable_scoped_incident_channel_auto_add` feature flag is on for the organization. When set, it overrides `auto_add_members_when_attached`.",
                     "nullable": true
+                  },
+                  "sync_members_with_slack_aliases": {
+                    "type": "boolean",
+                    "description": "Mirror team membership changes to the Slack user groups listed in `slack_aliases`. Only takes effect when the Slack user group sync feature is enabled for the organization."
                   },
                   "schedule_override_policy": {
                     "type": "string",
@@ -116770,13 +117764,15 @@
           },
           "alerts_email_enabled": {
             "type": "boolean",
-            "description": "Enable alerts through email",
-            "nullable": true
+            "description": "Deprecated. Team alert emails are no longer supported; use an email alert source instead.",
+            "nullable": true,
+            "deprecated": true
           },
           "alerts_email_address": {
             "type": "string",
-            "description": "Email generated to send alerts to",
-            "nullable": true
+            "description": "Deprecated. Email generated to send alerts to. Team alert emails are no longer supported; use an email alert source instead.",
+            "nullable": true,
+            "deprecated": true
           },
           "alert_urgency_id": {
             "type": "string",
@@ -116882,6 +117878,10 @@
             ],
             "description": "Visibility-scoped auto-add behavior. Only present when the `enable_scoped_incident_channel_auto_add` feature flag is on for the organization. When set, it overrides `auto_add_members_when_attached`.",
             "nullable": true
+          },
+          "sync_members_with_slack_aliases": {
+            "type": "boolean",
+            "description": "Mirror team membership changes to the Slack user groups listed in `slack_aliases`. Only takes effect when the Slack user group sync feature is enabled for the organization."
           },
           "schedule_override_policy": {
             "type": "string",
